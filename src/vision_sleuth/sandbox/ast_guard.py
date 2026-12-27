@@ -1,0 +1,165 @@
+"""Static AST allowlist validator for the VisionSleuth Python/OpenCV sandbox."""
+
+from __future__ import annotations
+
+import ast
+
+ALLOWED_IMPORTS: frozenset[str] = frozenset(
+    {
+        "math",
+        "statistics",
+        "collections",
+        "itertools",
+        "functools",
+        "json",
+        "re",
+        "fractions",
+        "decimal",
+        "numpy",
+        "cv2",
+        "PIL",
+        "PIL.Image",
+        "PIL.ImageDraw",
+        "PIL.ImageStat",
+        "PIL.ImageFilter",
+    }
+)
+
+FORBIDDEN_NAMES: frozenset[str] = frozenset(
+    {
+        "open",
+        "eval",
+        "exec",
+        "compile",
+        "input",
+        "breakpoint",
+        "globals",
+        "locals",
+        "vars",
+        "getattr",
+        "setattr",
+        "delattr",
+        "hasattr",
+        "dir",
+        "type",
+        "object",
+        "memoryview",
+        "help",
+        "exit",
+        "quit",
+        "os",
+        "sys",
+        "subprocess",
+        "socket",
+        "urllib",
+        "http",
+        "pathlib",
+        "shutil",
+        "ctypes",
+        "importlib",
+        "builtins",
+        "io",
+        "pickle",
+        "marshal",
+        "tempfile",
+        "signal",
+        "threading",
+        "multiprocessing",
+        "asyncio",
+    }
+)
+
+FORBIDDEN_ATTR_CALLS: frozenset[str] = frozenset(
+    {
+        "imread",
+        "imwrite",
+        "imsave",
+        "imreadmulti",
+        "imwritemulti",
+        "tofile",
+        "fromfile",
+        "save",
+        "load",
+        "loadtxt",
+        "savetxt",
+        "genfromtxt",
+        "memmap",
+        "open",
+        "system",
+        "popen",
+        "spawn",
+        "fork",
+        "remove",
+        "unlink",
+        "rmdir",
+        "mkdir",
+    }
+)
+
+
+class SandboxSecurityError(ValueError):
+    """Raised when user/agent code violates sandbox AST policy."""
+
+
+def _is_module_allowed(name: str) -> bool:
+    return name in ALLOWED_IMPORTS
+
+
+def validate_code(code: str, max_bytes: int = 32768, max_nodes: int = 2000) -> None:
+    """Validate Python source code against the sandbox AST security policy."""
+    if not isinstance(code, str) or not code.strip():
+        raise SandboxSecurityError("Empty code snippet")
+
+    encoded = code.encode("utf-8")
+    if len(encoded) > max_bytes:
+        raise SandboxSecurityError(f"Code exceeds max size ({len(encoded)} > {max_bytes} bytes)")
+
+    try:
+        tree = ast.parse(code, filename="<sandbox>", mode="exec")
+    except SyntaxError as exc:
+        raise SandboxSecurityError(f"Syntax error: {exc.msg} (line {exc.lineno})") from exc
+
+    for node_count, node in enumerate(ast.walk(tree), start=1):
+        if node_count > max_nodes:
+            raise SandboxSecurityError(f"AST node limit exceeded (> {max_nodes})")
+
+        if isinstance(node, (ast.AsyncFunctionDef, ast.AsyncFor, ast.AsyncWith, ast.Await)):
+            raise SandboxSecurityError(f"Async syntax is forbidden: {type(node).__name__}")
+
+        if isinstance(node, ast.Import):
+            for alias in node.names:
+                if not _is_module_allowed(alias.name):
+                    raise SandboxSecurityError(f"Import not allowed: {alias.name}")
+
+        elif isinstance(node, ast.ImportFrom):
+            if node.level and node.level > 0:
+                raise SandboxSecurityError("Relative imports are forbidden")
+            module = node.module or ""
+            if module == "PIL":
+                for alias in node.names:
+                    full = f"PIL.{alias.name}"
+                    if alias.name == "*" or not _is_module_allowed(full):
+                        raise SandboxSecurityError(f"Import not allowed: from PIL import {alias.name}")
+            elif _is_module_allowed(module):
+                for alias in node.names:
+                    if alias.name == "*":
+                        raise SandboxSecurityError(f"Wildcard import forbidden: {module}.*")
+                    if alias.name.startswith("_"):
+                        raise SandboxSecurityError(f"Private import forbidden: {module}.{alias.name}")
+            else:
+                raise SandboxSecurityError(f"Import not allowed: from {module} import ...")
+
+        elif isinstance(node, ast.Name):
+            if node.id.startswith("__"):
+                raise SandboxSecurityError(f"Dunder identifier forbidden: {node.id}")
+            if node.id in FORBIDDEN_NAMES:
+                raise SandboxSecurityError(f"Forbidden identifier: {node.id}")
+
+        elif isinstance(node, ast.Attribute):
+            if node.attr.startswith("_"):
+                raise SandboxSecurityError(f"Private/dunder attribute access forbidden: .{node.attr}")
+            if node.attr in FORBIDDEN_ATTR_CALLS:
+                raise SandboxSecurityError(f"Forbidden attribute/IO call: .{node.attr}")
+
+        elif isinstance(node, (ast.Global, ast.Nonlocal)):
+            raise SandboxSecurityError(f"Statement forbidden: {type(node).__name__}")

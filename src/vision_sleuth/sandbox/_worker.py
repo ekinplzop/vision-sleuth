@@ -1,0 +1,178 @@
+"""Isolated subprocess worker for VisionSleuth Python/OpenCV sandbox."""
+
+from __future__ import annotations
+
+import builtins
+import io
+import json
+import sys
+import traceback
+from contextlib import redirect_stderr, redirect_stdout
+from typing import Any
+
+from vision_sleuth.sandbox.ast_guard import ALLOWED_IMPORTS, SandboxSecurityError, validate_code
+
+_SAFE_BUILTIN_NAMES = (
+    "abs",
+    "all",
+    "any",
+    "bool",
+    "bytearray",
+    "bytes",
+    "callable",
+    "chr",
+    "complex",
+    "dict",
+    "divmod",
+    "enumerate",
+    "filter",
+    "float",
+    "frozenset",
+    "hex",
+    "int",
+    "isinstance",
+    "issubclass",
+    "iter",
+    "len",
+    "list",
+    "map",
+    "max",
+    "min",
+    "next",
+    "oct",
+    "ord",
+    "pow",
+    "print",
+    "range",
+    "repr",
+    "reversed",
+    "round",
+    "set",
+    "slice",
+    "sorted",
+    "str",
+    "sum",
+    "tuple",
+    "zip",
+    "Exception",
+    "ValueError",
+    "TypeError",
+    "KeyError",
+    "IndexError",
+    "ZeroDivisionError",
+    "RuntimeError",
+    "ArithmeticError",
+    "AssertionError",
+)
+
+
+def _restricted_import(
+    name: str,
+    globals_dict: dict[str, Any] | None = None,
+    locals_dict: dict[str, Any] | None = None,
+    fromlist: tuple[str, ...] = (),
+    level: int = 0,
+) -> Any:
+    if level != 0:
+        raise SandboxSecurityError("Relative imports are forbidden")
+    if name == "PIL" and fromlist:
+        for item in fromlist:
+            if f"PIL.{item}" not in ALLOWED_IMPORTS:
+                raise SandboxSecurityError(f"Import not allowed: PIL.{item}")
+    elif name not in ALLOWED_IMPORTS:
+        raise SandboxSecurityError(f"Import not allowed: {name}")
+    return builtins.__import__(name, globals_dict, locals_dict, fromlist, level)
+
+
+def _make_safe_builtins() -> dict[str, Any]:
+    safe = {name: getattr(builtins, name) for name in _SAFE_BUILTIN_NAMES}
+    safe["__import__"] = _restricted_import
+    return safe
+
+
+def _truncate(text: str, limit: int) -> str:
+    if len(text) <= limit:
+        return text
+    return text[:limit] + f"\n... [truncated {len(text) - limit} chars]"
+
+
+def _json_safe(value: Any) -> Any:
+    if value is None or isinstance(value, (bool, int, float, str)):
+        return value
+    if isinstance(value, (list, tuple)):
+        return [_json_safe(v) for v in value]
+    if isinstance(value, dict):
+        return {str(k): _json_safe(v) for k, v in value.items()}
+    # Handle numpy scalars/arrays gracefully without importing numpy eagerly.
+    if hasattr(value, "tolist"):
+        return _json_safe(value.tolist())
+    if hasattr(value, "item"):
+        return _json_safe(value.item())
+    return str(value)
+
+
+def main() -> int:
+    real_stdout = sys.stdout
+    response: dict[str, Any] = {
+        "ok": False,
+        "stdout": "",
+        "stderr": "",
+        "result": None,
+        "error_type": None,
+        "error_message": None,
+    }
+    try:
+        raw_payload = sys.stdin.read()
+        payload = json.loads(raw_payload)
+        code = str(payload["code"])
+        image_path = payload.get("image_path")
+        context = payload.get("context")
+        max_output_chars = int(payload.get("max_output_chars", 8192))
+        max_bytes = int(payload.get("max_code_bytes", 32768))
+        max_nodes = int(payload.get("max_ast_nodes", 2000))
+
+        validate_code(code, max_bytes=max_bytes, max_nodes=max_nodes)
+
+        sandbox_globals: dict[str, Any] = {
+            "__builtins__": _make_safe_builtins(),
+            "CONTEXT": context if context is not None else {},
+            "RESULT": None,
+        }
+
+        if image_path:
+            import cv2  # Loaded before entering restricted exec
+
+            img = cv2.imread(str(image_path), cv2.IMREAD_UNCHANGED)
+            if img is None:
+                raise ValueError(f"Failed to read image at provided path: {image_path}")
+            sandbox_globals["IMAGE"] = img
+        else:
+            sandbox_globals["IMAGE"] = None
+
+        compiled = compile(code, "<sandbox>", "exec")
+        out_buf = io.StringIO()
+        err_buf = io.StringIO()
+        with redirect_stdout(out_buf), redirect_stderr(err_buf):
+            exec(compiled, sandbox_globals, sandbox_globals)
+
+        response["ok"] = True
+        response["stdout"] = _truncate(out_buf.getvalue(), max_output_chars)
+        response["stderr"] = _truncate(err_buf.getvalue(), max_output_chars)
+        response["result"] = _json_safe(sandbox_globals.get("RESULT"))
+    except SandboxSecurityError as exc:
+        response["error_type"] = type(exc).__name__
+        response["error_message"] = str(exc)
+    except MemoryError:
+        response["error_type"] = "MemoryError"
+        response["error_message"] = "Sandbox memory limit exceeded"
+    except Exception as exc:  # noqa: BLE001
+        response["error_type"] = type(exc).__name__
+        response["error_message"] = f"{exc}\n{traceback.format_exc(limit=3)}"
+
+    real_stdout.write(json.dumps(response, ensure_ascii=False))
+    real_stdout.flush()
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
