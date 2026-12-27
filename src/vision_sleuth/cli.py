@@ -10,6 +10,7 @@ from pathlib import Path
 from vision_sleuth.agent.state_machine import VisionSleuthAgent
 from vision_sleuth.agent.trace import AgentBudget, AgentMode
 from vision_sleuth.core.config import FoveatedConfig, VisionSleuthConfig
+from vision_sleuth.models import ExpertPool
 from vision_sleuth.providers import create_provider, load_env_file
 
 
@@ -103,11 +104,14 @@ def main(argv: Sequence[str] | None = None) -> int:
                 max_usd=args.max_usd,
                 max_wall_time_s=args.max_wall_time_s,
             )
+            mode = AgentMode(args.mode)
+            expert_pool = ExpertPool() if mode == AgentMode.FULL else None
             agent = VisionSleuthAgent(
                 provider=provider,
-                mode=AgentMode(args.mode),
+                mode=mode,
                 budget=budget,
                 config=config,
+                expert_pool=expert_pool,
                 image_format=args.image_format,
             )
             trace = agent.run(

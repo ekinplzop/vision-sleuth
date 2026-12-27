@@ -38,6 +38,7 @@ from vision_sleuth.providers.base import (
 )
 from vision_sleuth.sandbox.runner import SandboxRunner
 from vision_sleuth.tools import image_ops
+from vision_sleuth.tools.cache import decode_mask
 
 StepCallback = Callable[[TraceStep], None]
 
@@ -112,8 +113,18 @@ def _to_bbox(raw: Any, label: str | None = None, score: float | None = None) -> 
     return None
 
 
-def _normalize_detections(raw: Any) -> tuple[list[BBox], bool | None]:
+def _extract_cache_hit(raw: Any) -> bool | None:
     cache_hit = _extract_attr_or_key(raw, "cache_hit", default=None)
+    if cache_hit is not None:
+        return bool(cache_hit)
+    meta = _extract_attr_or_key(raw, "_meta", default=None)
+    if isinstance(meta, dict) and "cache_tier" in meta:
+        return meta["cache_tier"] in ("l1", "l2")
+    return None
+
+
+def _normalize_detections(raw: Any) -> tuple[list[BBox], bool | None]:
+    cache_hit = _extract_cache_hit(raw)
     items = raw
     if not isinstance(raw, (list, tuple)):
         items = _extract_attr_or_key(raw, "detections", "boxes", "items", "results", default=[])
@@ -123,29 +134,31 @@ def _normalize_detections(raw: Any) -> tuple[list[BBox], bool | None]:
         score = max(0.0, min(1.0, float(score_raw))) if score_raw is not None else None
         label_raw = _extract_attr_or_key(item, "label", "phrase", "name", default=None)
         label = str(label_raw) if label_raw is not None else None
-        bbox_raw = _extract_attr_or_key(item, "bbox", "box", default=item)
+        bbox_raw = _extract_attr_or_key(item, "bbox_xyxy", "bbox", "box", default=item)
         box = _to_bbox(bbox_raw, label=label, score=score)
         if box is not None:
             boxes.append(box)
-    return boxes, bool(cache_hit) if cache_hit is not None else None
+    return boxes, cache_hit
 
 
 def _normalize_segmentation(raw: Any) -> tuple[dict[str, Any], bool | None]:
-    cache_hit = _extract_attr_or_key(raw, "cache_hit", default=None)
+    cache_hit = _extract_cache_hit(raw)
     item = raw
     masks_list = _extract_attr_or_key(raw, "masks", "segments", default=None)
     if isinstance(masks_list, (list, tuple)) and masks_list:
         item = masks_list[0]
     mask = _extract_attr_or_key(item, "mask", default=None)
+    if isinstance(mask, dict) and mask.get("encoding") == "zlib_b64_u8":
+        mask = decode_mask(mask)
     area_raw = _extract_attr_or_key(item, "area_px", "area", default=None)
     if area_raw is None and isinstance(mask, np.ndarray):
         area_px = int(np.count_nonzero(mask > 0))
     else:
         area_px = int(area_raw) if area_raw is not None else 0
 
-    score_raw = _extract_attr_or_key(item, "score", "confidence", default=None)
+    score_raw = _extract_attr_or_key(item, "iou_score", "score", "confidence", default=None)
     score = max(0.0, min(1.0, float(score_raw))) if score_raw is not None else None
-    bbox_raw = _extract_attr_or_key(item, "bbox", "box", default=None)
+    bbox_raw = _extract_attr_or_key(item, "bbox_xyxy", "bbox", "box", default=None)
     bbox = _to_bbox(bbox_raw, label="segment", score=score)
     if bbox is None and isinstance(mask, np.ndarray):
         ys, xs = np.where(mask > 0)
@@ -174,11 +187,11 @@ def _normalize_segmentation(raw: Any) -> tuple[dict[str, Any], bool | None]:
         "score": score,
         "centroid": centroid,
     }
-    return info, bool(cache_hit) if cache_hit is not None else None
+    return info, cache_hit
 
 
 def _normalize_ocr(raw: Any) -> tuple[list[dict[str, Any]], bool | None]:
-    cache_hit = _extract_attr_or_key(raw, "cache_hit", default=None)
+    cache_hit = _extract_cache_hit(raw)
     items = raw
     if not isinstance(raw, (list, tuple)):
         items = _extract_attr_or_key(raw, "items", "lines", "results", "detections", default=[])
@@ -191,13 +204,17 @@ def _normalize_ocr(raw: Any) -> tuple[list[dict[str, Any]], bool | None]:
         polygon: list[tuple[float, float]] | None = None
         if isinstance(poly_raw, (list, tuple, np.ndarray)) and len(poly_raw) >= 3:
             polygon = [(float(pt[0]), float(pt[1])) for pt in poly_raw]
-        bbox = _to_bbox(_extract_attr_or_key(item, "bbox", "box", default=None), label=text, score=score)
+        bbox = _to_bbox(
+            _extract_attr_or_key(item, "bbox_xyxy", "bbox", "box", default=None),
+            label=text,
+            score=score,
+        )
         if bbox is None and polygon is not None:
             xs = [p[0] for p in polygon]
             ys = [p[1] for p in polygon]
             bbox = BBox(x0=min(xs), y0=min(ys), x1=max(xs), y1=max(ys), label=text, score=score)
         entries.append({"text": text, "score": score, "bbox": bbox, "polygon": polygon})
-    return entries, bool(cache_hit) if cache_hit is not None else None
+    return entries, cache_hit
 
 
 def _clip_bbox(box: BBox, width: int, height: int) -> BBox:
@@ -1102,7 +1119,13 @@ class VisionSleuthAgent:
                 )
                 if seg_fn is None:
                     raise RuntimeError("expert_pool does not expose segment() method.")
-                raw_seg = seg_fn(src_img, box_vals)
+                if hasattr(self.expert_pool, "segment"):
+                    try:
+                        raw_seg = seg_fn(src_img, boxes=[list(box_vals)])
+                    except TypeError:
+                        raw_seg = seg_fn(src_img, box_vals)
+                else:
+                    raw_seg = seg_fn(src_img, box_vals)
                 seg_info, cache_hit = _normalize_segmentation(raw_seg)
                 local_bbox = seg_info["bbox"] or BBox(
                     x0=box_vals[0], y0=box_vals[1], x1=box_vals[2], y1=box_vals[3], label="segment"

@@ -297,4 +297,117 @@ def create_app(
     return application
 
 
-app = create_app()
+def create_default_live_runner() -> LiveRunner:
+    """Build a default live SSE runner wired to Phase 3 VisionSleuthAgent + lazy Phase 2 ExpertPool."""
+    from queue import Queue
+    from threading import Thread
+
+    def _runner(request: InvestigateRequest, image_path: Path | None) -> Iterator[StreamEvent]:
+        if image_path is None:
+            yield StreamEvent(
+                event="error",
+                data={"code": "missing_image", "message": "Upload an image before running live mode."},
+            )
+            return
+
+        from vision_sleuth.agent.state_machine import VisionSleuthAgent
+        from vision_sleuth.agent.trace import AgentMode, TraceStep
+        from vision_sleuth.models import ExpertPool
+        from vision_sleuth.providers import create_provider, load_env_file
+
+        load_env_file(REPO_ROOT / ".env")
+        provider_name = os.environ.get("VISION_SLEUTH_PROVIDER", "gemini")
+        model_name = os.environ.get("VISION_SLEUTH_MODEL") or None
+        try:
+            provider = create_provider(provider=provider_name, model=model_name)
+        except Exception as exc:  # noqa: BLE001
+            yield StreamEvent(
+                event="error",
+                data={
+                    "code": "provider_config_error",
+                    "message": (
+                        f"Failed to initialize provider '{provider_name}': {exc}. "
+                        "Configure API keys in .env or select Replay mode."
+                    ),
+                },
+            )
+            return
+
+        mode_val = request.mode if request.mode in {"pure", "crop_only", "full"} else "full"
+        mode = AgentMode(mode_val)
+        expert_pool = ExpertPool() if mode == AgentMode.FULL else None
+        event_queue: Queue[StreamEvent | None] = Queue()
+
+        def _on_step(step: TraceStep) -> None:
+            event_queue.put(
+                StreamEvent(
+                    event="step",
+                    data=step.model_dump(mode="json"),
+                )
+            )
+
+        yield StreamEvent(
+            event="meta",
+            data={
+                "mode": mode.value,
+                "provider": provider_name,
+                "query": request.query,
+                "image": image_path.name,
+            },
+        )
+
+        outcome: dict[str, Any] = {}
+
+        def _worker() -> None:
+            try:
+                agent = VisionSleuthAgent(
+                    provider=provider,
+                    mode=mode,
+                    expert_pool=expert_pool,
+                    step_callback=_on_step,
+                )
+                trace = agent.run(image=image_path, query=request.query)
+                outcome["trace"] = trace
+            except Exception as exc:  # noqa: BLE001
+                outcome["error"] = str(exc)
+            finally:
+                provider.close()
+                event_queue.put(None)
+
+        thread = Thread(target=_worker, daemon=True)
+        thread.start()
+        while True:
+            item = event_queue.get()
+            if item is None:
+                break
+            yield item
+        thread.join(timeout=5.0)
+
+        if "error" in outcome:
+            yield StreamEvent(
+                event="error",
+                data={"code": "live_runner_error", "message": outcome["error"]},
+            )
+            return
+
+        trace = outcome["trace"]
+        yield StreamEvent(
+            event="done",
+            data={
+                "status": "completed",
+                "stop_reason": trace.stop_reason,
+                "final_answer": trace.final_answer,
+                "total_steps": trace.total_steps,
+                "total_tokens": (
+                    trace.total_prompt_tokens
+                    + trace.total_image_tokens
+                    + trace.total_completion_tokens
+                ),
+                "total_usd": trace.total_estimated_usd,
+            },
+        )
+
+    return _runner
+
+
+app = create_app(live_runner=create_default_live_runner())

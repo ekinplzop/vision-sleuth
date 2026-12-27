@@ -136,4 +136,32 @@ VRAM & performance highlights (from `benchmarks/vision_tools_5070ti.json`, `bflo
 - `RapidOCRTool` previously mutated `model_version` from `default` to `1.4.4` only during `.load()`, causing a fresh unloaded `ExpertPool` to miss the L2 disk cache. Fixed by resolving package version eagerly via `importlib.metadata.version("rapidocr-onnxruntime")`.
 - Missing `preprocessor_config.json` and `video_preprocessor_config.json` for `sam2.1-hiera-small`; added to `scripts/download_models.py`.
 
+---
+
+## Parallel Integration Milestone (Phase 3 / 4 / 6 Code & E2E Wiring)
+
+- **Status**: CODE INTEGRATED & VERIFIED (tags `phase-3`..`phase-6` intentionally withheld pending live VLM Gate evidence)
+- **Merged Branches**:
+  - `feat/phase-3` (`27b3454` -> `414b05c`): unified REST VLM providers (`gemini`, `openai_compat`, `anthropic`, auditable `pricing.py`), active visual state machine (`OBSERVE -> HYPOTHESIZE -> ACT -> VERIFY -> CONCLUDE`), `LoopGuard`, `TraceRecord` schema, `vision-sleuth` CLI.
+  - `feat/phase-4` (`967e97e` -> `99a1eb2`): `scripts/prepare_benchmarks.py`, SHA256 manifest loader, prompt-leakage guard, dual-track scorer (exact/numeric/MCQ + frozen LLM-as-Judge), 5-tier ablation matrix runner, `error_taxonomy.py`, `benchmarks/plot_pareto.py`.
+  - `feat/phase-6` (`80da2af` -> `688de4e`): FastAPI + SSE backend, offline zero-cost Trace replay, dark-mode Canvas Visual Detective Workbench (`web/`), `create_default_live_runner()` wired to Phase 3 + lazy Phase 2 `ExpertPool`.
+- **Cross-Phase Alignment Fixes**:
+  - Aligned `src/vision_sleuth/agent/state_machine.py` with Phase 2 `ExpertPool` return schemas (`bbox_xyxy`, `iou_score`, `_meta.cache_tier`, `zlib_b64_u8` mask decoding, and `segment(..., boxes=[...])` signature).
+  - Wired `ExpertPool()` into `src/vision_sleuth/cli.py` for `--mode full` (keeping `pure` and `crop_only` zero-VRAM).
+  - Registered `vision-sleuth` console script and optional dependency groups in `pyproject.toml`, added `benchmarks` to `scripts/audit.py` ruff checks, and added `.github/workflows/ci.yml`.
+- **Verification Outputs**:
+  - `pytest -v` (CPU + RTX 5070 Ti GPU): **`78 passed in 16.62s`** (including `tests/test_integration_e2e.py::test_e2e_real_5070ti_agent_and_sse_replay` covering real GroundingDINO + SAM 2.1 + RapidOCR + Sandbox + provenance back-projection + Trace JSON + annotated PNG + SSE replay within `<= 5.0 GB` peak VRAM).
+  - `pytest -m "not gpu" -q`: **`76 passed, 2 deselected in 7.77s`**.
+  - `ruff check src tests scripts benchmarks`: **`All checks passed!`**.
+  - `vision-sleuth --help`: exit code `0`.
+  - Benchmark API reachability probe: `craigwu/vstar_bench`, `nielsr/countbench`, and `echo840/OCRBench` all reported `viewer: true` and `preview: true` on `datasets-server.huggingface.co`. (No partial manifests or synthetic scores committed.)
+
+### Remaining Live Gate Requirements (Need API Keys in `.env` or Local VLM)
+
+- **Gate 3**: Configure `.env` (`GEMINI_API_KEY` / `OPENAI_API_KEY` / `ANTHROPIC_API_KEY`, or local `Qwen2.5-VL-7B` endpoint) and run 5 real high-res images end-to-end into `docs/assets/phase3_samples/`.
+- **Gate 4**: Run `scripts/prepare_benchmarks.py` to lock full SHA256 manifests (`vstar_bench` 191, `countbench` 100, `hr_bench` 100), then execute Baseline-1 (`benchmarks/eval_baseline.json`).
+- **Gate 5**: Execute all 4 ablation tiers + Tier 4 local `Qwen2.5-VL-7B` on RTX 5070 Ti, generate Pareto plots and bad-case taxonomy, iterate v1.0 -> v1.1.
+- **Gate 6**: Capture 3 workbench screenshots + 1 demo GIF into `docs/assets/` using real live/replayed traces.
+
+
 

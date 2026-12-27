@@ -104,7 +104,7 @@ def _check_tests_and_lint(cpu_only: bool) -> tuple[bool, str]:
         return False, f"pytest failed: {detail}"
     pytest_summary = proc.stdout.strip().splitlines()[-1] if proc.stdout.strip() else "ok"
 
-    ruff_proc = _run([sys.executable, "-m", "ruff", "check", "src", "tests", "scripts"])
+    ruff_proc = _run([sys.executable, "-m", "ruff", "check", "src", "tests", "scripts", "benchmarks"])
     if ruff_proc.returncode != 0:
         detail = (ruff_proc.stdout + "\n" + ruff_proc.stderr).strip()[-400:]
         return False, f"ruff failed: {detail}"
