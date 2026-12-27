@@ -760,7 +760,27 @@ class VisionSleuthAgent:
                 break
 
             if should_stop_conclude:
-                trace.final_answer = self._synthesize_budget_answer(
+                synthesized = ""
+                if not accumulated_thoughts:
+                    try:
+                        force_resp = self.provider.generate(
+                            messages
+                            + [
+                                {
+                                    "role": "user",
+                                    "content": (
+                                        "Tool execution stopped after repeated errors. "
+                                        "Provide your best concise final answer directly from the visual evidence already shown."
+                                    ),
+                                }
+                            ],
+                            tools=None,
+                            image_policy="foveated",
+                        )
+                        synthesized = force_resp.content.strip()
+                    except Exception:  # noqa: BLE001
+                        synthesized = ""
+                trace.final_answer = synthesized or self._synthesize_budget_answer(
                     accumulated_thoughts, trace.stop_reason
                 )
                 self._emit_step(
@@ -768,7 +788,10 @@ class VisionSleuthAgent:
                     TraceStep(
                         step_index=len(trace.steps),
                         phase=AgentPhase.CONCLUDE,
-                        thought=f"Stopped after consecutive tool errors ({self.budget.max_consecutive_errors}).",
+                        thought=(
+                            synthesized
+                            or f"Stopped after consecutive tool errors ({self.budget.max_consecutive_errors})."
+                        ),
                         guard_event="tool_failure_cutoff",
                     ),
                     phase_history,

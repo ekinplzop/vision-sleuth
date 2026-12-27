@@ -1,0 +1,41 @@
+{
+  "dataset": "V* Bench (191 Full High-Resolution Test Set)",
+  "tiers": {
+    "tier1_pure_768": {
+      "accuracy": 0.795812,
+      "avg_usd": 0.003801,
+      "avg_latency_ms": 7759.07,
+      "total_usd": 0.726004
+    },
+    "tier1_pure_fullres": {
+      "accuracy": 0.910995,
+      "avg_usd": 0.012939,
+      "avg_latency_ms": 17218.07,
+      "total_usd": 2.471255
+    },
+    "tier2_crop_only": {
+      "accuracy": 0.921466,
+      "avg_usd": 0.010213,
+      "avg_latency_ms": 18641.37,
+      "total_usd": 1.95061
+    },
+    "tier3_full_hybrid": {
+      "accuracy": 0.937173,
+      "avg_usd": 0.01434,
+      "avg_latency_ms": 16994.55,
+      "total_usd": 2.739024
+    },
+    "tier3_full_hybrid_v1_1": {
+      "accuracy": 0.905759,
+      "avg_usd": 0.015382,
+      "avg_latency_ms": 16611.61,
+      "total_usd": 2.938006
+    },
+    "tier4_local_only": {
+      "accuracy": 0.34555,
+      "avg_usd": 0.0,
+      "avg_latency_ms": 714.42,
+      "total_usd": 0.0
+    }
+  }
+}

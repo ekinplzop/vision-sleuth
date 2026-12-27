@@ -15,6 +15,7 @@ from vision_sleuth.providers.base import (
     make_image_message_part,
 )
 from vision_sleuth.providers.gemini import GeminiProvider
+from vision_sleuth.providers.local_qwen_vl import LocalQwenVLProvider
 from vision_sleuth.providers.openai_compat import OpenAICompatProvider
 from vision_sleuth.providers.pricing import (
     LOCAL_PROVIDERS,
@@ -56,6 +57,8 @@ def create_provider(
             base_url=base_url,
             **kwargs,
         )
+    if prov in {"local_qwen_vl", "qwen_local"}:
+        return LocalQwenVLProvider(model=model, **kwargs)
     if prov in LOCAL_PROVIDERS or prov in {"openai_compat", "openai-compatible"}:
         return OpenAICompatProvider(
             model=model or "Qwen/Qwen2.5-VL-7B-Instruct",
@@ -75,6 +78,7 @@ __all__ = [
     "PRICING_TABLE",
     "AnthropicProvider",
     "GeminiProvider",
+    "LocalQwenVLProvider",
     "ModelPrice",
     "ModelResponse",
     "OpenAICompatProvider",

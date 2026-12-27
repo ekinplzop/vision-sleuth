@@ -231,5 +231,35 @@ StopReason=concluded | Mode=crop_only | Steps=4 | Citations=1 | Tokens(p/i/c)=29
 
 *Key insight: On ultra-high-res `V* Bench`, naive full-res raises accuracy by `+11.52 pp` over `768px` (`79.58% -> 91.10%`) at **`3.40x` cost** (`$0.726 -> $2.471`) and **`2.22x` latency** (`7.76s -> 17.22s`).*
 
+---
+
+## Phase 5 — Full 4-Tier Ablation Matrix, Pareto Analysis & Bad-Case Iteration (`v1.0 -> v1.1`)
+
+- **Status**: PASS
+- **Tag**: `phase-5`
+- **Summary**:
+  - Executed **all 4 ablation tiers (+ `v1.1` iteration)** across the **exact same 391 SHA256-locked items** (`2,346` total trace-audited evaluations, **`0` runtime errors**):
+    - Cloud tiers (`gpt-6.3-astra`): `tier1_pure_768`, `tier1_pure_fullres`, `tier2_crop_only`, `tier3_full_hybrid` (v1.0), `tier3_full_hybrid_v1_1` (v1.1).
+    - Local offline tier (RTX 5070 Ti `bfloat16`, **`$0.0000` API cost**): `tier4_local_only` (`Qwen/Qwen2.5-VL-3B-Instruct` + `GroundingDINO` + `SAM 2.1` + `RapidOCR` simultaneously resident!). *Note: selected `Qwen2.5-VL-3B-Instruct` pure `bf16` over 7B AWQ to run natively on Windows Blackwell `sm_120` `cu128` without fragile C++ AWQ extensions.*
+  - Added `src/vision_sleuth/providers/local_qwen_vl.py`, `scripts/download_local_vlm.py`, `benchmarks/build_ablation_matrix.py`, and upgraded `openai_compat.py` retry logic to catch `httpx.TransportError` (`[SSL: UNEXPECTED_EOF_WHILE_READING]`).
+  - Produced `benchmarks/eval_ablation_matrix.json`, `benchmarks/eval_ablation_vstar_pareto.json`, `docs/assets/bad_case_taxonomy.md`, and Pareto charts under `docs/assets/` and `docs/assets/vstar_pareto/`.
+
+### Full Ablation Matrix (`benchmarks/eval_ablation_matrix.json`, Identical SHA256 Manifests, `0` Errors)
+
+| Tier | `V* Bench` (191 full) | `V*` Img Tok | `CountBenchQA` (100) | `OCRBench` (100) | Overall Micro (391) | Overall Macro | Avg Latency | Avg USD / Q | Total USD | Avg Citations |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `tier1_pure_768` | **79.58%** (152/191) | 494.4 | **94.00%** (94/100) | **94.00%** (94/100) | 86.96% | 89.19% | 6.23 s | $0.002926 | $1.1442 | 0.00 |
+| `tier1_pure_fullres` | **91.10%** (174/191) | 2659.9 | **95.00%** (95/100) | **96.00%** (96/100) | 93.35% | 94.03% | 10.56 s | $0.007321 | $2.8623 | 0.00 |
+| `tier2_crop_only` | **92.15%** (176/191) | 1435.2 | **95.00%** (95/100) | **96.00%** (96/100) | **93.86%** | **94.38%** | 13.97 s | $0.008658 | $3.3852 | 0.89 |
+| **`tier3_full_hybrid` (v1.0)** | **`93.72%`** (179/191) | **1823.3** | 91.00% (91/100) | 95.00% (95/100) | 93.35% | 93.24% | 15.31 s | $0.014044 | $5.4912 | 0.98 |
+| **`tier3_full_hybrid_v1_1` (v1.1)** | 90.58% (173/191) | **1789.0** | **`94.00%`** (94/100) | 95.00% (95/100) | 92.58% | 93.19% | **12.79 s** | $0.012607 | $4.9295 | **1.14** |
+| `tier4_local_only` (3B, `$0`) | 34.56% (66/191) | — | 13.00% (13/100) | 32.00% (32/100) | 28.39% | 26.52% | **2.00 s** | **$0.000000** | **$0.0000** | 0.32 |
+
+### Key Honest Takeaways
+
+- **Cloud-edge hybrid (`Tier 3 v1.0`) on ultra-high-res `V* Bench` (191 full)**: **`+14.14 pp`** over `768px` baseline (`79.58% -> 93.72%`) and **`+2.62 pp`** over native 4K full-res (`91.10% -> 93.72%`), while cutting **`V*` image tokens by `31.5%`** (`2659.9 -> 1823.3`), matching native 4K latency (`16.99s` vs `17.22s`), and attaching pixel-grounded citations.
+- **`v1.0 -> v1.1` Bad-Case iteration trade-off** (full breakdown in `docs/assets/bad_case_taxonomy.md`): replacing blind OpenCV blob-counting heuristics with SoM-guided `detect_objects` recovered **`CountBenchQA` `+3.00 pp`** (`91.00% -> 94.00%`), cut `CountBenchQA` latency by **`-52.3%`** (`18.60s -> 8.88s`), and reduced overall `Tier 3` USD cost by **`-10.2%`** (`$5.49 -> $4.93`); however, the blanket anti-early-stop rule forced extra crops on already-clear `V* Bench` items and shifted `V*` from `93.72% -> 90.58%`. Best-of-breed takeaway for production: keep the SoM counting rule while relaxing the mandatory crop rule on high-confidence overview queries.
+- **Offline edge reality (`Tier 4`, RTX 5070 Ti `Qwen2.5-VL-3B-Instruct`)**: ran cleanly with zero OOM at **`$0.0000` API cost** (`0.71s/q` on `V* Bench`), but the 3B model struggled to emit reliable multi-turn JSON tool calls (`28.39%` micro acc), empirically quantifying why cloud-edge hybrid (`Tier 3`) delivers a **`+65 pp`** advantage over a tiny 3B offline planner.
+
 
 

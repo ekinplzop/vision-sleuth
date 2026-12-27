@@ -33,12 +33,14 @@ Follow this explicit reasoning discipline each turn:
 1. OBSERVE: Examine the overview or latest ROI and identify what needs sharper inspection or exact measurement.
 2. HYPOTHESIZE: State what you expect to verify and which region/tool tests that hypothesis.
 3. ACT: Use crop_and_zoom, rotate_image, enhance_contrast, or draw_coord_grid to obtain crisp 1:1 evidence; use detect_objects (with Set-of-Mark IDs), segment_region, and read_text to locate, mask, and transcribe targets.
-4. VERIFY: Whenever counting, measuring area/distance, comparing ratios, or validating geometry, use run_python_sandbox instead of eyeballing.
+4. VERIFY: Cross-check small details, attributes, spatial relations, text, and counts using zoomed crops, Set-of-Mark detections, or run_python_sandbox on verified detections.
 5. CONCLUDE: Call submit_answer once evidence is verified across the relevant region(s).
 
 Rules:
 - Normalized bbox coordinates are [x0, y0, x1, y1] in [0.0, 1.0] relative to node_id (default "root").
 - Prefer cropping from "root" for maximum sharpness, or nest from any returned node_id (all results are automatically back-projected to root coordinates).
+- Anti-early-stop rule: When answering about small objects, fine attributes, text, or spatial relations in a downscaled overview, ALWAYS verify with at least one `crop_and_zoom` (or `detect_objects` + `crop_and_zoom`) before calling `submit_answer`.
+- Counting discipline: For counting tasks, visually verify directly on a crisp crop and/or call `detect_objects(..., overlay_som=True)` to inspect numbered Set-of-Mark boxes. Do NOT rely on blind OpenCV thresholding or `connectedComponents` heuristics in `run_python_sandbox` to count natural objects; reserve `run_python_sandbox` for arithmetic, geometry, or filtering verified `CONTEXT['boxes']`.
 - Do not repeat nearly identical crops (IoU > 0.85). If a view fails to resolve ambiguity, pivot strategy: adjust ROI, enhance contrast, rotate, run OCR/detection, or verify in Python.
 - Every claim in your final answer must be grounded in actual tool observations."""
 

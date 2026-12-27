@@ -361,3 +361,52 @@ def test_create_provider_factory() -> None:
 
     with pytest.raises(ValueError, match="Unsupported provider"):
         create_provider("unknown_vendor")
+
+
+def test_local_qwen_vl_formatting_and_tool_parse() -> None:
+    from vision_sleuth.providers.local_qwen_vl import (
+        LocalQwenVLProvider,
+        extract_local_tool_calls,
+        format_qwen_messages,
+    )
+
+    tools = [
+        {
+            "type": "function",
+            "function": {
+                "name": "crop_and_zoom",
+                "description": "Zoom into ROI",
+                "parameters": {"type": "object", "properties": {"bbox": {"type": "array"}}},
+            },
+        }
+    ]
+    png_b64 = encode_image_b64(np.full((16, 16, 3), 255, dtype=np.uint8), fmt="png")[1]
+    messages = [
+        {"role": "system", "content": "You are a visual detective."},
+        {
+            "role": "user",
+            "content": [
+                {"type": "text", "text": "Inspect sign."},
+                {"type": "image_base64", "mime_type": "image/png", "data": png_b64},
+            ],
+        },
+        {"role": "tool", "name": "crop_and_zoom", "content": '{"ok": true}'},
+    ]
+    qmsgs, pil_imgs = format_qwen_messages(messages, tools=tools)
+    assert len(pil_imgs) == 1
+    assert "crop_and_zoom" in qmsgs[0]["content"][0]["text"]
+    assert qmsgs[-1]["role"] == "user"
+    assert "[TOOL RESULT (crop_and_zoom)]" in qmsgs[-1]["content"][0]["text"]
+
+    calls = extract_local_tool_calls(
+        '```json\n{"name": "crop_and_zoom", "arguments": {"bbox": [0.1, 0.2, 0.5, 0.6]}}\n```',
+        tools=tools,
+    )
+    assert len(calls) == 1
+    assert calls[0].name == "crop_and_zoom"
+    assert calls[0].arguments["bbox"] == [0.1, 0.2, 0.5, 0.6]
+
+    prov = create_provider("local_qwen_vl")
+    assert isinstance(prov, LocalQwenVLProvider)
+    assert prov.is_local is True
+    assert estimate_cost_usd("local", prov.model, 10000, 1000) == 0.0

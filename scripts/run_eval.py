@@ -46,11 +46,39 @@ def _tier_settings(tier: str) -> tuple[AgentMode, int, int, int]:
         return AgentMode.PURE, 4096, 4096, 2
     if tier == "tier2_crop_only":
         return AgentMode.CROP_ONLY, 768, 1024, 6
-    if tier == "tier3_full_hybrid":
+    if tier.startswith("tier3_full_hybrid"):
         return AgentMode.FULL, 768, 1024, 8
-    if tier == "tier4_local_only":
+    if tier.startswith("tier4_local_only"):
         return AgentMode.FULL, 768, 1024, 8
     raise ValueError(f"Unsupported tier: {tier}")
+
+
+class _LockedExpertPool:
+    """Thread-safe proxy serializing only GPU expert calls while overlapping cloud HTTP turns."""
+
+    def __init__(self, pool: ExpertPool) -> None:
+        self._pool = pool
+        self._lock = threading.Lock()
+
+    def detect(self, *args: Any, **kwargs: Any) -> dict[str, Any]:
+        with self._lock:
+            return self._pool.detect(*args, **kwargs)
+
+    def segment(self, *args: Any, **kwargs: Any) -> dict[str, Any]:
+        with self._lock:
+            return self._pool.segment(*args, **kwargs)
+
+    def ocr(self, *args: Any, **kwargs: Any) -> dict[str, Any]:
+        with self._lock:
+            return self._pool.ocr(*args, **kwargs)
+
+    def warmup(self, *args: Any, **kwargs: Any) -> dict[str, float]:
+        with self._lock:
+            return self._pool.warmup(*args, **kwargs)
+
+    def unload(self, *args: Any, **kwargs: Any) -> dict[str, Any]:
+        with self._lock:
+            return self._pool.unload(*args, **kwargs)
 
 
 def _build_query(item: EvalItem, mode: AgentMode) -> str:
@@ -64,18 +92,20 @@ def _eval_one_item(
     item: EvalItem,
     benchmark: str,
     tier: str,
+    trace_subdir: str,
     provider_name: str,
     model_name: str,
     base_url: str | None,
     traces_dir: Path,
     resume: bool,
-    expert_pool: ExpertPool | None,
-    pool_lock: threading.Lock | None,
+    expert_pool: Any | None,
     max_usd_per_item: float,
     image_format: str,
+    shared_provider: Any | None = None,
+    provider_lock: threading.Lock | None = None,
 ) -> dict[str, Any]:
     mode, ov_max, zoom_max, max_steps = _tier_settings(tier)
-    trace_path = traces_dir / tier / benchmark / f"{item.item_id}.json"
+    trace_path = traces_dir / trace_subdir / benchmark / f"{item.item_id}.json"
     try:
         trace_rel = trace_path.resolve().relative_to(REPO_ROOT.resolve()).as_posix()
     except ValueError:
@@ -121,11 +151,16 @@ def _eval_one_item(
     query = _build_query(item, mode)
     assert_no_prompt_leakage(query, item)
 
-    provider = create_provider(
-        provider=provider_name,
-        model=model_name,
-        base_url=base_url,
-        timeout_s=90.0,
+    owns_provider = shared_provider is None
+    provider = (
+        shared_provider
+        if shared_provider is not None
+        else create_provider(
+            provider=provider_name,
+            model=model_name,
+            base_url=base_url,
+            timeout_s=90.0,
+        )
     )
     t0 = time.perf_counter()
     try:
@@ -145,8 +180,8 @@ def _eval_one_item(
             expert_pool=expert_pool,
             image_format=image_format,
         )
-        if pool_lock is not None and mode == AgentMode.FULL:
-            with pool_lock:
+        if provider_lock is not None:
+            with provider_lock:
                 trace = agent.run(image=img_path, query=query, trace_out=trace_path)
         else:
             trace = agent.run(image=img_path, query=query, trace_out=trace_path)
@@ -196,7 +231,8 @@ def _eval_one_item(
             "resumed": False,
         }
     finally:
-        provider.close()
+        if owns_provider:
+            provider.close()
 
 
 def _summarize_rows(rows: list[dict[str, Any]]) -> dict[str, Any]:
@@ -247,6 +283,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--max-usd-per-item", type=float, default=0.35)
     parser.add_argument("--image-format", choices=("jpeg", "png"), default="jpeg")
     parser.add_argument("--traces-dir", type=Path, default=REPO_ROOT / "traces" / "eval")
+    parser.add_argument("--traces-subdir", default=None, help="Optional override subdir name per tier.")
     parser.add_argument("--output", type=Path, default=REPO_ROOT / "benchmarks" / "eval_baseline.json")
     parser.add_argument("--resume", action="store_true")
     parser.add_argument("--env-file", default=".env")
@@ -282,19 +319,31 @@ def main(argv: list[str] | None = None) -> int:
 
     for tier in tier_names:
         mode, ov_max, zoom_max, max_steps = _tier_settings(tier)
-        expert_pool: ExpertPool | None = None
-        pool_lock: threading.Lock | None = None
-        effective_workers = max(1, int(args.workers))
+        trace_subdir = args.traces_subdir if (args.traces_subdir and len(tier_names) == 1) else tier
+        raw_pool: ExpertPool | None = None
+        locked_pool: _LockedExpertPool | None = None
+        shared_provider: Any | None = None
+        provider_lock: threading.Lock | None = None
+        is_local_vlm = args.provider.strip().lower() in {"local_qwen_vl", "qwen_local"}
+        effective_workers = 1 if is_local_vlm else max(1, int(args.workers))
         if mode == AgentMode.FULL:
-            expert_pool = ExpertPool(cache_dir=REPO_ROOT / ".cache" / "eval_tool_cache", dtype="bfloat16")
-            pool_lock = threading.Lock()
-            effective_workers = 1  # Avoid concurrent GPU contention on local 5070 Ti
+            raw_pool = ExpertPool(cache_dir=REPO_ROOT / ".cache" / "eval_tool_cache", dtype="bfloat16")
+            raw_pool.warmup()
+            locked_pool = _LockedExpertPool(raw_pool)
+        if is_local_vlm:
+            shared_provider = create_provider(
+                provider=args.provider,
+                model=args.model,
+                base_url=args.base_url,
+            )
+            provider_lock = threading.Lock()
 
         tier_results: dict[str, Any] = {
             "mode": mode.value,
             "overview_max_side": ov_max,
             "zoom_max_side": zoom_max,
             "max_steps": max_steps,
+            "trace_subdir": trace_subdir,
             "benchmarks": {},
         }
         all_rows: list[dict[str, Any]] = []
@@ -314,15 +363,17 @@ def main(argv: list[str] | None = None) -> int:
                             it,
                             bname,
                             tier,
+                            trace_subdir,
                             args.provider,
                             args.model,
                             args.base_url,
                             args.traces_dir,
                             args.resume,
-                            expert_pool,
-                            pool_lock,
+                            locked_pool,
                             args.max_usd_per_item,
                             args.image_format,
+                            shared_provider,
+                            provider_lock,
                         )
                         for it in items
                     ]
@@ -361,8 +412,10 @@ def main(argv: list[str] | None = None) -> int:
                 all_rows.extend(rows)
                 print(f"  DONE {tier}/{bname}: {json.dumps(summary)}", flush=True)
         finally:
-            if expert_pool is not None:
-                expert_pool.unload()
+            if raw_pool is not None:
+                raw_pool.unload()
+            if shared_provider is not None:
+                shared_provider.close()
 
         tier_results["overall_micro"] = _summarize_rows(all_rows)
         macro_acc = (

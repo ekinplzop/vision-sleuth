@@ -19,7 +19,8 @@ TIER_DISPLAY_LABELS: dict[str, str] = {
     "tier1_pure_768": "Tier 1a: Pure 768px",
     "tier1_pure_fullres": "Tier 1b: Pure Full-Res",
     "tier2_crop_only": "Tier 2: Crop-Only Agent",
-    "tier3_full_hybrid": "Tier 3: Full Hybrid (5070 Ti)",
+    "tier3_full_hybrid": "Tier 3: Full Hybrid v1.0 (5070 Ti)",
+    "tier3_full_hybrid_v1_1": "Tier 3: Full Hybrid v1.1 (5070 Ti)",
     "tier4_local_only": "Tier 4: Local-Only (5070 Ti)",
 }
 
@@ -27,7 +28,8 @@ TIER_COLORS: dict[str, str] = {
     "tier1_pure_768": "#64748b",
     "tier1_pure_fullres": "#94a3b8",
     "tier2_crop_only": "#f59e0b",
-    "tier3_full_hybrid": "#2563eb",
+    "tier3_full_hybrid": "#60a5fa",
+    "tier3_full_hybrid_v1_1": "#2563eb",
     "tier4_local_only": "#10b981",
 }
 
@@ -145,8 +147,16 @@ def _render_single_chart(
     if y_span <= 0:
         y_span = 10.0
 
-    ax.set_xlim(min(xs_all) - 0.14 * x_span, max(xs_all) + 0.24 * x_span)
-    ax.set_ylim(max(0.0, min(ys_all) - 0.18 * y_span), min(105.0, max(ys_all) + 0.20 * y_span))
+    _offset_map: dict[str, tuple[int, int]] = {
+        "tier4_local_only": (12, -8),
+        "tier1_pure_768": (-36, 18),
+        "tier1_pure_fullres": (-62, -34),
+        "tier2_crop_only": (-68, 16),
+        "tier3_full_hybrid": (-40, 22),
+        "tier3_full_hybrid_v1_1": (-10, -40),
+    }
+    ax.set_xlim(min(xs_all) - 0.16 * x_span, max(xs_all) + 0.30 * x_span)
+    ax.set_ylim(max(0.0, min(ys_all) - 0.22 * y_span), min(108.0, max(ys_all) + 0.24 * y_span))
 
     for idx, pt in enumerate(points):
         xv = float(getattr(pt, x_attr))
@@ -163,31 +173,32 @@ def _render_single_chart(
             zorder=4 if is_frontier else 3,
             label=f"{pt.label}{' ★' if is_frontier else ''}",
         )
-        y_offset = 10 if idx % 2 == 0 else -15
-        x_offset = 8
+        default_off = (10, 12 if idx % 2 == 0 else -22)
+        x_offset, y_offset = _offset_map.get(pt.tier, default_off)
         ax.annotate(
             f"{pt.label}\n({yv:.1f}%, {x_fmt.format(xv)})",
             xy=(xv, yv),
             xytext=(x_offset, y_offset),
             textcoords="offset points",
-            fontsize=7.8,
+            fontsize=7.6,
             color="#0f172a",
             fontweight="bold" if is_frontier else "normal",
-            bbox={"boxstyle": "round,pad=0.22", "fc": "#ffffff", "ec": "#cbd5e1", "alpha": 0.9},
+            arrowprops={"arrowstyle": "-", "color": "#94a3b8", "lw": 0.7},
+            bbox={"boxstyle": "round,pad=0.24", "fc": "#ffffff", "ec": "#cbd5e1", "alpha": 0.94},
             zorder=5,
         )
 
     ax.set_xlabel(x_label, fontsize=10.5, fontweight="bold", color="#0f172a")
     ax.set_ylabel("Accuracy (%)", fontsize=10.5, fontweight="bold", color="#0f172a")
-    ax.set_title(title, fontsize=12.0, fontweight="bold", color="#0f172a", pad=12)
+    ax.set_title(title, fontsize=10.5, fontweight="bold", color="#0f172a", pad=12)
     ax.grid(True, linestyle=":", color="#cbd5e1", linewidth=0.9, zorder=1)
     ax.spines["top"].set_visible(False)
     ax.spines["right"].set_visible(False)
-    ax.legend(loc="lower right", fontsize=8.0, frameon=True, facecolor="#ffffff", edgecolor="#cbd5e1")
+    ax.legend(loc="lower right", fontsize=7.8, frameon=True, facecolor="#ffffff", edgecolor="#cbd5e1")
 
     output_path.parent.mkdir(parents=True, exist_ok=True)
     fig.tight_layout()
-    fig.savefig(output_path, dpi=160)
+    fig.savefig(output_path, dpi=160, bbox_inches="tight", pad_inches=0.18)
     plt.close(fig)
     return output_path
 
@@ -205,7 +216,7 @@ def plot_pareto_charts(
         points,
         x_attr="avg_usd",
         x_label="Average Cost per Question (USD)",
-        title=f"VisionSleuth Pareto Frontier: Accuracy vs Cost ({dataset})",
+        title=f"VisionSleuth Pareto: Accuracy vs Cost\n{dataset}",
         output_path=out_dir / "pareto_accuracy_vs_usd.png",
         x_fmt="${:.4f}",
     )
@@ -213,7 +224,7 @@ def plot_pareto_charts(
         points,
         x_attr="avg_latency_s",
         x_label="Average Latency per Question (s)",
-        title=f"VisionSleuth Pareto Frontier: Accuracy vs Latency ({dataset})",
+        title=f"VisionSleuth Pareto: Accuracy vs Latency\n{dataset}",
         output_path=out_dir / "pareto_accuracy_vs_latency.png",
         x_fmt="{:.2f}s",
     )

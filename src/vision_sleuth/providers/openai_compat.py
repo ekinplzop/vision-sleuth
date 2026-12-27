@@ -149,17 +149,18 @@ class OpenAICompatProvider(VLMProvider):
         t0 = time.perf_counter()
         resp: httpx.Response | None = None
         last_exc: Exception | None = None
-        for attempt in range(3):
+        max_attempts = 4
+        for attempt in range(max_attempts):
             try:
                 resp = self._client.post(url, headers=headers, json=payload)
-                if resp.status_code in retry_statuses and attempt < 2:
+                if resp.status_code in retry_statuses and attempt < max_attempts - 1:
                     time.sleep(2.0 * (attempt + 1))
                     continue
                 resp.raise_for_status()
                 break
-            except httpx.TimeoutException as exc:
+            except (httpx.TimeoutException, httpx.TransportError) as exc:
                 last_exc = exc
-                if attempt < 2:
+                if attempt < max_attempts - 1:
                     time.sleep(2.0 * (attempt + 1))
                     continue
                 raise
