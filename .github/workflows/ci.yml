@@ -30,3 +30,24 @@ jobs:
 
       - name: Run repository gate audit (CPU-only)
         run: python scripts/audit.py --cpu-only
+
+  cpp-ops-linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install build & test dependencies
+        run: |
+          python -m pip install --upgrade pip
+          sudo apt-get update && sudo apt-get install -y --no-install-recommends cmake ninja-build g++
+          pip install -e ".[cpp,dev]"
+
+      - name: Build C++20 pybind11 ops
+        run: python scripts/build_cpp.py
+
+      - name: Run C++20 alignment & image_ops tests
+        run: python -m pytest tests/test_cpp_ops.py tests/test_image_ops.py -v

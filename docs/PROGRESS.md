@@ -320,9 +320,23 @@ StopReason=concluded | Mode=crop_only | Steps=4 | Citations=1 | Tokens(p/i/c)=29
 
 - **Honest End-to-End Context**: While single-operator CPU geometry/layout speedups are `7.15×–388.58×`, their share of local GPU expert inference (`GroundingDINO` P50 `119.925 ms`, `SAM 2.1` P50 `57.877 ms`, `RapidOCR` P50 `193.86 ms`) and full multi-turn cloud-VLM latency (`Tier 3 v1.0` `15.31 s`, `v1.1` `12.79 s`) is small. These kernels primarily eliminate worst-case CPU tail latency during dense proposal filtering, mask cleanup, and crowded SoM rendering.
 
-### Next
+---
 
-- **Phase 8 (`v1.0.0`)**: finalize `README.md`, `docs/DESIGN.md`, `docs/ARCHITECTURE_AND_INTERVIEW.md`, full strict audit, commit, and tag `v1.0.0`.
+## Phase 8 — Final Documentation, Design Whitepaper, Interview Playbook & `v1.0.0` Release (`tag: phase-8`, `tag: v1.0.0`)
+
+### Completed
+
+- **`README.md`**: complete project overview with embedded Workbench demo GIF + 3 screenshots, Mermaid architecture flowchart, verbatim 4-tier (+ `v1.1`) ablation matrix (`benchmarks/eval_ablation_matrix.json`, `2,346` runs / `0` errors), all 4 Pareto frontier charts, RTX 5070 Ti visual expert & cache table (`benchmarks/vision_tools_5070ti.json`), C++20 / `pybind11` acceleration table (`benchmarks/cpp_ops_bench.json`), reproducible CLI/Workbench/eval commands, documentation index, and honest limitations.
+- **`docs/DESIGN.md`**: full system design whitepaper covering foveated vision policy, exact 3×3 homogeneous affine Coordinate Provenance Tree derivations (including pixel-center `0.5*(s-1)` resize, right-angle & arbitrary rotation, letterbox pad, inverse/mask projection), Blackwell `sm_120` cloud-edge VRAM budget, 3-layer sandbox security model, `LoopGuard` state machine, C++20 kernel algorithms, and anti-leakage eval / Workbench replay architecture.
+- **`docs/ARCHITECTURE_AND_INTERVIEW.md`**: 3 paste-ready resume project descriptions (AI Agent / CV & Systems / Full-Stack concise) + 20 deep-dive technical interview Q&As grounded in real benchmark numbers and debugging stories from this repository.
+- **`.github/workflows/ci.yml`**: retained `cpu-audit` job and added `cpp-ops-linux` job to build and verify C++20 `pybind11` ops + exact alignment tests on Linux CI.
+
+### Gate 8 Release Readiness
+
+- All relative markdown links and image embeds verified on disk.
+- Full test suite (`pytest -v`), CPU-only parity (`pytest -m "not gpu" -v`), `ruff check src tests scripts benchmarks`, and `scripts/audit.py` (`0` local paths across `6` markdown files, `0` leakage, `3` locked manifests verified, `8` benchmark JSONs valid) passed.
+- Tagged `phase-8` and `v1.0.0`.
+
 
 
 
