@@ -116,7 +116,7 @@
   }
 
   /* ─── Trace Loading ────────────────────────────────────────────────────── */
-  async function loadTraceList() {
+  async function loadTraceList(preferredTrace = "") {
     try {
       const res = await fetch("/api/traces", { cache: "no-store" });
       if (!res.ok) return;
@@ -137,10 +137,18 @@
         opt.textContent = `${trace.title} (${trace.step_count} steps)`;
         els.tracePicker.appendChild(opt);
       });
-      state.selectedTraceId = state.traces[0].trace_id;
+      let initial = state.traces[0];
+      if (preferredTrace) {
+        const matched = state.traces.find((t) => {
+          const stem = t.filename ? t.filename.replace(/\.json$/i, "") : "";
+          return t.trace_id === preferredTrace || t.filename === preferredTrace || stem === preferredTrace;
+        });
+        if (matched) initial = matched;
+      }
+      state.selectedTraceId = initial.trace_id;
       els.tracePicker.value = state.selectedTraceId;
-      if (state.traces[0].query && !els.queryInput.value) {
-        els.queryInput.value = state.traces[0].query;
+      if (initial.query && !els.queryInput.value) {
+        els.queryInput.value = initial.query;
       }
     } catch {
       setStatus("error", "Failed to load traces list");
@@ -352,21 +360,26 @@
 
           // Label pill
           const labelParts = [];
-          if (c.label) labelParts.push(c.label);
+          const hasSom = layer === "som" || c.som_id !== undefined;
+          if (c.label && !(hasSom && c.label.length > 18)) {
+            labelParts.push(c.label);
+          }
           if (typeof c.score === "number") labelParts.push(c.score.toFixed(2));
           if (labelParts.length > 0 && (isActive || state.view.scale > 0.35)) {
-            const text = labelParts.join(" ");
+            const rawText = labelParts.join(" ");
+            const text = rawText.length > 24 ? `${rawText.slice(0, 23)}…` : rawText;
             const fontSize = Math.max(10, 12) * invScale;
             ctx.font = `600 ${fontSize}px ${getComputedStyle(document.body).fontFamily}`;
             const tw = ctx.measureText(text).width;
             const padX = 5 * invScale;
             const pillH = fontSize + 6 * invScale;
+            const pillX = hasSom ? c.x0 + 18 * invScale : c.x0;
             const py = Math.max(0, c.y0 - pillH);
             ctx.fillStyle = palette.badge;
-            ctx.fillRect(c.x0, py, tw + padX * 2, pillH);
+            ctx.fillRect(pillX, py, tw + padX * 2, pillH);
             ctx.fillStyle = "#ffffff";
             ctx.textBaseline = "middle";
-            ctx.fillText(text, c.x0 + padX, py + pillH / 2);
+            ctx.fillText(text, pillX + padX, py + pillH / 2);
           }
 
           // SoM numbered circular badge
@@ -575,18 +588,23 @@
     }
   }
 
-  async function runStream() {
+  async function runStream(options = {}) {
     if (state.streaming && state.abortController) {
       state.abortController.abort();
       return;
     }
+
+    const opts = options && typeof options === "object" && !(options instanceof Event) ? options : {};
+    const delayMs = typeof opts.delayMs === "number" ? opts.delayMs : (state.mode === "replay" ? 180 : 0);
+    const focusStep = Number.isInteger(opts.focusStep) ? opts.focusStep : null;
+    const openSandbox = Boolean(opts.openSandbox);
 
     const payload = {
       mode: state.mode,
       query: els.queryInput.value.trim(),
       trace_id: state.mode === "replay" ? (els.tracePicker.value || null) : null,
       file_id: state.uploadedFileId,
-      replay_delay_ms: state.mode === "replay" ? 180 : 0,
+      replay_delay_ms: state.mode === "replay" ? delayMs : 0,
     };
 
     if (state.mode === "replay" && !payload.trace_id) {
@@ -663,6 +681,23 @@
               els.answerBanner.classList.remove("hidden");
             }
             setStatus("done", `Completed · ${state.steps.length} steps`);
+            if (focusStep !== null) {
+              selectStep(focusStep, true);
+            } else {
+              state.activeStepIndex = null;
+              els.timelineList.querySelectorAll(".step-card.active").forEach((card) => {
+                card.classList.remove("active");
+              });
+            }
+            if (openSandbox) {
+              els.timelineList.querySelectorAll(".sandbox-details").forEach((d) => {
+                d.open = true;
+              });
+              const targetCard = focusStep !== null
+                ? els.timelineList.querySelector(`.step-card[data-step-index="${focusStep}"]`)
+                : els.timelineList.querySelector(".step-card .sandbox-details")?.closest(".step-card");
+              if (targetCard) targetCard.scrollIntoView({ behavior: "auto", block: "nearest" });
+            }
             fitToView();
           } else if (event === "error") {
             appendErrorCard(data.message || "Stream error occurred.");
@@ -794,9 +829,21 @@
   window.addEventListener("resize", resizeCanvas);
 
   // Initialize
-  resizeCanvas();
-  updateRunButtonLabel();
-  pollHealth();
-  loadTraceList();
-  setInterval(pollHealth, 10000);
+  (async () => {
+    resizeCanvas();
+    updateRunButtonLabel();
+    pollHealth();
+    const params = new URLSearchParams(window.location.search);
+    const traceParam = params.get("trace") || "";
+    const autoplay = params.get("autoplay") === "1";
+    const fast = params.get("fast") === "1";
+    const openSandbox = params.get("open_sandbox") === "1";
+    const stepRaw = params.get("step");
+    const focusStep = stepRaw !== null && /^\d+$/.test(stepRaw) ? Number(stepRaw) : null;
+    await loadTraceList(traceParam);
+    setInterval(pollHealth, 10000);
+    if (autoplay && state.selectedTraceId) {
+      runStream({ delayMs: fast ? 0 : 180, focusStep, openSandbox });
+    }
+  })();
 })();

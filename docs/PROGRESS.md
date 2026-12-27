@@ -261,5 +261,43 @@ StopReason=concluded | Mode=crop_only | Steps=4 | Citations=1 | Tokens(p/i/c)=29
 - **`v1.0 -> v1.1` Bad-Case iteration trade-off** (full breakdown in `docs/assets/bad_case_taxonomy.md`): replacing blind OpenCV blob-counting heuristics with SoM-guided `detect_objects` recovered **`CountBenchQA` `+3.00 pp`** (`91.00% -> 94.00%`), cut `CountBenchQA` latency by **`-52.3%`** (`18.60s -> 8.88s`), and reduced overall `Tier 3` USD cost by **`-10.2%`** (`$5.49 -> $4.93`); however, the blanket anti-early-stop rule forced extra crops on already-clear `V* Bench` items and shifted `V*` from `93.72% -> 90.58%`. Best-of-breed takeaway for production: keep the SoM counting rule while relaxing the mandatory crop rule on high-confidence overview queries.
 - **Offline edge reality (`Tier 4`, RTX 5070 Ti `Qwen2.5-VL-3B-Instruct`)**: ran cleanly with zero OOM at **`$0.0000` API cost** (`0.71s/q` on `V* Bench`), but the 3B model struggled to emit reliable multi-turn JSON tool calls (`28.39%` micro acc), empirically quantifying why cloud-edge hybrid (`Tier 3`) delivers a **`+65 pp`** advantage over a tiny 3B offline planner.
 
+---
+
+## Phase 6 — Visual Detective Workbench Verification & Demo Assets (`tag: phase-6`)
+
+### Completed
+
+- **Backend Replay Compatibility (`src/vision_sleuth/server/replay.py`, `src/vision_sleuth/server/app.py`)**:
+  - Extended `_extract_bbox_dict()` to normalize Phase 3 `Citation` dicts (`root_bbox` / `source_bbox`, `root_polygon`, `kind`, `source_node_id`) and auto-extract `som_id` from `#N <label>` detection labels while keeping full backward compatibility with flat/legacy trace formats.
+  - Extended `_normalize_step()` and `normalize_trace()` to extract Phase 3 `tool_executions` summaries/args/`sandbox_code`/`sandbox_stdout`, `image_tokens`, `total_prompt_tokens + total_image_tokens + total_completion_tokens`, `total_estimated_usd`, and safely resolve `image_name` -> `/api/uploads/<image_name>` via `TraceStore(traces_dir, uploads_dir=...)`.
+  - Normalized live SSE `step` events through `_normalize_step()` in `create_default_live_runner()`.
+- **Frontend Workbench Polish (`web/app.js`, `web/index.html`, `web/styles.css`)**:
+  - Added deep-link URL query parameters (`?trace=`, `autoplay=1`, `fast=1`, `step=<N>`, `open_sandbox=1`) and full-opacity display of all citations after replay completion (unless a specific step is focused).
+  - Compacted long SoM detection pill labels (showing crisp score pills next to numbered purple `#N` badges), added inline SVG favicon (zero `404`), and enabled `color-scheme: dark` with wrapped sandbox code/stdout output.
+- **Tests (`tests/test_server.py`)**:
+  - Added `test_phase3_trace_record_normalization_and_image_resolution` covering real Phase 3 `TraceRecord` normalization, `/api/uploads/<image_name>` resolution, SoM extraction, sandbox output, and SSE replay.
+
+### Gate 6 Verification Evidence
+
+- **HTTP Smoke (`uvicorn vision_sleuth.server.app:app` serving `docs/assets/phase3_samples` + `data/phase3_samples`)**:
+  - `GET /api/health` -> `200 OK`, `cuda_available: true`, `NVIDIA GeForce RTX 5070 Ti` (`0.00 / 15.92 GB`).
+  - `GET /api/traces` -> `200 OK`, all `5` Phase 3 traces listed with resolved `/api/uploads/<image_name>` URLs (`case_01_times_square_ocr`: `5` steps / `8,981` tok / `$0.0170`; `case_02_produce_counting`: `5` steps / `9,509` tok / `$0.0174`; `case_03_manhattan_spatial`: `14` steps / `93,786` tok / `$0.1265`; `case_04_bookshelf_detail`: `6` steps / `12,789` tok / `$0.0222`; `case_05_restaurant_spatial`: `5` steps / `10,163` tok / `$0.0155`).
+  - `GET /api/uploads/dense_street.jpg` -> `200 OK` (`678,507` bytes).
+  - `POST /api/investigate/stream` (`mode="replay"`, `trace_id="case_01_times_square_ocr"`) -> `7` SSE events (`meta` .. `done`).
+- **Headless Edge CDP Verification (`1600×960`)**:
+  - `Console errors: 0`, `JS exceptions: 0`, `Log errors: 0` (including zero network 404s).
+- **Captured Demo Assets (`docs/assets/`)**:
+  - `docs/assets/workbench_01_ocr.png` (`808,984` bytes): Times Square 2048px signage OCR replay (`crop_1` RXR + `crop_2` CHAMPS).
+  - `docs/assets/workbench_02_counting.png` (`1,226,842` bytes): Produce crate counting replay with expanded Python Sandbox Verification (`[5, 5, 5] 15`).
+  - `docs/assets/workbench_03_spatial.png` (`900,712` bytes): 14-step Manhattan intersection replay with Step `#9` focused (7 GroundingDINO detections + SoM badges `#1`–`#7` + dimmed ancestor zoom ROIs).
+  - `docs/assets/workbench_demo.gif` (`2.61 MB`, `9` frames at `1280×768`): animated step-by-step replay of `case_03_manhattan_spatial` with bidirectional step/citation highlighting.
+- **Note**: Demo images remain verified locally under gitignored `data/phase3_samples/`; screenshots and GIF are self-contained under `docs/assets/`.
+
+### Next
+
+- **Phase 7 (Optional C++20/pybind11)**: transparently skipped (no MSVC `cl.exe` / CMake installed on host).
+- **Phase 8 (`v1.0.0`)**: finalize `README.md`, `docs/DESIGN.md`, `docs/ARCHITECTURE_AND_INTERVIEW.md`, full strict audit, commit, and tag `v1.0.0`.
+
+
 
 

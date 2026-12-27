@@ -1,4 +1,5 @@
 :root {
+  color-scheme: dark;
   --bg-root: #0b0e14;
   --bg-surface: #111620;
   --bg-elevated: #171d2b;
@@ -686,6 +687,8 @@ html, body {
   font-size: 11px;
   line-height: 1.4;
   overflow-x: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
   color: #cbd5e1;
   border-top: 1px solid var(--border);
 }

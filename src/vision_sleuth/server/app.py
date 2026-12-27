@@ -19,6 +19,7 @@ from PIL import Image, UnidentifiedImageError
 from vision_sleuth import __version__
 from vision_sleuth.server.replay import (
     TraceStore,
+    _normalize_step,
     iter_replay_events,
     resolve_safe_child,
     validate_safe_id,
@@ -116,7 +117,7 @@ def create_app(
         else _default_path("VISION_SLEUTH_WEB_DIR", REPO_ROOT / "web")
     )
 
-    store = TraceStore(resolved_traces)
+    store = TraceStore(resolved_traces, uploads_dir=resolved_uploads)
 
     application = FastAPI(
         title="VisionSleuth Visual Detective Workbench",
@@ -342,7 +343,7 @@ def create_default_live_runner() -> LiveRunner:
             event_queue.put(
                 StreamEvent(
                     event="step",
-                    data=step.model_dump(mode="json"),
+                    data=_normalize_step(step.model_dump(mode="json"), index=step.step_index),
                 )
             )
 

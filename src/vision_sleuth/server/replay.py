@@ -12,6 +12,7 @@ from typing import Any
 from vision_sleuth.server.schemas import StreamEvent, TraceSummary
 
 SAFE_ID_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$")
+SOM_LABEL_RE = re.compile(r"^#(\d+)\s+(.*)$")
 
 
 def validate_safe_id(identifier: str) -> str:
@@ -61,53 +62,114 @@ def _coerce_opt_int(value: Any) -> int | None:
 
 
 def _extract_bbox_dict(item: Any, fallback_type: str = "box") -> dict[str, Any] | None:
-    """Normalize a bbox/detection/ROI/SoM citation into a consistent dict."""
+    """Normalize a bbox/detection/ROI/SoM/Phase 3 Citation dict into a consistent dict."""
     if not isinstance(item, dict):
         return None
 
+    item_type = item.get("type") or item.get("kind") or fallback_type
+    raw_label = str(item.get("label") or item.get("text") or "")
+    som_id = item.get("som_id") if item.get("som_id") is not None else item.get("id")
+    if som_id is None and raw_label:
+        match = SOM_LABEL_RE.match(raw_label)
+        if match:
+            som_id = int(match.group(1))
+            raw_label = match.group(2)
+
+    node_id = item.get("node_id") if item.get("node_id") is not None else item.get("source_node_id")
+    polygon = item.get("root_polygon") if item.get("root_polygon") is not None else item.get("polygon")
+    nested_score: Any = None
+
     bbox_raw = item.get("bbox")
+    root_bbox = item.get("root_bbox")
+    source_bbox = item.get("source_bbox")
     if isinstance(bbox_raw, (list, tuple)) and len(bbox_raw) == 4:
         x0, y0, x1, y1 = (float(bbox_raw[i]) for i in range(4))
+    elif isinstance(root_bbox, dict) and all(k in root_bbox for k in ("x0", "y0", "x1", "y1")):
+        x0, y0, x1, y1 = (
+            float(root_bbox["x0"]),
+            float(root_bbox["y0"]),
+            float(root_bbox["x1"]),
+            float(root_bbox["y1"]),
+        )
+        nested_score = root_bbox.get("score")
+    elif isinstance(source_bbox, dict) and all(k in source_bbox for k in ("x0", "y0", "x1", "y1")):
+        x0, y0, x1, y1 = (
+            float(source_bbox["x0"]),
+            float(source_bbox["y0"]),
+            float(source_bbox["x1"]),
+            float(source_bbox["y1"]),
+        )
+        nested_score = source_bbox.get("score")
     elif all(k in item for k in ("x0", "y0", "x1", "y1")):
         x0, y0, x1, y1 = (float(item["x0"]), float(item["y0"]), float(item["x1"]), float(item["y1"]))
     elif all(k in item for k in ("x", "y", "w", "h")):
         x0, y0 = float(item["x"]), float(item["y"])
         x1, y1 = x0 + float(item["w"]), y0 + float(item["h"])
-    elif "polygon" in item and isinstance(item["polygon"], list):
+    elif isinstance(polygon, list):
         return {
-            "type": item.get("type", fallback_type),
-            "label": item.get("label") or item.get("text") or "",
+            "type": item_type,
+            "label": raw_label,
             "score": item.get("score") if item.get("score") is not None else item.get("confidence"),
-            "som_id": item.get("som_id") if item.get("som_id") is not None else item.get("id"),
-            "node_id": item.get("node_id"),
-            "polygon": item["polygon"],
+            "som_id": som_id,
+            "node_id": node_id,
+            "polygon": polygon,
             "color": item.get("color"),
         }
     else:
         return None
 
     normalized: dict[str, Any] = {
-        "type": item.get("type", fallback_type),
+        "type": item_type,
         "x0": x0,
         "y0": y0,
         "x1": x1,
         "y1": y1,
         "bbox": [x0, y0, x1, y1],
-        "label": item.get("label") or item.get("text") or "",
+        "label": raw_label,
     }
-    score = item.get("score") if item.get("score") is not None else item.get("confidence")
+    score = item.get("score")
+    if score is None:
+        score = item.get("confidence")
+    if score is None:
+        score = nested_score
     if score is not None:
         normalized["score"] = float(score)
-    som_id = item.get("som_id") if item.get("som_id") is not None else item.get("id")
     if som_id is not None:
         normalized["som_id"] = som_id
-    if item.get("node_id") is not None:
-        normalized["node_id"] = item["node_id"]
-    if item.get("polygon") is not None:
-        normalized["polygon"] = item["polygon"]
+    if node_id is not None:
+        normalized["node_id"] = node_id
+    if polygon is not None:
+        normalized["polygon"] = polygon
     if item.get("color") is not None:
         normalized["color"] = item["color"]
     return normalized
+
+
+def _summarize_planned_tool_calls(raw_tool_calls_json: Any) -> str:
+    """Build a concise thought summary from Phase 3 ``raw_tool_calls_json``."""
+    if not raw_tool_calls_json or not isinstance(raw_tool_calls_json, str):
+        return ""
+    try:
+        calls = json.loads(raw_tool_calls_json)
+    except json.JSONDecodeError:
+        return ""
+    if not isinstance(calls, list) or not calls:
+        return ""
+    parts: list[str] = []
+    for call in calls:
+        if not isinstance(call, dict):
+            continue
+        fn = call.get("function") if isinstance(call.get("function"), dict) else call
+        name = fn.get("name")
+        if not name:
+            continue
+        args = fn.get("arguments")
+        if isinstance(args, str) and len(args) > 90:
+            args = args[:87] + "..."
+        parts.append(f"{name}({args})" if args else f"{name}()")
+    if not parts:
+        return ""
+    return "Planned tool call: " + "; ".join(parts)
 
 
 def _normalize_step(raw_step: Any, index: int) -> dict[str, Any]:
@@ -137,6 +199,9 @@ def _normalize_step(raw_step: Any, index: int) -> dict[str, Any]:
     stage = step.get("stage") or step.get("phase") or step.get("state") or "ACT"
     step["stage"] = str(stage).upper()
 
+    raw_execs = step.get("tool_executions")
+    tool_execs = [item for item in raw_execs if isinstance(item, dict)] if isinstance(raw_execs, list) else []
+
     thought = (
         step.get("thought")
         or step.get("hypothesis")
@@ -144,15 +209,34 @@ def _normalize_step(raw_step: Any, index: int) -> dict[str, Any]:
         or step.get("message")
         or ""
     )
+    if not thought and tool_execs:
+        summaries = [str(te.get("result_summary")).strip() for te in tool_execs if te.get("result_summary")]
+        if summaries:
+            thought = " | ".join(summaries)
+    if not thought:
+        thought = _summarize_planned_tool_calls(step.get("raw_tool_calls_json"))
     step["thought"] = str(thought)
 
     tool_name = step.get("tool_name") or step.get("tool") or step.get("action")
+    if not tool_name and tool_execs:
+        unique_names: list[str] = []
+        for te in tool_execs:
+            nm = te.get("tool_name")
+            if nm and str(nm) not in unique_names:
+                unique_names.append(str(nm))
+        if unique_names:
+            tool_name = ", ".join(unique_names)
     step["tool_name"] = str(tool_name) if tool_name else None
 
     tool_args = step.get("tool_args")
     if not isinstance(tool_args, dict):
         alt_args = step.get("args") or step.get("arguments") or step.get("params")
-        tool_args = alt_args if isinstance(alt_args, dict) else {}
+        if isinstance(alt_args, dict):
+            tool_args = alt_args
+        elif tool_execs and isinstance(tool_execs[0].get("arguments"), dict):
+            tool_args = tool_execs[0]["arguments"]
+        else:
+            tool_args = {}
     step["tool_args"] = tool_args
 
     citations: list[dict[str, Any]] = []
@@ -190,6 +274,26 @@ def _normalize_step(raw_step: Any, index: int) -> dict[str, Any]:
             sandbox_code = sandbox.get("code")
         if sandbox_stdout is None:
             sandbox_stdout = sandbox.get("stdout")
+    if tool_execs:
+        if not sandbox_code:
+            for te in tool_execs:
+                if te.get("sandbox_code"):
+                    sandbox_code = te.get("sandbox_code")
+                    break
+        if sandbox_stdout is None:
+            for te in tool_execs:
+                out = te.get("sandbox_stdout")
+                if out is not None and out != "":
+                    sandbox_stdout = out
+                    break
+            if sandbox_stdout is None:
+                for te in tool_execs:
+                    if te.get("sandbox_code") is not None or te.get("sandbox_stdout") is not None:
+                        if te.get("error"):
+                            sandbox_stdout = te.get("error")
+                        elif te.get("sandbox_stdout") is not None:
+                            sandbox_stdout = te.get("sandbox_stdout")
+                        break
     step["sandbox_code"] = str(sandbox_code) if sandbox_code else None
     step["sandbox_stdout"] = str(sandbox_stdout) if sandbox_stdout is not None else None
 
@@ -199,8 +303,9 @@ def _normalize_step(raw_step: Any, index: int) -> dict[str, Any]:
         tokens = step.get("total_tokens")
     if tokens is None:
         prompt_t = _coerce_int(step.get("prompt_tokens", usage.get("prompt_tokens", 0)))
+        image_t = _coerce_int(step.get("image_tokens", usage.get("image_tokens", 0)))
         comp_t = _coerce_int(step.get("completion_tokens", usage.get("completion_tokens", 0)))
-        tokens = usage.get("total_tokens", prompt_t + comp_t)
+        tokens = usage.get("total_tokens", prompt_t + image_t + comp_t)
     step["tokens"] = _coerce_int(tokens)
 
     usd = step.get("usd")
@@ -208,12 +313,19 @@ def _normalize_step(raw_step: Any, index: int) -> dict[str, Any]:
         usd = step.get("cost_usd", step.get("estimated_usd", usage.get("estimated_usd", 0.0)))
     step["usd"] = round(_coerce_float(usd), 8)
 
-    latency = step.get("latency_ms", 0.0)
-    step["latency_ms"] = round(_coerce_float(latency), 2)
+    latency = _coerce_float(step.get("latency_ms", 0.0))
+    if latency == 0.0 and tool_execs:
+        latency = sum(_coerce_float(te.get("latency_ms", 0.0)) for te in tool_execs)
+    step["latency_ms"] = round(latency, 2)
     return step
 
 
-def normalize_trace(raw: dict[str, Any], trace_id: str) -> dict[str, Any]:
+def normalize_trace(
+    raw: dict[str, Any],
+    trace_id: str,
+    *,
+    uploads_dir: Path | None = None,
+) -> dict[str, Any]:
     """Normalize Phase 3 ``TraceRecord`` dicts and legacy dicts for UI/replay."""
     data = dict(raw)
     resolved_id = str(data.get("trace_id") or data.get("id") or trace_id)
@@ -228,6 +340,14 @@ def normalize_trace(raw: dict[str, Any], trace_id: str) -> dict[str, Any]:
 
     usage = data.get("usage") if isinstance(data.get("usage"), dict) else {}
     total_tokens = data.get("total_tokens")
+    if total_tokens is None and any(
+        k in data for k in ("total_prompt_tokens", "total_image_tokens", "total_completion_tokens")
+    ):
+        total_tokens = (
+            _coerce_int(data.get("total_prompt_tokens", 0))
+            + _coerce_int(data.get("total_image_tokens", 0))
+            + _coerce_int(data.get("total_completion_tokens", 0))
+        )
     if total_tokens is None:
         total_tokens = usage.get("total_tokens")
     if total_tokens is None:
@@ -236,7 +356,13 @@ def normalize_trace(raw: dict[str, Any], trace_id: str) -> dict[str, Any]:
 
     total_usd = data.get("total_usd")
     if total_usd is None:
-        total_usd = data.get("cost_usd", data.get("estimated_usd", usage.get("estimated_usd")))
+        total_usd = data.get(
+            "cost_usd",
+            data.get(
+                "estimated_usd",
+                data.get("total_estimated_usd", usage.get("estimated_usd")),
+            ),
+        )
     if total_usd is None:
         total_usd = sum(_coerce_float(s.get("usd")) for s in steps)
     data["total_usd"] = round(_coerce_float(total_usd), 8)
@@ -253,7 +379,17 @@ def normalize_trace(raw: dict[str, Any], trace_id: str) -> dict[str, Any]:
     data["final_answer"] = str(final_answer) if final_answer is not None else None
 
     image_meta = data.get("image") if isinstance(data.get("image"), dict) else {}
-    data["image_url"] = data.get("image_url") or image_meta.get("url")
+    image_url = data.get("image_url") or image_meta.get("url")
+    if not image_url and uploads_dir is not None:
+        raw_image_name = data.get("image_name")
+        if isinstance(raw_image_name, str) and raw_image_name:
+            try:
+                candidate = resolve_safe_child(uploads_dir, raw_image_name)
+                if candidate.is_file():
+                    image_url = f"/api/uploads/{candidate.name}"
+            except ValueError:
+                pass
+    data["image_url"] = image_url
     data["image_width"] = _coerce_opt_int(data.get("image_width") or image_meta.get("width"))
     data["image_height"] = _coerce_opt_int(data.get("image_height") or image_meta.get("height"))
 
@@ -269,9 +405,15 @@ def normalize_trace(raw: dict[str, Any], trace_id: str) -> dict[str, Any]:
     return data
 
 
-def summarize_trace(raw: dict[str, Any], trace_id: str, filename: str | None = None) -> TraceSummary:
+def summarize_trace(
+    raw: dict[str, Any],
+    trace_id: str,
+    filename: str | None = None,
+    *,
+    uploads_dir: Path | None = None,
+) -> TraceSummary:
     """Create a ``TraceSummary`` from a raw trace payload."""
-    norm = normalize_trace(raw, trace_id=trace_id)
+    norm = normalize_trace(raw, trace_id=trace_id, uploads_dir=uploads_dir)
     return TraceSummary(
         trace_id=norm["trace_id"],
         title=norm["title"],
@@ -294,8 +436,9 @@ def summarize_trace(raw: dict[str, Any], trace_id: str, filename: str | None = N
 class TraceStore:
     """Read-only filesystem store for offline Trace JSON files."""
 
-    def __init__(self, traces_dir: Path) -> None:
+    def __init__(self, traces_dir: Path, uploads_dir: Path | None = None) -> None:
         self.traces_dir = traces_dir
+        self.uploads_dir = uploads_dir
 
     def _iter_json_files(self) -> list[Path]:
         if not self.traces_dir.is_dir():
@@ -316,7 +459,12 @@ class TraceStore:
             payload = self._read_json_dict(path)
             if payload is None:
                 continue
-            summary = summarize_trace(payload, trace_id=path.stem, filename=path.name)
+            summary = summarize_trace(
+                payload,
+                trace_id=path.stem,
+                filename=path.name,
+                uploads_dir=self.uploads_dir,
+            )
             summaries[summary.trace_id] = summary
         return [summaries[key] for key in sorted(summaries)]
 
@@ -332,7 +480,7 @@ class TraceStore:
             payload = self._read_json_dict(direct)
             if payload is None:
                 raise FileNotFoundError(f"Trace file is unreadable: {safe_id}")
-            return normalize_trace(payload, trace_id=direct.stem)
+            return normalize_trace(payload, trace_id=direct.stem, uploads_dir=self.uploads_dir)
 
         # Fallback: match by embedded ``trace_id`` / ``id`` inside valid JSON files.
         for path in self._iter_json_files():
@@ -341,7 +489,7 @@ class TraceStore:
                 continue
             embedded_id = str(payload.get("trace_id") or payload.get("id") or path.stem)
             if embedded_id == safe_id or path.stem == safe_id:
-                return normalize_trace(payload, trace_id=path.stem)
+                return normalize_trace(payload, trace_id=path.stem, uploads_dir=self.uploads_dir)
 
         raise FileNotFoundError(f"Trace not found: {safe_id}")
 

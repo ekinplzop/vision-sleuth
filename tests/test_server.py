@@ -345,3 +345,182 @@ def test_static_frontend_served(tmp_path: Path) -> None:
     js_res = client.get("/app.js")
     assert js_res.status_code == 200
     assert "javascript" in js_res.headers["content-type"]
+
+
+def test_phase3_trace_record_normalization_and_image_resolution(tmp_path: Path) -> None:
+    traces_dir = tmp_path / "traces"
+    uploads_dir = tmp_path / "uploads"
+    traces_dir.mkdir(parents=True, exist_ok=True)
+    uploads_dir.mkdir(parents=True, exist_ok=True)
+
+    image_name = "sample_street.png"
+    (uploads_dir / image_name).write_bytes(_make_png_bytes(width=128, height=96))
+
+    phase3_record = {
+        "trace_id": "abc123def456",
+        "schema_version": "1.0",
+        "created_at": "2026-12-27T04:59:38Z",
+        "image_name": image_name,
+        "image_width": 2048,
+        "image_height": 1365,
+        "query": "Count hanging traffic lights.",
+        "mode": "full",
+        "provider": "openai",
+        "model": "gpt-6.3-astra",
+        "final_answer": "I count 2 traffic lights.",
+        "total_prompt_tokens": 1000,
+        "total_image_tokens": 425,
+        "total_completion_tokens": 75,
+        "total_estimated_usd": 0.012345,
+        "steps": [
+            {
+                "step_index": 0,
+                "phase": "OBSERVE",
+                "thought": "Prepared overview.",
+                "tool_executions": [],
+                "citations": [],
+                "prompt_tokens": 0,
+                "image_tokens": 0,
+                "completion_tokens": 0,
+                "estimated_usd": 0.0,
+                "latency_ms": 0.0,
+            },
+            {
+                "step_index": 1,
+                "phase": "HYPOTHESIZE",
+                "thought": "",
+                "tool_executions": [],
+                "citations": [],
+                "prompt_tokens": 500,
+                "image_tokens": 425,
+                "completion_tokens": 25,
+                "estimated_usd": 0.005,
+                "latency_ms": 1200.0,
+                "raw_tool_calls_json": json.dumps(
+                    [
+                        {
+                            "type": "function",
+                            "function": {
+                                "name": "crop_and_zoom",
+                                "arguments": '{"bbox":[0.2,0.3,0.8,0.7]}',
+                            },
+                        }
+                    ]
+                ),
+            },
+            {
+                "step_index": 2,
+                "phase": "ACT",
+                "thought": "",
+                "tool_executions": [
+                    {
+                        "tool_name": "detect_objects",
+                        "arguments": {"prompt": "traffic light"},
+                        "ok": True,
+                        "result_summary": "Detected 1 traffic light on crop_1.",
+                        "latency_ms": 115.5,
+                    }
+                ],
+                "citations": [
+                    {
+                        "citation_id": "crop_1",
+                        "label": "crop_1",
+                        "source_node_id": "crop_1",
+                        "source_bbox": {"x0": 0.0, "y0": 0.0, "x1": 400.0, "y1": 300.0},
+                        "root_bbox": {"x0": 400.0, "y0": 300.0, "x1": 800.0, "y1": 600.0},
+                        "score": None,
+                        "kind": "crop",
+                    },
+                    {
+                        "citation_id": "det_1",
+                        "label": "#1 hanging traffic light",
+                        "source_node_id": "crop_1",
+                        "source_bbox": {"x0": 10.0, "y0": 20.0, "x1": 50.0, "y1": 80.0, "score": 0.41},
+                        "root_bbox": {"x0": 410.0, "y0": 320.0, "x1": 450.0, "y1": 380.0, "score": 0.41},
+                        "score": 0.41,
+                        "kind": "detection",
+                    },
+                ],
+                "prompt_tokens": 0,
+                "image_tokens": 0,
+                "completion_tokens": 0,
+                "estimated_usd": 0.0,
+                "latency_ms": 0.0,
+            },
+            {
+                "step_index": 3,
+                "phase": "VERIFY",
+                "thought": "",
+                "tool_executions": [
+                    {
+                        "tool_name": "run_python_sandbox",
+                        "arguments": {"code": "print(2)"},
+                        "ok": True,
+                        "result_summary": "Sandbox ok: result=2",
+                        "sandbox_code": "print(2)",
+                        "sandbox_stdout": "2\n",
+                        "latency_ms": 140.0,
+                    }
+                ],
+                "citations": [],
+                "prompt_tokens": 500,
+                "image_tokens": 0,
+                "completion_tokens": 50,
+                "estimated_usd": 0.007345,
+                "latency_ms": 950.0,
+            },
+        ],
+    }
+    (traces_dir / "phase3_sample.json").write_text(json.dumps(phase3_record), encoding="utf-8")
+
+    app = create_app(traces_dir=traces_dir, uploads_dir=uploads_dir)
+    client = TestClient(app)
+
+    summaries = client.get("/api/traces").json()
+    assert len(summaries) == 1
+    assert summaries[0]["image_url"] == f"/api/uploads/{image_name}"
+    assert summaries[0]["total_tokens"] == 1500
+    assert summaries[0]["total_usd"] == 0.012345
+    assert summaries[0]["filename"] == "phase3_sample.json"
+
+    detail = client.get("/api/traces/phase3_sample").json()
+    assert detail["image_url"] == f"/api/uploads/{image_name}"
+    assert detail["total_tokens"] == 1500
+    assert detail["total_usd"] == 0.012345
+
+    step1 = detail["steps"][1]
+    assert step1["tokens"] == 950
+    assert "crop_and_zoom" in step1["thought"]
+
+    step2 = detail["steps"][2]
+    assert step2["tool_name"] == "detect_objects"
+    assert step2["thought"] == "Detected 1 traffic light on crop_1."
+    assert step2["latency_ms"] == 115.5
+    assert len(step2["citations"]) == 2
+    crop_cit, det_cit = step2["citations"]
+    assert crop_cit["type"] == "crop"
+    assert (crop_cit["x0"], crop_cit["y0"], crop_cit["x1"], crop_cit["y1"]) == (400.0, 300.0, 800.0, 600.0)
+    assert det_cit["type"] == "detection"
+    assert det_cit["som_id"] == 1
+    assert det_cit["label"] == "hanging traffic light"
+    assert det_cit["score"] == 0.41
+    assert (det_cit["x0"], det_cit["y0"], det_cit["x1"], det_cit["y1"]) == (410.0, 320.0, 450.0, 380.0)
+
+    step3 = detail["steps"][3]
+    assert step3["sandbox_code"] == "print(2)"
+    assert step3["sandbox_stdout"] == "2\n"
+
+    # SSE replay stream check
+    sse_res = client.post(
+        "/api/investigate/stream",
+        json={"mode": "replay", "trace_id": "phase3_sample", "replay_delay_ms": 0},
+    )
+    assert sse_res.status_code == 200
+    events = _parse_sse(sse_res.text)
+    assert [name for name, _ in events] == ["meta", "step", "step", "step", "step", "done"]
+    assert events[0][1]["image_url"] == f"/api/uploads/{image_name}"
+    assert events[3][1]["citations"][1]["som_id"] == 1
+    assert events[4][1]["sandbox_stdout"] == "2\n"
+    assert events[5][1]["final_answer"] == "I count 2 traffic lights."
+    assert events[5][1]["total_tokens"] == 1500
+    assert events[5][1]["total_usd"] == 0.012345
