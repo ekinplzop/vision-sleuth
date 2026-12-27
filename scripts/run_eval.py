@@ -17,6 +17,7 @@ SRC_DIR = REPO_ROOT / "src"
 if str(SRC_DIR) not in sys.path:
     sys.path.insert(0, str(SRC_DIR))
 
+from vision_sleuth.agent.prompts import get_system_prompt, get_tool_schemas  # noqa: E402
 from vision_sleuth.agent.state_machine import VisionSleuthAgent  # noqa: E402
 from vision_sleuth.agent.trace import AgentBudget, AgentMode, TraceRecord  # noqa: E402
 from vision_sleuth.core.config import FoveatedConfig, VisionSleuthConfig  # noqa: E402
@@ -126,6 +127,7 @@ def _eval_one_item(
                     "prediction": tr.final_answer,
                     "reference": item.answer,
                     "stop_reason": tr.stop_reason,
+                    "tools_used": [te.tool_name for st in tr.steps for te in st.tool_executions],
                     "steps": tr.total_steps,
                     "prompt_tokens": tr.total_prompt_tokens,
                     "image_tokens": tr.total_image_tokens,
@@ -150,6 +152,8 @@ def _eval_one_item(
 
     query = _build_query(item, mode)
     assert_no_prompt_leakage(query, item)
+    tool_descs = [t["function"]["description"] for t in get_tool_schemas(mode)]
+    assert_no_prompt_leakage(get_system_prompt(mode), item, tool_descriptions=tool_descs)
 
     owns_provider = shared_provider is None
     provider = (

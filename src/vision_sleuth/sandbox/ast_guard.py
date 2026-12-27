@@ -66,6 +66,11 @@ FORBIDDEN_NAMES: frozenset[str] = frozenset(
         "threading",
         "multiprocessing",
         "asyncio",
+        "mro",
+        "bltns",
+        "enum",
+        "codecs",
+        "subclasses",
     }
 )
 
@@ -150,6 +155,58 @@ def _is_module_allowed(name: str) -> bool:
     return name in ALLOWED_IMPORTS
 
 
+_FORBIDDEN_MATCH_NODES: tuple[type[ast.AST], ...] = tuple(
+    getattr(ast, name)
+    for name in (
+        "Match",
+        "MatchAs",
+        "MatchClass",
+        "MatchMapping",
+        "MatchOr",
+        "MatchSequence",
+        "MatchSingleton",
+        "MatchStar",
+        "MatchValue",
+    )
+    if hasattr(ast, name)
+)
+
+
+def _validate_identifier(name: str, context: str) -> None:
+    if name.startswith("_"):
+        raise SandboxSecurityError(f"Private/dunder {context} forbidden: {name}")
+    if name in FORBIDDEN_NAMES:
+        raise SandboxSecurityError(f"Forbidden {context}: {name}")
+    if name in FORBIDDEN_ATTR_CALLS:
+        raise SandboxSecurityError(f"Forbidden {context}: {name}")
+
+
+def collect_imported_modules(code: str) -> list[str]:
+    """Return ordered allowed module names imported by an AST-validated snippet."""
+    tree = ast.parse(code, filename="<sandbox>", mode="exec")
+    modules: list[str] = []
+    seen: set[str] = set()
+
+    def _add(mod: str) -> None:
+        if mod in ALLOWED_IMPORTS and mod not in seen:
+            seen.add(mod)
+            modules.append(mod)
+
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Import):
+            for alias in node.names:
+                _add(alias.name)
+        elif isinstance(node, ast.ImportFrom):
+            module = node.module or ""
+            if module == "PIL":
+                _add("PIL")
+                for alias in node.names:
+                    _add(f"PIL.{alias.name}")
+            else:
+                _add(module)
+    return modules
+
+
 def validate_code(code: str, max_bytes: int = 32768, max_nodes: int = 2000) -> None:
     """Validate Python source code against the sandbox AST security policy."""
     if not isinstance(code, str) or not code.strip():
@@ -171,10 +228,15 @@ def validate_code(code: str, max_bytes: int = 32768, max_nodes: int = 2000) -> N
         if isinstance(node, (ast.AsyncFunctionDef, ast.AsyncFor, ast.AsyncWith, ast.Await)):
             raise SandboxSecurityError(f"Async syntax is forbidden: {type(node).__name__}")
 
+        if _FORBIDDEN_MATCH_NODES and isinstance(node, _FORBIDDEN_MATCH_NODES):
+            raise SandboxSecurityError(f"Pattern matching syntax is forbidden: {type(node).__name__}")
+
         if isinstance(node, ast.Import):
             for alias in node.names:
                 if not _is_module_allowed(alias.name):
                     raise SandboxSecurityError(f"Import not allowed: {alias.name}")
+                if alias.asname is not None:
+                    _validate_identifier(alias.asname, "import alias")
 
         elif isinstance(node, ast.ImportFrom):
             if node.level and node.level > 0:
@@ -185,6 +247,8 @@ def validate_code(code: str, max_bytes: int = 32768, max_nodes: int = 2000) -> N
                     full = f"PIL.{alias.name}"
                     if alias.name == "*" or not _is_module_allowed(full):
                         raise SandboxSecurityError(f"Import not allowed: from PIL import {alias.name}")
+                    if alias.asname is not None:
+                        _validate_identifier(alias.asname, "import alias")
             elif _is_module_allowed(module):
                 for alias in node.names:
                     if alias.name == "*":
@@ -193,8 +257,17 @@ def validate_code(code: str, max_bytes: int = 32768, max_nodes: int = 2000) -> N
                         raise SandboxSecurityError(f"Private import forbidden: {module}.{alias.name}")
                     if alias.name in FORBIDDEN_NAMES or alias.name in FORBIDDEN_ATTR_CALLS:
                         raise SandboxSecurityError(f"Forbidden import attribute: {module}.{alias.name}")
+                    if alias.asname is not None:
+                        _validate_identifier(alias.asname, "import alias")
             else:
                 raise SandboxSecurityError(f"Import not allowed: from {module} import ...")
+
+        elif isinstance(node, ast.arg):
+            _validate_identifier(node.arg, "argument name")
+
+        elif isinstance(node, ast.keyword):
+            if node.arg is not None:
+                _validate_identifier(node.arg, "keyword argument")
 
         elif isinstance(node, ast.Name):
             if node.id.startswith("__"):

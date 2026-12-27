@@ -121,6 +121,19 @@ inline int py_round_int(double value) noexcept {
     return static_cast<int>(std::llrint(value));
 }
 
+inline int clamp_round_int(double value, int lo, int hi) noexcept {
+    // Clamp in double domain first so extreme finite values (e.g. 1e30) never overflow llrint.
+    const double d_lo = static_cast<double>(lo);
+    const double d_hi = static_cast<double>(hi);
+    if (value <= d_lo) {
+        return lo;
+    }
+    if (value >= d_hi) {
+        return hi;
+    }
+    return py_round_int(value);
+}
+
 }  // namespace
 
 std::vector<std::int64_t> nms_impl(
@@ -459,10 +472,10 @@ std::vector<std::int32_t> som_greedy_layout_impl(
         const int bw = tag_sizes[idx * 2];
         const int bh = tag_sizes[idx * 2 + 1];
 
-        const int x0 = std::max(0, std::min(image_width - 1, py_round_int(b[0])));
-        const int y0 = std::max(0, std::min(image_height - 1, py_round_int(b[1])));
-        const int x1 = std::max(x0 + 1, std::min(image_width, py_round_int(b[2])));
-        const int y1 = std::max(y0 + 1, std::min(image_height, py_round_int(b[3])));
+        const int x0 = clamp_round_int(b[0], 0, image_width - 1);
+        const int y0 = clamp_round_int(b[1], 0, image_height - 1);
+        const int x1 = clamp_round_int(b[2], x0 + 1, image_width);
+        const int y1 = clamp_round_int(b[3], y0 + 1, image_height);
 
         const int center_x = std::max(0, (x0 + x1 - bw) / 2);
         const int center_y = std::max(0, (y0 + y1 - bh) / 2);

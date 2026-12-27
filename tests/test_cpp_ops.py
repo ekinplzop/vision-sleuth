@@ -219,3 +219,20 @@ def test_non_finite_and_negative_tag_sizes_rejected(bad_val: float) -> None:
             som_greedy_layout(bad_boxes, good_tags, 200, 200, backend=backend)  # type: ignore[arg-type]
         with pytest.raises(ValueError):
             som_greedy_layout(good_boxes, bad_tags, 200, 200, backend=backend)  # type: ignore[arg-type]
+
+
+@pytest.mark.skipif(not HAS_CPP_OPS, reason="C++20 _cpp_ops extension not built in this environment")
+def test_som_greedy_layout_extreme_finite_coords_match_python() -> None:
+    boxes = np.array(
+        [
+            [1e30, 1e30, 1e30, 1e30],
+            [-1e30, -1e30, -1e30, -1e30],
+            [-500.0, 200.0, 1e18, 1e20],
+        ],
+        dtype=np.float64,
+    )
+    tag_sizes = np.array([[20, 18], [20, 18], [24, 20]], dtype=np.int32)
+    got = som_greedy_layout(boxes, tag_sizes, 640, 480, backend="cpp")
+    ref = som_greedy_layout(boxes, tag_sizes, 640, 480, backend="python")
+    assert np.array_equal(got, ref)
+    assert tuple(got[0]) == (620, 462, 640, 480)

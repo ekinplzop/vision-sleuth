@@ -11,7 +11,7 @@ Everything in this guide is grounded directly in verified artifacts (`benchmarks
 **VisionSleuth — 超高分辨率主动视觉推理与可溯源取证 Agent 系统**（Python / PyTorch / FastAPI / SSE / C++20）
 - **主动视觉状态机（Thinking with Images）**：针对单次全图送入云端 VLM 导致的 Token 膨胀与小目标漏看，设计 `OBSERVE → HYPOTHESIZE → ACT → VERIFY → CONCLUDE` 闭环状态机，结合中央凹策略（`768px` 全局概览 + `1024px` 按需局部裁剪）与 `LoopGuard`（预算熔断、IoU≥0.85 停滞检测、JSON 工具调用自动修复）。
 - **像素级可溯源证据链**：构建 `3×3 float64` 齐次仿射坐标溯源树，完整跟踪 `crop` / 像素中心 `resize` / 任意角度 `rotate` / `letterbox_pad` 链式变换；60 组 3–5 层随机嵌套往返测试代数误差 **`2.050e-13 px`**、像素误差 **`0.2008 px`**、Mask 往返 **`IoU 0.9960`**。
-- **纵深防御代码沙箱与云边协同**：实现 AST 白名单（含属性 `FORBIDDEN_NAMES` 检查）+ `python -I` 子进程 + 内存 base64 传图 + `512 MB` Windows Job Object / POSIX `RLIMIT_AS` + 超时强杀沙箱（**28/28** 逃逸攻击拦截、死循环 **`1012.2 ms`** 强杀）；本地 RTX 5070 Ti（`bf16`）驻留 GroundingDINO + SAM 2.1 + CPU RapidOCR 仅 **`603.75 MB`**（峰值 **`1.20 GB`**），配合 SHA256 L1/L2 原子缓存达成 **100%** 字节级命中。
+- **纵深防御代码沙箱与云边协同**：实现 AST 白名单（禁 `ast.Match`、校验属性/别名/参数名）+ CPython C 层 `sys.addaudithook` + `python -I` 子进程 + 内存 base64 传图 + `512 MB` Windows Job Object / POSIX `RLIMIT_AS` + 超时强杀沙箱（**36/36** 逃逸攻击拦截、死循环 **`1012.2 ms`** 强杀）；本地 RTX 5070 Ti（`bf16`）驻留 GroundingDINO + SAM 2.1 + CPU RapidOCR 仅 **`603.75 MB`**（峰值 **`1.20 GB`**），配合 SHA256 L1/L2 原子缓存达成 **100%** 字节级命中。
 - **严谨消融评测与 Bad-Case 迭代**：在 3 份 SHA256 锁定无泄漏 Manifest（共 `391` 题 × `6` 档 = **`2,346`** 次评测，`0` 错误）上，云边协同 `Tier 3 v1.0` 在 `V* Bench` 达到 **`93.72%`**（较 `768px` **`+14.14 pp`**，较原生 4K **`+2.62 pp`**，图像 Token **`-31.5%`**）；通过 26 例失败归因迭代 `v1.1` 将 `CountBenchQA` 从 `91.00%` 提升至 **`94.00%`**（整体延迟 `15.31 s → 12.79 s`，费用 **`-10.2%`**），同时诚实记录端侧 `3B` 离线基线（`28.39%`, `$0`）的能力边界。
 
 ### 版本二：计算机视觉 / 多模态系统与推理加速版
@@ -26,7 +26,7 @@ Everything in this guide is grounded directly in verified artifacts (`benchmarks
 
 **VisionSleuth — 可视化主动视觉推理工作台**（FastAPI / SSE / HTML5 Canvas / Python / C++20）
 - 设计云边协同多步视觉取证 Agent（云端多模态 VLM + 本地 RTX 5070 Ti GroundingDINO/SAM 2.1/OCR），`V* Bench` 达 **`93.72%`**（较 `768px` **`+14.14 pp`**, McNemar `p=7.43e-6`；较原生全图 **`+2.62 pp`** 且图像 Token **`-31.5%`**）。
-- 实现 `3×3` 仿射坐标溯源树（嵌套误差 **`0.20 px`**）、三层隔离 Python/OpenCV 沙箱（**28/28** 攻击拦截）及 C++20 `pybind11` 加速核（单算子 **`7.15×–388.58×`** 完全对齐）。
+- 实现 `3×3` 仿射坐标溯源树（嵌套误差 **`0.20 px`**）、四层隔离 Python/OpenCV 沙箱（AST + C 层 `sys.addaudithook`，**36/36** 攻击拦截）及 C++20 `pybind11` 加速核（单算子 **`7.15×–388.58×`** 完全对齐）。
 - 开发 **FastAPI + SSE Visual Detective Workbench**：支持实时流式遥测（步数/Token/USD/VRAM）、零 API 成本离线 Trace 回放、目录穿越防护、DINO/SAM/Zoom/SoM 图层开关与原图-时间线双向点击联动（无头 Edge 验证 `0` 报错）。
 - 建立自动化门禁 `scripts/audit.py` + GitHub Actions CI（90 项单元/GPU/对齐测试全绿、3 份 SHA256 Manifest 防篡改、0 泄漏、0 本地路径残留）。
 
@@ -62,7 +62,7 @@ Everything in this guide is grounded directly in verified artifacts (`benchmarks
 直接存二维 JSON 数组体积爆炸且慢，我们采用无损 `zlib_b64_u8` 压缩编码存入原子写 JSON（先写临时文件再 `os.replace`），避免并发或进程崩溃留下半截损坏 JSON。实测 L2 读取 P50 仅 **`4.67 ms`**（相对未缓存 `57.88 ms` 提速 **`12.40×`**），且 `byte_equal_l2 = True`。
 
 ### Q9. 三层隔离沙箱具体防住了哪些攻击？为什么光靠 AST 白名单不够？
-AST 白名单（`ast_guard.py`）在执行前拦截危险导入（`os`/`subprocess`/`socket`/`urllib`）、反射逃逸（`getattr`/`globals`/`__subclasses__`）、文件读写（`open`/`cv2.imwrite`/`np.save`）与超大代码（`32 KB` / `2000` 节点）。但 AST 拦不住**合法语法造成的资源炸弹**（如 `while True: pass` 或 `np.zeros((25000, 25000))`），因此必须叠加 `python -I` 隔离进程 + **`512 MB` Windows Job Object / POSIX `RLIMIT_AS`** + 硬超时强杀。实测 **15/15** 攻击拦截、死循环 **`1012.2 ms`** 强杀、**2/2** 内存炸弹捕获为 `MemoryError`。
+AST 白名单（`ast_guard.py`）在执行前拦截危险导入（`os`/`subprocess`/`socket`/`urllib`/`mro`/`bltns`/`enum`/`codecs`）、`match/case`（防止 `MatchClass.kwd_attrs` 绕过）、私有/黑名单 `asname`/`arg`/`keyword`、属性反射逃逸（`Image.os.spawnv`/`Image.io.FileIO`/`getattr`/`globals`/`__subclasses__`）、文件读写（`open`/`cv2.imwrite`/`np.save`/`np.savez`/`np.fromregex`/`cv2.FileStorage`）与超大代码（`32 KB` / `2000` 节点）。同时在 `exec()` 前挂载 CPython C 层 **`sys.addaudithook`** 永久硬拦截 `open`、`os.*`、`subprocess.*`、`ctypes.*`、`socket.*`、`winreg.*` 与非白名单 `import`。叠加 `python -I` 隔离进程 + 内存 base64 传图 + **`512 MB` Windows Job Object / POSIX `RLIMIT_AS`** + 硬超时强杀，实测 **36/36** 攻击拦截、死循环 **`1012.2 ms`** 强杀、**2/2** 内存炸弹捕获为 `MemoryError`。
 
 ### Q10. `LoopGuard` 怎么防止 Agent 反复放大同一个地方陷入死循环？
 除了硬预算（`max_steps`、`max_usd`、`max_wall_time_s`、`max_consecutive_errors`），我们记录每次有效裁剪在原图坐标下的 bbox，新裁剪请求若与历史裁剪 **IoU ≥ 0.85** 则判定为**视觉停滞（stagnation）**，注入纠偏提示要求换工具或给出结论；对轻微畸形的 JSON 工具调用则先尝试自动修复（限 `max_json_retries`），而不是直接崩溃。

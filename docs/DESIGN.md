@@ -123,15 +123,16 @@ $$
 1. **Layer 1 — Static AST Allowlist (`ast_guard.py`)**:
    - Hard caps: `max_bytes = 32768`, `max_nodes = 2000`.
    - Strict `ALLOWED_IMPORTS`: `math`, `statistics`, `collections`, `itertools`, `functools`, `json`, `re`, `fractions`, `decimal`, `numpy`, `cv2`, `PIL` (`Image`, `ImageDraw`, `ImageStat`, `ImageFilter`).
-   - Blocks `FORBIDDEN_NAMES` (`open`, `eval`, `exec`, `compile`, `getattr`, `globals`, `os`, `sys`, `subprocess`, `socket`, `urllib`, `pathlib`, `ctypes`, `pickle`, `threading`, `asyncio`, etc.) on **both identifiers and `ast.Attribute` access** (blocking chains such as `PIL.Image.os.spawnv` and `PIL.Image.io.FileIO`), plus `FORBIDDEN_ATTR_CALLS` (`imread`, `imwrite`, `fromregex`, `save`, `savez`, `savez_compressed`, `load`, `memmap`, `FileStorage`, `VideoCapture`, `VideoWriter`, `haveImageReader`, `startfile`, `FileIO`, `format`, `format_map`, `spawn*`, `exec*`, `popen*`, `unlink`, `mkdir`, etc.).
-   - Blocks `async def` and dunder attribute escape chains (`().__class__.__base__.__subclasses__()`).
-2. **Layer 2 — Isolated Subprocess (`_worker.py`, `runner.py`)**:
+   - Blocks `FORBIDDEN_NAMES` (`open`, `eval`, `exec`, `compile`, `getattr`, `globals`, `os`, `sys`, `subprocess`, `socket`, `urllib`, `pathlib`, `ctypes`, `pickle`, `threading`, `asyncio`, `mro`, `bltns`, `enum`, `codecs`, `subclasses`, etc.) on **identifiers, `ast.Attribute`, `ast.ImportFrom`, `alias.asname`, `ast.arg.arg`, and `ast.keyword.arg`**, plus `FORBIDDEN_ATTR_CALLS` (`imread`, `imwrite`, `fromregex`, `save`, `savez`, `savez_compressed`, `load`, `memmap`, `FileStorage`, `VideoCapture`, `VideoWriter`, `haveImageReader`, `startfile`, `FileIO`, `format`, `format_map`, `spawn*`, `exec*`, `popen*`, `unlink`, `mkdir`, etc.).
+   - Blocks `async def`, all `ast.Match*` (`match/case`) syntax (closing `MatchClass.kwd_attrs` string-attribute bypasses), and dunder attribute escape chains (`().__class__.__base__.__subclasses__()`).
+2. **Layer 2 — Isolated Subprocess & CPython Runtime Audit Hook (`_worker.py`, `runner.py`)**:
    - Executes with `python -I` (isolated mode: ignores user site-packages, `PYTHONPATH`, and current working directory).
    - Passes image bytes **in-memory as base64 over stdin JSON** (`cv2.imdecode`) alongside detection/mask context — never passing host filesystem paths to the worker.
+   - Pre-imports validated allowlist modules and then arms a permanent C-level **`sys.addaudithook`** immediately prior to `exec()`, hard-blocking `open`, `os.*`, `subprocess.*`, `ctypes.*`, `socket.*`, `winreg.*`, `compile`, dynamic `exec`, and any non-allowlist `import`.
 3. **Layer 3 — OS Resource & Timeout Enforcement**:
    - **`512 MB` memory cap** enforced via **Windows Job Object** (`JOB_OBJECT_LIMIT_PROCESS_MEMORY`, strictly checking `OpenProcess` and `AssignProcessToJobObject` return values with `use_last_error=True`) on Windows and `resource.RLIMIT_AS` on POSIX.
    - **Hard wall-clock timeout kill** terminating the entire process tree.
-   - **Gate 1 + `v1.0.1` verified**: `28/28` security attacks blocked (including 13 blind adversarial escape payloads), infinite loop killed in **`1012.2 ms`**, `2/2` memory bombs (`1 GB bytearray`, `25000×25000 float64`) cleanly caught as `MemoryError`.
+   - **Gate 1 + `v1.0.2` verified**: `36/36` security attacks blocked + runtime `sys.addaudithook` C-level escape probe `7/7` blocked, infinite loop killed in **`1012.2 ms`**, `2/2` memory bombs (`1 GB bytearray`, `25000×25000 float64`) cleanly caught as `MemoryError`.
 
 ---
 

@@ -11,7 +11,62 @@ import traceback
 from contextlib import redirect_stderr, redirect_stdout
 from typing import Any
 
-from vision_sleuth.sandbox.ast_guard import ALLOWED_IMPORTS, SandboxSecurityError, validate_code
+from vision_sleuth.sandbox.ast_guard import (
+    ALLOWED_IMPORTS,
+    SandboxSecurityError,
+    collect_imported_modules,
+    validate_code,
+)
+
+_ALLOWED_TOP_LEVEL: frozenset[str] = frozenset(m.split(".", 1)[0] for m in ALLOWED_IMPORTS)
+_BLOCKED_AUDIT_PREFIXES: tuple[str, ...] = (
+    "os.",
+    "subprocess.",
+    "ctypes.",
+    "socket.",
+    "winreg.",
+    "shutil.",
+    "urllib.",
+    "http.",
+    "ftplib.",
+    "smtplib.",
+    "webbrowser.",
+    "msvcrt.",
+    "tempfile.",
+    "pathlib.",
+    "glob.",
+    "sqlite3.",
+)
+_BLOCKED_AUDIT_EVENTS: frozenset[str] = frozenset(
+    {
+        "open",
+        "compile",
+        "sys.addaudithook",
+        "sys.setprofile",
+        "sys.settrace",
+        "code.__new__",
+        "function.__new__",
+    }
+)
+
+
+def _install_audit_hook(allowed_code: Any | None = None) -> None:
+    """Install a permanent CPython C-level audit hook blocking runtime escapes."""
+
+    def _audit_hook(event: str, args: tuple[Any, ...]) -> None:
+        if event in _BLOCKED_AUDIT_EVENTS:
+            raise SandboxSecurityError(f"Runtime audit blocked event: {event}")
+        if event.startswith(_BLOCKED_AUDIT_PREFIXES):
+            raise SandboxSecurityError(f"Runtime audit blocked event: {event}")
+        if event == "exec" and (allowed_code is None or not args or args[0] is not allowed_code):
+            raise SandboxSecurityError("Runtime audit blocked dynamic exec()")
+        if event == "import":
+            mod_name = str(args[0]) if args else ""
+            top = mod_name.split(".", 1)[0]
+            if mod_name not in ALLOWED_IMPORTS and top not in _ALLOWED_TOP_LEVEL:
+                raise SandboxSecurityError(f"Runtime audit blocked import: {mod_name}")
+
+    sys.addaudithook(_audit_hook)
 
 _SAFE_BUILTIN_NAMES = (
     "abs",
@@ -153,7 +208,13 @@ def main() -> int:
         else:
             sandbox_globals["IMAGE"] = None
 
+        # Pre-import validated allowlist modules before arming the C-level audit hook
+        # so C-extension startup (e.g. numpy/cv2/PIL internal imports) completes safely.
+        for mod_name in collect_imported_modules(code):
+            builtins.__import__(mod_name)
+
         compiled = compile(code, "<sandbox>", "exec")
+        _install_audit_hook(allowed_code=compiled)
         out_buf = io.StringIO()
         err_buf = io.StringIO()
         with redirect_stdout(out_buf), redirect_stderr(err_buf):
@@ -171,7 +232,10 @@ def main() -> int:
         response["error_message"] = "Sandbox memory limit exceeded"
     except Exception as exc:  # noqa: BLE001
         response["error_type"] = type(exc).__name__
-        response["error_message"] = f"{exc}\n{traceback.format_exc(limit=3)}"
+        tb_text = "".join(
+            traceback.TracebackException.from_exception(exc, limit=3, lookup_lines=False).format()
+        )
+        response["error_message"] = f"{exc}\n{tb_text}"
 
     real_stdout.write(json.dumps(response, ensure_ascii=False))
     real_stdout.flush()

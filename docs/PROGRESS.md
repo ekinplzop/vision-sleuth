@@ -361,6 +361,24 @@ Resolved all findings from independent multi-agent adversarial review of `4ae380
    - Tuned chart-specific annotation offsets in `benchmarks/plot_pareto.py` and regenerated all 4 Pareto PNGs with zero label overlap.
    - Aligned `docs/DESIGN.md` (`segment_region`, `rotate_image`, `cv2.INTER_LINEAR`), `README.md` (`torch cu128` Quickstart), `docs/ARCHITECTURE_AND_INTERVIEW.md` (generic resume phrasing), paired McNemar exact p-values, and dataset resolution distributions.
 
+---
+
+## Release `v1.0.2` — Second-Round Audit Closure
+
+Closed all 4 remaining second-round adversarial audit items:
+
+1. **[CRITICAL] Sandbox sealing (`ast.Match` ban + alias/arg/keyword checks + C-level `sys.addaudithook`)** (`src/vision_sleuth/sandbox/{ast_guard.py,_worker.py}`, `tests/test_sandbox.py`):
+   - Added `mro`, `bltns`, `enum`, `codecs`, `subclasses` to `FORBIDDEN_NAMES`; banned all `ast.Match*` nodes (closing `MatchClass.kwd_attrs`); validated `alias.asname`, `ast.arg.arg`, and `ast.keyword.arg`.
+   - Pre-imported validated allowlist modules before arming permanent CPython C-level `sys.addaudithook` blocking `open`, `os.*`, `subprocess.*`, `ctypes.*`, `socket.*`, `winreg.*`, `compile`, dynamic `exec`, and non-allowlist `import` (`36/36` AST/sandbox attack vectors + `7/7` direct runtime audit-hook / restricted-import probes blocked).
+2. **[HIGH] Zero false positives across all 391 manifest items** (`src/vision_sleuth/eval/loaders.py`, `scripts/run_eval.py`, `tests/test_eval.py`):
+   - Tightened bare numeric distinctiveness check to `len(norm_answer) >= 5` so single-digit `CountBenchQA` answers (`1`–`5`) do not collide with prompt numbering/defaults, while preserving `cue_pat` checks.
+   - Added `system_prompt` + `tool_descriptions` leakage assertions in `scripts/run_eval.py` (plus `tools_used` on resumed runs) and added a regression test spanning all `391` locked items × `3` agent modes.
+3. **[LOW] C++20 `som_greedy_layout_impl` double-domain clamp** (`cpp/src/ops.cpp`, `tests/test_cpp_ops.py`):
+   - Added `clamp_round_int()` clamping in `double` domain before `std::llrint()` so extreme finite coords (`1e30`, `-1e30`) match Python `np.array_equal`; rebuilt `_cpp_ops` (`0` warnings, `0` errors).
+4. **[LOW] LF `newline="\n"` & doc sync** (`benchmarks/build_ablation_matrix.py`, `docs/ARCHITECTURE_AND_INTERVIEW.md`, `docs/DESIGN.md`, `docs/AUDIT_DOSSIER.md`):
+   - Enforced `newline="\n"` on all 3 outputs in `build_ablation_matrix.py` and updated stale `15/15` references to `36/36` + `sys.addaudithook`.
+
+
 
 
 

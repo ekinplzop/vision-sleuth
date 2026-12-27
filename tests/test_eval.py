@@ -210,6 +210,24 @@ def test_assert_no_prompt_leakage_no_false_positive_on_common_ocr_words(word: st
         assert_no_prompt_leakage(f"The sign says {word}.", ocr_item)
 
 
+def test_assert_no_prompt_leakage_zero_false_positives_across_all_391_manifest_items() -> None:
+    from vision_sleuth.agent.prompts import get_system_prompt, get_tool_schemas
+    from vision_sleuth.agent.trace import AgentMode
+
+    manifest_dir = REPO_ROOT / "benchmarks" / "manifests"
+    total_checked = 0
+    for name in ("vstar_bench.jsonl", "countbench.jsonl", "hr_bench.jsonl"):
+        items = load_manifest(manifest_dir / name)
+        for mode in (AgentMode.PURE, AgentMode.CROP_ONLY, AgentMode.FULL):
+            sys_prompt = get_system_prompt(mode)
+            tool_descs = [t["function"]["description"] for t in get_tool_schemas(mode)]
+            for item in items:
+                assert_no_prompt_leakage(sys_prompt, item, tool_descriptions=tool_descs)
+                if mode == AgentMode.FULL:
+                    total_checked += 1
+    assert total_checked == 391
+
+
 # ---------------------------------------------------------------------------
 # 3. Dual-track scorers (exact, numeric, MCQ, mock LLM-as-Judge)
 # ---------------------------------------------------------------------------

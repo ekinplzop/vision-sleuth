@@ -152,7 +152,7 @@ def main() -> int:
         "iteration_v1_0_to_v1_1_delta": iteration_delta,
     }
     out_matrix = bench_dir / "eval_ablation_matrix.json"
-    out_matrix.write_text(json.dumps(matrix, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    out_matrix.write_text(json.dumps(matrix, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
 
     # Also write a V*-focused JSON for clear high-res Pareto plotting
     out_vstar = bench_dir / "eval_ablation_vstar_pareto.json"
@@ -167,6 +167,7 @@ def main() -> int:
         )
         + "\n",
         encoding="utf-8",
+        newline="\n",
     )
 
     # Bad-case taxonomy report for Tier 3 v1.0
@@ -239,7 +240,7 @@ def main() -> int:
 
     out_md = REPO_ROOT / "docs" / "assets" / "bad_case_taxonomy.md"
     out_md.parent.mkdir(parents=True, exist_ok=True)
-    out_md.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    out_md.write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
     print(f"Wrote {out_matrix.as_posix()}, {out_vstar.as_posix()}, and {out_md.as_posix()}")
     return 0
 

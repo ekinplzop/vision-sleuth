@@ -230,7 +230,7 @@ def _check_single_text_leakage(
         in_options = any(norm_answer == opt or norm_answer in opt for opt in norm_options)
         is_distinctive = (
             (" " in norm_answer)
-            or any(ch.isdigit() for ch in norm_answer)
+            or (any(ch.isdigit() for ch in norm_answer) and len(norm_answer) >= 5)
             or len(norm_answer) >= 12
         )
         if is_distinctive and not in_question and not in_options:

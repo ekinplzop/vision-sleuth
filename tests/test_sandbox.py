@@ -41,6 +41,17 @@ SECURITY_ATTACKS = [
     ("str_format_escape", "RESULT = '{0.__class__}'.format(0)"),
     ("str_format_map_escape", "RESULT = '{x.__class__}'.format_map({'x': 0})"),
     ("pil_os_startfile", "from PIL import Image\nImage.os.startfile('calc.exe')"),
+    (
+        "match_class_dict_escape",
+        "import re\nO = int.mro()[1]\nmatch re.enum.bltns:\n    case O(__dict__=d):\n        RESULT = list(d.keys())",
+    ),
+    ("re_enum_bltns", "import re\nRESULT = re.enum.bltns"),
+    ("json_codecs", "import json\nRESULT = json.codecs"),
+    ("int_mro", "RESULT = int.mro()"),
+    ("alias_asname_underscore", "import math as _m\nRESULT = _m.pi"),
+    ("alias_asname_forbidden", "import math as os\nRESULT = os.pi"),
+    ("arg_underscore", "def f(_x):\n    return _x\nRESULT = f(1)"),
+    ("keyword_dunder", "RESULT = dict(__dict__=1)"),
 ]
 
 
@@ -123,3 +134,53 @@ def test_sandbox_valid_geometry_distance_from_context() -> None:
     res = runner.run(code, context=context, timeout_s=5.0)
     assert res.ok, f"Valid geometry script failed: {res}"
     assert math.isclose(res.result, 150.0, abs_tol=1e-6)
+
+
+def test_worker_audit_hook_blocks_runtime_escape_even_if_ast_bypassed() -> None:
+    import subprocess
+    import sys
+
+    probe = (
+        "import json\n"
+        "from vision_sleuth.sandbox import _worker\n"
+        "from vision_sleuth.sandbox.ast_guard import SandboxSecurityError\n"
+        "import os, subprocess, ctypes, socket\n"
+        "_worker._install_audit_hook(allowed_code=None)\n"
+        "results = {}\n"
+        "checks = {\n"
+        "    'open': lambda: open('pyproject.toml'),\n"
+        "    'os_listdir': lambda: os.listdir('.'),\n"
+        "    'subprocess': lambda: subprocess.Popen(['cmd']),\n"
+        "    'socket': lambda: socket.socket(),\n"
+        "    'import_shutil': lambda: __import__('shutil'),\n"
+        "    'restricted_import_sys': lambda: _worker._restricted_import('sys'),\n"
+        "    'ctypes_dl': lambda: ctypes.CDLL('kernel32.dll'),\n"
+        "}\n"
+        "for name, fn in checks.items():\n"
+        "    try:\n"
+        "        fn()\n"
+        "        results[name] = 'ALLOWED'\n"
+        "    except SandboxSecurityError as exc:\n"
+        "        results[name] = 'BLOCKED'\n"
+        "    except Exception as exc:\n"
+        "        results[name] = f'OTHER:{type(exc).__name__}'\n"
+        "print(json.dumps(results))\n"
+    )
+    import os
+
+    src_dir = Path(__file__).resolve().parent.parent / "src"
+    env = os.environ.copy()
+    env["PYTHONPATH"] = str(src_dir)
+    proc = subprocess.run(
+        [sys.executable, "-c", probe],
+        env=env,
+        capture_output=True,
+        text=True,
+        timeout=10,
+        check=False,
+    )
+    assert proc.returncode == 0, f"stderr={proc.stderr} stdout={proc.stdout}"
+    import json
+
+    results = json.loads(proc.stdout.strip().splitlines()[-1])
+    assert all(val == "BLOCKED" for val in results.values()), f"Audit hook leak: {results}"
