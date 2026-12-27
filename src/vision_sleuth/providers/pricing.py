@@ -43,6 +43,10 @@ PRICING_TABLE: dict[str, dict[str, ModelPrice]] = {
         "gpt-4o": ModelPrice(2.50, 10.00, 1.25, "OpenAI GPT-4o"),
         "gpt-4o-mini": ModelPrice(0.15, 0.60, 0.075, "OpenAI GPT-4o mini"),
         "o4-mini": ModelPrice(1.10, 4.40, 0.275, "OpenAI o4-mini"),
+        "gpt-6.3-astra": ModelPrice(2.50, 10.00, 1.25, "OpenAI-compat relay reference rate"),
+        "gpt-6.2-astra": ModelPrice(2.50, 10.00, 1.25, "OpenAI-compat relay reference rate"),
+        "gpt-6.2-sol": ModelPrice(2.50, 10.00, 1.25, "OpenAI-compat relay reference rate"),
+        "gpt-6-astra": ModelPrice(2.50, 10.00, 1.25, "OpenAI-compat relay reference rate"),
         "default": ModelPrice(2.50, 10.00, 1.25, "Fallback OpenAI rate"),
     },
     "anthropic": {

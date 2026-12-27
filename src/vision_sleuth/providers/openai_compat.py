@@ -145,9 +145,26 @@ class OpenAICompatProvider(VLMProvider):
             headers["Authorization"] = f"Bearer {self.api_key}"
         payload = self.build_request_payload(messages, tools=tools)
 
+        retry_statuses = {429, 500, 502, 503, 504}
         t0 = time.perf_counter()
-        resp = self._client.post(url, headers=headers, json=payload)
-        resp.raise_for_status()
+        resp: httpx.Response | None = None
+        last_exc: Exception | None = None
+        for attempt in range(3):
+            try:
+                resp = self._client.post(url, headers=headers, json=payload)
+                if resp.status_code in retry_statuses and attempt < 2:
+                    time.sleep(2.0 * (attempt + 1))
+                    continue
+                resp.raise_for_status()
+                break
+            except httpx.TimeoutException as exc:
+                last_exc = exc
+                if attempt < 2:
+                    time.sleep(2.0 * (attempt + 1))
+                    continue
+                raise
+        if resp is None:
+            raise last_exc or RuntimeError("OpenAI-compatible request failed without response")
         latency_ms = (time.perf_counter() - t0) * 1000.0
         data: dict[str, Any] = resp.json()
 

@@ -158,10 +158,44 @@ VRAM & performance highlights (from `benchmarks/vision_tools_5070ti.json`, `bflo
 
 ### Remaining Live Gate Requirements (Need API Keys in `.env` or Local VLM)
 
-- **Gate 3**: Configure `.env` (`GEMINI_API_KEY` / `OPENAI_API_KEY` / `ANTHROPIC_API_KEY`, or local `Qwen2.5-VL-7B` endpoint) and run 5 real high-res images end-to-end into `docs/assets/phase3_samples/`.
 - **Gate 4**: Run `scripts/prepare_benchmarks.py` to lock full SHA256 manifests (`vstar_bench` 191, `countbench` 100, `hr_bench` 100), then execute Baseline-1 (`benchmarks/eval_baseline.json`).
 - **Gate 5**: Execute all 4 ablation tiers + Tier 4 local `Qwen2.5-VL-7B` on RTX 5070 Ti, generate Pareto plots and bad-case taxonomy, iterate v1.0 -> v1.1.
 - **Gate 6**: Capture 3 workbench screenshots + 1 demo GIF into `docs/assets/` using real live/replayed traces.
+
+---
+
+## Phase 3 — Unified Multi-Provider VLM & Active Visual State Machine
+
+- **Status**: PASS
+- **Tag**: `phase-3`
+- **Summary**:
+  - Verified live OpenAI-compatible relay endpoint (`VISION_SLEUTH_PROVIDER=openai`, `VISION_SLEUTH_MODEL=gpt-6.3-astra`) supporting both image input and Function Calling tool use (credentials stored strictly in gitignored `.env`, never logged or committed).
+  - Added auditable relay reference entries in `src/vision_sleuth/providers/pricing.py` (`gpt-6.3-astra`, `gpt-6.2-astra`, `gpt-6.2-sol`, `gpt-6-astra`) and polite exponential-backoff retries (`429/500/502/503/504`/timeout) in `src/vision_sleuth/providers/openai_compat.py`.
+  - Executed **5 real 2048px complex high-resolution investigations** end-to-end in `AgentMode.FULL` (cloud planner + RTX 5070 Ti `ExpertPool` + `CoordinateProvenanceTree` + `SandboxRunner`) plus a live `vision-sleuth run` CLI smoke test.
+  - Stored all 5 validated `TraceRecord` JSONs and annotated root-projected evidence PNGs in `docs/assets/phase3_samples/` (scrubbed local traceback path prefix in `case_03_manhattan_spatial.json` -> `<repo>/`).
+
+### Gate 3 Live Results Table (`gpt-6.3-astra` + RTX 5070 Ti `ExpertPool`)
+
+| Case | Image | Stop Reason | Steps | Citations | Tokens (p/i/c) | Est. USD | Latency (ms) | Answer Preview |
+| :--- | :--- | :--- | ---: | ---: | :--- | ---: | ---: | :--- |
+| `case_01_times_square_ocr` | `small_text_signage.jpg` | `concluded` | 5 | 2 | 6599 / 2210 / 172 | $0.017003 | 28403.5 | `rxrrealty.com` and `CHAMPS` |
+| `case_02_produce_counting` | `occluded_objects.jpg` | `concluded` | 5 | 1 | 6457 / 2805 / 247 | $0.017415 | 25583.5 | 15 visible red bell peppers; orange crate one shelf lower & two crates right |
+| `case_03_manhattan_spatial` | `dense_street.jpg` | `concluded` | 14 | 24 | 62365 / 29835 / 1586 | $0.126541 | 139041.8 | `RADIO CITY`, yellow/orange taxis, 7 hanging traffic lights |
+| `case_04_bookshelf_detail` | `sample4_storefront.jpg` | `concluded` | 6 | 2 | 8886 / 3485 / 418 | $0.022225 | 15841.6 | `COL·LECCIONS` (`COL·L / ECCI / ONS`), 10 red-spined books |
+| `case_05_restaurant_spatial` | `sample5_crowd_spatial.jpg` | `concluded` | 5 | 1 | 7143 / 2805 / 215 | $0.015494 | 12703.1 | 6 black chairs with wooden legs; plates, folded napkins, glasses |
+
+*Note: On the initial `max_steps=8` run, `case_03_manhattan_spatial` cleanly triggered `budget_max_steps` with 19 citations (proving live `LoopGuard` cutoff), then concluded cleanly with `max_steps=12` above.*
+
+### CLI Smoke Output
+
+```text
+Answer: CHAMPS
+StopReason=concluded | Mode=crop_only | Steps=4 | Citations=1 | Tokens(p/i/c)=2942/1105/78 | USD=$0.008135 | Latency=10067.0ms
+```
+
+### Visual Evidence Check
+
+- Inspected `case_01_times_square_ocr_evidence.png`, `case_03_manhattan_spatial_evidence.png`, and `case_04_bookshelf_detail_evidence.png`: crop ROIs, GroundingDINO detections, and RapidOCR boxes align accurately onto the 2048px root frames (`rxrrealty.com`/`CHAMPS`, `RADIO CITY`/taxis/traffic lights, and `COL·LECCIONS`/10 red books).
 
 
 
