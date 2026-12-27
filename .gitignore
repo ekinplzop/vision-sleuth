@@ -1,0 +1,37 @@
+# Python / virtualenvs
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+
+# Secrets and local environment
+.env
+.env.*
+!.env.example
+
+# Model weights, datasets, caches, traces
+models/
+data/
+*.pt
+*.pth
+*.bin
+*.safetensors
+*.onnx
+*.ckpt
+.cache/
+cache/
+traces/
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
