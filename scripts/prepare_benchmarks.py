@@ -17,14 +17,19 @@ Produces:
 from __future__ import annotations
 
 import argparse
+import ast
 import hashlib
 import json
 import os
 import random
+import re
 import sys
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
+
+from PIL import Image
 
 # Set HF_HUB_DISABLE_XET before importing huggingface_hub.
 os.environ.setdefault("HF_HUB_DISABLE_XET", "1")
@@ -93,23 +98,23 @@ BENCHMARK_SPECS: dict[str, BenchmarkSpec] = {
     ),
     "countbench": BenchmarkSpec(
         name="countbench",
-        display_name="CountBench",
+        display_name="CountBenchQA",
         target_count=100,
         full_dataset=False,
         primary=BenchmarkCandidate(
-            repo_id="nielsr/countbench",
-            split="train",
-            notes="100-image fixed-seed subset for dense counting and hallucination checks.",
+            repo_id="vikhyatk/CountBenchQA",
+            split="test",
+            notes="100-image fixed-seed leak-free QA subset with bundled images.",
         ),
         fallbacks=(
             BenchmarkCandidate(
-                repo_id="vikhyatk/countbench_qa",
+                repo_id="eturok/CountBenchQA",
                 split="test",
-                notes="Public QA mirror fallback if primary CountBench URLs are blocked.",
+                notes="Public CountBenchQA mirror fallback.",
             ),
         ),
         answer_type="numeric",
-        description="Dense object counting with numeric exact-match evaluation.",
+        description="Dense object counting with leak-free QA prompts and numeric exact-match.",
     ),
     "hr_bench": BenchmarkSpec(
         name="hr_bench",
@@ -205,39 +210,116 @@ def _fetch_dataset_rows_via_viewer(
     return rows
 
 
-def _download_image_if_needed(
-    row: dict[str, Any],
-    dest_path: Path,
-    timeout_s: float = 30.0,
-) -> tuple[str | None, str | None]:
-    """Download image URL from a dataset row if present; return (rel_path_or_none, sha256)."""
-    import httpx
+_NUM_WORDS: dict[str, str] = {
+    "0": "zero",
+    "1": "one",
+    "2": "two",
+    "3": "three",
+    "4": "four",
+    "5": "five",
+    "6": "six",
+    "7": "seven",
+    "8": "eight",
+    "9": "nine",
+    "10": "ten",
+}
 
-    url: str | None = None
+
+def _to_repo_rel_posix(path: Path) -> str:
+    try:
+        return path.resolve().relative_to(REPO_ROOT.resolve()).as_posix()
+    except ValueError:
+        return path.as_posix()
+
+
+def _parse_answer_variants(raw_answer: Any) -> tuple[str, list[str]]:
+    if isinstance(raw_answer, list):
+        variants = [str(x).strip() for x in raw_answer if str(x).strip()]
+        return (variants[0] if variants else ""), variants
+    s = str(raw_answer).strip()
+    if s.startswith("[") and s.endswith("]"):
+        try:
+            parsed = ast.literal_eval(s)
+            if isinstance(parsed, list):
+                variants = [str(x).strip() for x in parsed if str(x).strip()]
+                if variants:
+                    return variants[0], variants
+        except (ValueError, SyntaxError):
+            pass
+    return s, [s] if s else []
+
+
+def _extract_image_urls(
+    row: dict[str, Any],
+    repo_id: str,
+    endpoints: list[str],
+) -> list[str]:
+    urls: list[str] = []
     for key in ("image_url", "url", "image_path"):
         val = row.get(key)
         if isinstance(val, str) and val.startswith(("http://", "https://")):
-            url = val
-            break
-    if url is None and isinstance(row.get("image"), dict):
-        src = row["image"].get("src")
+            urls.append(val)
+    img_field = row.get("image")
+    if isinstance(img_field, dict):
+        src = img_field.get("src")
         if isinstance(src, str) and src.startswith(("http://", "https://")):
-            url = src
+            urls.append(src)
+    elif isinstance(img_field, str) and img_field.strip():
+        rel = img_field.strip().lstrip("/")
+        if rel.startswith(("http://", "https://")):
+            urls.append(rel)
+        else:
+            for ep in endpoints:
+                urls.append(f"{ep.rstrip('/')}/datasets/{repo_id}/resolve/main/{rel}")
+    return list(dict.fromkeys(urls))
 
-    if url is None:
-        return None, None
 
-    if dest_path.is_file():
-        data = dest_path.read_bytes()
-        return dest_path.as_posix(), _sha256_bytes(data)
+def _download_image_if_needed(
+    row: dict[str, Any],
+    repo_id: str,
+    endpoints: list[str],
+    dest_path: Path,
+    timeout_s: float = 30.0,
+) -> tuple[str | None, str | None, int | None, int | None]:
+    """Download image from URL or HF repo path; return (repo_rel_path, sha256, w, h)."""
+    import httpx
+
+    urls = _extract_image_urls(row, repo_id, endpoints)
+    if not urls:
+        return None, None, None, None
+
+    if dest_path.is_file() and dest_path.stat().st_size > 100:
+        try:
+            data = dest_path.read_bytes()
+            with Image.open(dest_path) as im:
+                w, h = im.size
+            return _to_repo_rel_posix(dest_path), _sha256_bytes(data), int(w), int(h)
+        except Exception:  # noqa: BLE001
+            dest_path.unlink(missing_ok=True)
 
     dest_path.parent.mkdir(parents=True, exist_ok=True)
+    last_exc: Exception | None = None
     with httpx.Client(timeout=timeout_s, follow_redirects=True) as client:
-        resp = client.get(url)
-        resp.raise_for_status()
-        data = resp.content
-    dest_path.write_bytes(data)
-    return dest_path.as_posix(), _sha256_bytes(data)
+        for url in urls:
+            for attempt in range(2):
+                try:
+                    resp = client.get(url, headers={"User-Agent": "VisionSleuth/0.1"})
+                    resp.raise_for_status()
+                    data = resp.content
+                    if len(data) < 100:
+                        raise ValueError("Image payload too small")
+                    dest_path.write_bytes(data)
+                    with Image.open(dest_path) as im:
+                        w, h = im.size
+                    return _to_repo_rel_posix(dest_path), _sha256_bytes(data), int(w), int(h)
+                except Exception as exc:  # noqa: BLE001
+                    last_exc = exc
+                    dest_path.unlink(missing_ok=True)
+                    if attempt == 0:
+                        continue
+    if last_exc is not None:
+        raise last_exc
+    return None, None, None, None
 
 
 def _row_to_eval_item(
@@ -246,17 +328,21 @@ def _row_to_eval_item(
     idx: int,
     row: dict[str, Any],
     data_dir: Path,
+    endpoints: list[str],
     skip_images: bool,
 ) -> EvalItem | None:
-    question = (
-        row.get("question")
-        or row.get("text")
-        or row.get("prompt")
-        or row.get("query")
-    )
-    if spec.name == "countbench" and not question:
-        noun = row.get("object") or row.get("label") or "objects"
-        question = f"How many {noun} are in this image?"
+    if spec.name == "countbench":
+        # Strictly require the QA `question` column so captions never leak the count!
+        question = row.get("question")
+        if not question:
+            return None
+    else:
+        question = (
+            row.get("question")
+            or row.get("text")
+            or row.get("prompt")
+            or row.get("query")
+        )
 
     raw_answer = row.get("answer")
     if raw_answer is None:
@@ -266,6 +352,17 @@ def _row_to_eval_item(
     if raw_answer is None or not question:
         return None
 
+    clean_answer, acceptable_answers = _parse_answer_variants(raw_answer)
+    if not clean_answer:
+        return None
+
+    q_str = str(question).strip()
+    if spec.name == "countbench":
+        q_low = q_str.lower()
+        num_word = _NUM_WORDS.get(clean_answer)
+        if num_word and re.search(rf"\b{re.escape(num_word)}\b", q_low):
+            return None
+
     item_id = str(row.get("question_id") or row.get("id") or f"{spec.name}_{idx:04d}")
     options_raw = row.get("options") or row.get("choices") or []
     options = [str(opt) for opt in options_raw] if isinstance(options_raw, list) else []
@@ -273,29 +370,42 @@ def _row_to_eval_item(
 
     image_path: str | None = None
     image_sha256: str | None = None
+    width: int | None = None
+    height: int | None = None
     if not skip_images:
         ext = ".jpg"
         dest = data_dir / spec.name / f"{item_id}{ext}"
         try:
-            image_path, image_sha256 = _download_image_if_needed(row, dest)
+            image_path, image_sha256, width, height = _download_image_if_needed(
+                row, repo_id, endpoints, dest
+            )
         except Exception as exc:  # noqa: BLE001
             print(f"  [warn] image download failed for {item_id}: {exc}")
+            return None
+        if not image_path:
+            return None
+
+    metadata: dict[str, Any] = {
+        "source_repo": repo_id,
+        "full_dataset": spec.full_dataset,
+    }
+    if len(acceptable_answers) > 1 or spec.name == "hr_bench":
+        metadata["acceptable_answers"] = acceptable_answers
 
     return EvalItem(
         item_id=item_id,
         dataset=spec.name,
-        question=str(question),
-        answer=str(raw_answer),
+        question=q_str,
+        answer=clean_answer,
         answer_type=spec.answer_type,  # type: ignore[arg-type]
         image_path=image_path,
         image_sha256=image_sha256,
+        width=width,
+        height=height,
         options=options,
         category=category,
         source_url=str(row.get("image_url") or row.get("url") or f"hf://{repo_id}"),
-        metadata={
-            "source_repo": repo_id,
-            "full_dataset": spec.full_dataset,
-        },
+        metadata=metadata,
     )
 
 
@@ -377,18 +487,41 @@ def prepare_one(
             print(f"  - {err}")
         return False
 
-    items: list[EvalItem] = []
-    for idx, row in enumerate(rows):
-        item = _row_to_eval_item(spec, chosen_repo, idx, row, data_dir, skip_images=skip_images)
-        if item is not None:
-            items.append(item)
-
-    if not spec.full_dataset and len(items) > target:
+    # Select candidate indices deterministically BEFORE downloading images for speed.
+    if not spec.full_dataset and len(rows) > target:
         rng = random.Random(seed)
-        indices = sorted(rng.sample(range(len(items)), target))
-        items = [items[i] for i in indices]
+        selected_indices = sorted(rng.sample(range(len(rows)), len(rows)))
     else:
-        items = items[:target]
+        selected_indices = list(range(len(rows)))
+
+    if spec.full_dataset:
+        selected_indices = selected_indices[:target]
+        with ThreadPoolExecutor(max_workers=8) as pool:
+            futs = [
+                pool.submit(
+                    _row_to_eval_item,
+                    spec,
+                    chosen_repo,
+                    idx,
+                    rows[idx],
+                    data_dir,
+                    endpoints,
+                    skip_images,
+                )
+                for idx in selected_indices
+            ]
+            items = [it for fut in as_completed(futs) if (it := fut.result()) is not None]
+    else:
+        items = []
+        # Deterministic sampling order; collect up to `target` valid items with local images.
+        for idx in selected_indices:
+            it = _row_to_eval_item(
+                spec, chosen_repo, idx, rows[idx], data_dir, endpoints, skip_images
+            )
+            if it is not None:
+                items.append(it)
+            if len(items) >= target:
+                break
 
     items.sort(key=lambda it: it.item_id)
 

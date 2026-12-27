@@ -197,5 +197,39 @@ StopReason=concluded | Mode=crop_only | Steps=4 | Citations=1 | Tokens(p/i/c)=29
 
 - Inspected `case_01_times_square_ocr_evidence.png`, `case_03_manhattan_spatial_evidence.png`, and `case_04_bookshelf_detail_evidence.png`: crop ROIs, GroundingDINO detections, and RapidOCR boxes align accurately onto the 2048px root frames (`rxrrealty.com`/`CHAMPS`, `RADIO CITY`/taxis/traffic lights, and `COL·LECCIONS`/10 red books).
 
+---
+
+## Phase 4 — Public Benchmark Manifests & Frozen Baseline-1
+
+- **Status**: PASS
+- **Tag**: `phase-4`
+- **Summary**:
+  - Updated `scripts/prepare_benchmarks.py` to store strictly **repo-relative** POSIX image paths, real `width`/`height`, and `image_sha256`, download all 191 `V* Bench` images concurrently, switch `CountBench` to leak-free **`vikhyatk/CountBenchQA`** (bundled images + `"How many ...?"` QA prompts with anti-leakage assertion), and unpack list answers from fallback **`echo840/OCRBench`**.
+  - Updated `src/vision_sleuth/eval/scorers.py` to honor `metadata["acceptable_answers"]` for OCR exact-match variants.
+  - Added resumable `scripts/run_eval.py` enforcing `assert_no_prompt_leakage()` before every item and ran **Baseline-1 (`tier1_pure_768` vs `tier1_pure_fullres`)** across all **391** locked items (`782` evaluations, **`0` errors**) on `gpt-6.3-astra`. Frozen report: `benchmarks/eval_baseline.json`.
+
+### Locked SHA256 Manifests (`benchmarks/manifests/*.sha256`)
+
+| Benchmark | Source Repo | Items | Local Images | Avg / Max Res | Manifest SHA256 | Notes |
+| :--- | :--- | ---: | ---: | :--- | :--- | :--- |
+| `vstar_bench` | `craigwu/vstar_bench` | 191 | 191 / 191 | `2246x1583` / `5759x2269` | `c72755f9c917a61acbfaf3cbf867178daf9e4bbd27e241c39c9bd5b0ccfeeddd` | Full official test split |
+| `countbench` | `vikhyatk/CountBenchQA` | 100 | 100 / 100 | `538x427` / `1600x1500` | `b12cb24e7806c3bc0c835a3b504dde669c91590b08abf0152aaaea4b23d46069` | Seed=42; replaced `nielsr/countbench` whose captions leaked number words |
+| `hr_bench` | `echo840/OCRBench` | 100 | 100 / 100 | `198x66` / `1476x390` | `21db3f6565d622f4b6f3df5f4ab6db3a5b362a96a0274fd2d81f4989792a79c5` | Seed=42 fallback (`DreamMr/HR-Bench` viewer returned 404/401/empty rows) |
+
+### Frozen Baseline-1 Results (`gpt-6.3-astra`, Pure Cloud VLM, 0 Tools, 0 Errors)
+
+| Tier | Benchmark | Acc (Correct / Total) | Avg Latency | Avg Tokens (p / i / c) | Avg USD / Q | Total USD |
+| :--- | :--- | ---: | ---: | :--- | ---: | ---: |
+| `tier1_pure_768` | `vstar_bench` | **79.58%** (152 / 191) | 7759.1 ms | 1863.1 / 494.4 / 40.0 | $0.003801 | $0.726004 |
+| `tier1_pure_768` | `countbench` | **94.00%** (94 / 100) | 6218.2 ms | 2068.7 / 338.3 / 16.9 | $0.003669 | $0.366855 |
+| `tier1_pure_768` | `hr_bench` | **94.00%** (94 / 100) | 3339.2 ms | 144.1 / 263.5 / 15.4 | $0.000514 | $0.051365 |
+| **`tier1_pure_768`** | **Overall (micro / macro)** | **86.96% (340/391) / 89.19%** | **6234.6 ms** | — | **$0.002926** | **$1.144224** |
+| `tier1_pure_fullres` | `vstar_bench` | **91.10%** (174 / 191) | 17218.1 ms | 5745.0 / 2659.9 / 22.1 | $0.012939 | $2.471255 |
+| `tier1_pure_fullres` | `countbench` | **95.00%** (95 / 100) | 5206.8 ms | 2010.6 / 414.8 / 14.3 | $0.003380 | $0.338025 |
+| `tier1_pure_fullres` | `hr_bench` | **96.00%** (96 / 100) | 3205.6 ms | 149.5 / 265.2 / 15.7 | $0.000530 | $0.053045 |
+| **`tier1_pure_fullres`** | **Overall (micro / macro)** | **93.35% (365/391) / 94.03%** | **10562.4 ms** | — | **$0.007321** | **$2.862325** |
+
+*Key insight: On ultra-high-res `V* Bench`, naive full-res raises accuracy by `+11.52 pp` over `768px` (`79.58% -> 91.10%`) at **`3.40x` cost** (`$0.726 -> $2.471`) and **`2.22x` latency** (`7.76s -> 17.22s`).*
+
 
 

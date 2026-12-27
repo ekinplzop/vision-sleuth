@@ -431,7 +431,11 @@ def score_item(
             judge_prompt_sha256=jres.judge_prompt_sha256,
         )
 
-    val = exact_match_score(prediction, item.answer)
+    acceptable_raw = item.metadata.get("acceptable_answers")
+    if isinstance(acceptable_raw, list) and acceptable_raw:
+        val = max(exact_match_score(prediction, str(ref)) for ref in acceptable_raw)
+    else:
+        val = exact_match_score(prediction, item.answer)
     if val < 1.0 and judge is not None and use_judge_fallback:
         jres = judge.score(question=item.question, reference=item.answer, prediction=prediction)
         return ScoreResult(
