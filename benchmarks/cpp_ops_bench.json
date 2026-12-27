@@ -1,0 +1,127 @@
+{
+  "schema_version": "1.0",
+  "timestamp_utc": "2026-12-27T07:12:45.057338+00:00",
+  "platform": "Windows-10-10.0.19045-SP0",
+  "python_version": "3.12.10",
+  "compiler": "MSVC 14.44 (Visual Studio 2022 Community, /std:c++20 /O2 /fp:precise)",
+  "benchmarks": [
+    {
+      "op": "nms_2000",
+      "python_p50_ms": 1106.2167,
+      "python_mean_ms": 1107.4073,
+      "cpp_p50_ms": 2.8468,
+      "cpp_mean_ms": 2.854,
+      "speedup_p50": 388.58,
+      "speedup_mean": 388.02,
+      "exact_match": true,
+      "warmup": 2,
+      "repeats": 15,
+      "n_boxes": 2000,
+      "kept": 1450
+    },
+    {
+      "op": "nms_5000",
+      "python_p50_ms": 4955.0477,
+      "python_mean_ms": 4963.1712,
+      "cpp_p50_ms": 13.0269,
+      "cpp_mean_ms": 13.0324,
+      "speedup_p50": 380.37,
+      "speedup_mean": 380.83,
+      "exact_match": true,
+      "warmup": 2,
+      "repeats": 7,
+      "n_boxes": 5000,
+      "kept": 2879
+    },
+    {
+      "op": "soft_nms_gaussian_1000",
+      "python_p50_ms": 486.1358,
+      "python_mean_ms": 486.5126,
+      "cpp_p50_ms": 3.0798,
+      "cpp_mean_ms": 3.078,
+      "speedup_p50": 157.85,
+      "speedup_mean": 158.06,
+      "exact_match": true,
+      "warmup": 2,
+      "repeats": 5,
+      "n_boxes": 1000,
+      "kept": 952,
+      "max_score_diff": 0.0
+    },
+    {
+      "op": "soft_nms_linear_1000",
+      "python_p50_ms": 440.2523,
+      "python_mean_ms": 439.8446,
+      "cpp_p50_ms": 1.615,
+      "cpp_mean_ms": 1.6229,
+      "speedup_p50": 272.6,
+      "speedup_mean": 271.03,
+      "exact_match": true,
+      "warmup": 2,
+      "repeats": 5,
+      "n_boxes": 1000,
+      "kept": 948,
+      "max_score_diff": 0.0
+    },
+    {
+      "op": "mask_cc_1024x1024",
+      "python_p50_ms": 19.8862,
+      "python_mean_ms": 19.9005,
+      "cpp_p50_ms": 2.7808,
+      "cpp_mean_ms": 2.9208,
+      "speedup_p50": 7.15,
+      "speedup_mean": 6.81,
+      "exact_match": true,
+      "warmup": 3,
+      "repeats": 15,
+      "height": 1024,
+      "width": 1024,
+      "connectivity": 8,
+      "min_area": 64,
+      "kept_components": 11,
+      "note": "Python reference uses cv2.connectedComponentsWithStats + vectorized NumPy perimeter."
+    },
+    {
+      "op": "som_layout_200",
+      "python_p50_ms": 105.597,
+      "python_mean_ms": 105.5762,
+      "cpp_p50_ms": 0.4969,
+      "cpp_mean_ms": 0.5022,
+      "speedup_p50": 212.51,
+      "speedup_mean": 210.23,
+      "exact_match": true,
+      "warmup": 2,
+      "repeats": 15,
+      "n_boxes": 200,
+      "image_size": [
+        1280,
+        960
+      ]
+    },
+    {
+      "op": "som_layout_500",
+      "python_p50_ms": 736.9017,
+      "python_mean_ms": 736.9647,
+      "cpp_p50_ms": 3.4362,
+      "cpp_mean_ms": 3.4403,
+      "speedup_p50": 214.46,
+      "speedup_mean": 214.21,
+      "exact_match": true,
+      "warmup": 2,
+      "repeats": 10,
+      "n_boxes": 500,
+      "image_size": [
+        1280,
+        960
+      ]
+    }
+  ],
+  "end_to_end_context": {
+    "grounding_dino_p50_ms": 119.925,
+    "sam2_p50_ms": 57.877,
+    "rapid_ocr_p50_ms": 193.86,
+    "tier3_v1_avg_latency_s": 15.31,
+    "tier3_v1_1_avg_latency_s": 12.79,
+    "note": "Single-operator C++20 speedups are large (CPU geometry/layout hotspots), while their share of GPU expert inference (~58-120 ms) and full cloud-VLM multi-turn query latency (~12.8-15.3 s) is small. Do not extrapolate single-op speedups directly to end-to-end VLM latency."
+  }
+}

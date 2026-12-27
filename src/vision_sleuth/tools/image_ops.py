@@ -10,6 +10,7 @@ import numpy as np
 
 from vision_sleuth.core.provenance import CoordinateProvenanceTree
 from vision_sleuth.core.types import BBox, ImageOpResult
+from vision_sleuth.ops import som_greedy_layout
 
 
 def _validate_image(image: np.ndarray) -> tuple[int, int]:
@@ -339,13 +340,35 @@ def overlay_som(
     font = cv2.FONT_HERSHEY_SIMPLEX
     font_scale = max(0.45, min(0.75, min(w, h) / 1000.0))
     thickness = 1
+    pad = 3
 
-    placed_tags: list[tuple[int, int, int, int]] = []
-    markers: list[dict[str, Any]] = []
+    box_tuples = [_bbox_tuple(raw_box) for raw_box in boxes]
+    text_metrics: list[tuple[str, int, int, int, int]] = []
+    tag_sizes: list[tuple[int, int]] = []
 
-    for idx, raw_box in enumerate(boxes):
+    for idx in range(len(box_tuples)):
         som_id = start_id + idx
-        x0_f, y0_f, x1_f, y1_f = _bbox_tuple(raw_box)
+        tag_text = str(som_id)
+        (tw, th), baseline = cv2.getTextSize(tag_text, font, font_scale, thickness)
+        bw = tw + 2 * pad
+        bh = th + baseline + 2 * pad
+        text_metrics.append((tag_text, tw, th, bw, bh))
+        tag_sizes.append((bw, bh))
+
+    if box_tuples:
+        rects = som_greedy_layout(
+            np.asarray(box_tuples, dtype=np.float64),
+            np.asarray(tag_sizes, dtype=np.int32),
+            w,
+            h,
+            backend="auto",
+        )
+    else:
+        rects = np.empty((0, 4), dtype=np.int32)
+
+    markers: list[dict[str, Any]] = []
+    for idx, (raw_box, (x0_f, y0_f, x1_f, y1_f)) in enumerate(zip(boxes, box_tuples, strict=True)):
+        som_id = start_id + idx
         x0 = max(0, min(w - 1, int(round(x0_f))))
         y0 = max(0, min(h - 1, int(round(y0_f))))
         x1 = max(x0 + 1, min(w, int(round(x1_f))))
@@ -354,47 +377,8 @@ def overlay_som(
 
         cv2.rectangle(canvas, (x0, y0), (x1 - 1, y1 - 1), color, 2, cv2.LINE_AA)
 
-        tag_text = str(som_id)
-        (tw, th), baseline = cv2.getTextSize(tag_text, font, font_scale, thickness)
-        pad = 3
-        bw = tw + 2 * pad
-        bh = th + baseline + 2 * pad
-
-        candidates = [
-            (x0, y0 - bh),  # above top-left
-            (x0, y0),  # inside top-left
-            (x1 - bw, y0 - bh),  # above top-right
-            (x0, y1),  # below bottom-left
-            (x1 - bw, y1),  # below bottom-right
-            (x1 - bw, y0),  # inside top-right
-            (x0, y1 - bh),  # inside bottom-left
-            (x1 - bw, y1 - bh),  # inside bottom-right
-            (max(0, (x0 + x1 - bw) // 2), max(0, (y0 + y1 - bh) // 2)),  # center
-        ]
-        # Extra staggered shifts for extremely dense clusters
-        for step in range(1, 5):
-            candidates.append((x0 + step * (bw + 2), max(0, y0 - bh)))
-            candidates.append((x0, y0 + step * (bh + 2)))
-            candidates.append((x0, max(0, y0 - (step + 1) * (bh + 2))))
-
-        best_rect: tuple[int, int, int, int] | None = None
-        best_cost = float("inf")
-        for cand_x, cand_y in candidates:
-            cx0 = max(0, min(w - bw, cand_x))
-            cy0 = max(0, min(h - bh, cand_y))
-            rect = (cx0, cy0, cx0 + bw, cy0 + bh)
-            overlap = sum(_rect_overlap_area(rect, prev) for prev in placed_tags)
-            dist = abs(cx0 - x0) + abs(cy0 - y0)
-            cost = overlap * 100.0 + dist * 0.05
-            if cost < best_cost:
-                best_cost = cost
-                best_rect = rect
-                if overlap == 0 and dist <= bh + 2:
-                    break
-
-        assert best_rect is not None
-        tx0, ty0, tx1, ty1 = best_rect
-        placed_tags.append(best_rect)
+        tag_text, _tw, th, _bw, _bh = text_metrics[idx]
+        tx0, ty0, tx1, ty1 = (int(v) for v in rects[idx])
 
         cv2.rectangle(canvas, (tx0, ty0), (tx1, ty1), color, -1)
         cv2.rectangle(canvas, (tx0, ty0), (tx1, ty1), (255, 255, 255), 1)
@@ -419,7 +403,7 @@ def overlay_som(
             {
                 "id": som_id,
                 "bbox": [x0_f, y0_f, x1_f, y1_f],
-                "tag_rect": list(best_rect),
+                "tag_rect": [tx0, ty0, tx1, ty1],
                 "label": label_text,
             }
         )

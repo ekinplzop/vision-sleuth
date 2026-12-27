@@ -30,6 +30,11 @@ build/
 /cache/
 /traces/
 
+# Build / compiled C++ extensions
+cpp/build/
+*.pyd
+*.so
+
 # OS / IDE
 .DS_Store
 Thumbs.db

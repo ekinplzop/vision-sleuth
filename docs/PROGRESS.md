@@ -293,9 +293,35 @@ StopReason=concluded | Mode=crop_only | Steps=4 | Citations=1 | Tokens(p/i/c)=29
   - `docs/assets/workbench_demo.gif` (`2.61 MB`, `9` frames at `1280×768`): animated step-by-step replay of `case_03_manhattan_spatial` with bidirectional step/citation highlighting.
 - **Note**: Demo images remain verified locally under gitignored `data/phase3_samples/`; screenshots and GIF are self-contained under `docs/assets/`.
 
+## Phase 7 — C++20 / `pybind11` Geometry & Annotation Acceleration Kernels (`tag: phase-7`)
+
+### Toolchain Discovery & Build
+
+- Discovered pre-installed **Visual Studio 2022 Community (`v17.14.13`)** providing **`MSVC 19.44.35215.0` (`cl.exe` x64)**, bundled **`CMake`**, and **`Ninja`** (no extra VS installer download required).
+- Installed `pybind11==3.1.0` into `.venv` and added optional dependency group `cpp` in `pyproject.toml`; updated `.gitignore` to ignore `cpp/build/`, `*.pyd`, and `*.so`.
+- Implemented modern C++20 extension (`cpp/include/vision_sleuth/ops.hpp`, `cpp/src/ops.cpp`, `cpp/CMakeLists.txt`) and cross-platform build helper (`scripts/build_cpp.py`), compiled with `/std:c++20 /O2 /fp:precise /W4 /EHsc` (**0 warnings, 0 errors**) producing `src/vision_sleuth/ops/_cpp_ops.cp312-win_amd64.pyd`.
+- Added pure Python/NumPy reference (`src/vision_sleuth/ops/reference.py`), unified dispatch (`src/vision_sleuth/ops/__init__.py` with `HAS_CPP_OPS` and `backend="auto"|"cpp"|"python"`), and wired `src/vision_sleuth/tools/image_ops.py::overlay_som()` to `som_greedy_layout(..., backend="auto")`.
+
+### Gate 7 Alignment & Same-Machine Benchmark (`benchmarks/cpp_ops_bench.json`)
+
+- **Numerical / Output Alignment (`tests/test_cpp_ops.py` + `tests/test_image_ops.py`)**: `14 passed in 1.59s` — **100% exact match** between C++20 and Python/NumPy across `nms` (empty, single, zero-area, ties, `N=1000`), `soft_nms` (`gaussian` & `linear`, `N=500`, `max_diff <= 1e-12`), `mask_connected_components` (`512×512` & `1024×1024`, `4`- and `8`-connectivity), `som_greedy_layout` (`N=300` clustered), and `overlay_som()` end-to-end.
+
+| Operator | Python P50 (ms) | C++20 P50 (ms) | Speedup (P50) | Exact Match |
+| :--- | ---: | ---: | ---: | :---: |
+| `nms_2000` (`N=2000`, kept `1450`) | 1106.2167 | **2.8468** | **388.58×** | `True` |
+| `nms_5000` (`N=5000`, kept `2879`) | 4955.0477 | **13.0269** | **380.37×** | `True` |
+| `soft_nms_gaussian_1000` (`N=1000`, kept `952`) | 486.1358 | **3.0798** | **157.85×** | `True` (`diff=0.0`) |
+| `soft_nms_linear_1000` (`N=1000`, kept `948`) | 440.2523 | **1.6150** | **272.60×** | `True` (`diff=0.0`) |
+| `mask_cc_1024x1024` (`8`-conn, `min_area=64`, kept `11`)* | 19.8862 | **2.7808** | **7.15×** | `True` |
+| `som_layout_200` (`N=200` clustered) | 105.5970 | **0.4969** | **212.51×** | `True` |
+| `som_layout_500` (`N=500` clustered) | 736.9017 | **3.4362** | **214.46×** | `True` |
+
+*\*Note: `mask_cc_1024x1024` Python reference already uses C++-backed `cv2.connectedComponentsWithStats` + vectorized NumPy perimeter; the fused Union-Find + geometry pass still delivers `7.15×`.*
+
+- **Honest End-to-End Context**: While single-operator CPU geometry/layout speedups are `7.15×–388.58×`, their share of local GPU expert inference (`GroundingDINO` P50 `119.925 ms`, `SAM 2.1` P50 `57.877 ms`, `RapidOCR` P50 `193.86 ms`) and full multi-turn cloud-VLM latency (`Tier 3 v1.0` `15.31 s`, `v1.1` `12.79 s`) is small. These kernels primarily eliminate worst-case CPU tail latency during dense proposal filtering, mask cleanup, and crowded SoM rendering.
+
 ### Next
 
-- **Phase 7 (Optional C++20/pybind11)**: transparently skipped (no MSVC `cl.exe` / CMake installed on host).
 - **Phase 8 (`v1.0.0`)**: finalize `README.md`, `docs/DESIGN.md`, `docs/ARCHITECTURE_AND_INTERVIEW.md`, full strict audit, commit, and tag `v1.0.0`.
 
 
