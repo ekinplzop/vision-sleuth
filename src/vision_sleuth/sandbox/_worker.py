@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import base64
 import builtins
 import io
 import json
@@ -125,7 +126,7 @@ def main() -> int:
         raw_payload = sys.stdin.read()
         payload = json.loads(raw_payload)
         code = str(payload["code"])
-        image_path = payload.get("image_path")
+        image_b64 = payload.get("image_b64")
         context = payload.get("context")
         max_output_chars = int(payload.get("max_output_chars", 8192))
         max_bytes = int(payload.get("max_code_bytes", 32768))
@@ -139,12 +140,15 @@ def main() -> int:
             "RESULT": None,
         }
 
-        if image_path:
+        if image_b64:
             import cv2  # Loaded before entering restricted exec
+            import numpy as np
 
-            img = cv2.imread(str(image_path), cv2.IMREAD_UNCHANGED)
+            raw_img = base64.b64decode(str(image_b64).encode("ascii"))
+            arr = np.frombuffer(raw_img, dtype=np.uint8)
+            img = cv2.imdecode(arr, cv2.IMREAD_UNCHANGED)
             if img is None:
-                raise ValueError(f"Failed to read image at provided path: {image_path}")
+                raise ValueError("Failed to decode in-memory image bytes in sandbox worker")
             sandbox_globals["IMAGE"] = img
         else:
             sandbox_globals["IMAGE"] = None

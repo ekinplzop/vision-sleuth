@@ -222,21 +222,28 @@ def _check_single_text_leakage(
     norm_options = [_norm_ws(opt) for opt in item.options if _norm_ws(opt)]
 
     # Check if substantive ground-truth answer text appears directly in prompt/tool docs.
+    # Avoid false positives on generic single English words (e.g. "high", "this", "extra", "crisp")
+    # inside static system/tool instructions while catching multi-word, numeric, or long answers.
     norm_answer = _norm_ws(item.answer)
     if norm_answer:
         in_question = norm_answer in norm_question
         in_options = any(norm_answer == opt or norm_answer in opt for opt in norm_options)
-        if len(norm_answer) >= 4 and not in_question and not in_options:
+        is_distinctive = (
+            (" " in norm_answer)
+            or any(ch.isdigit() for ch in norm_answer)
+            or len(norm_answer) >= 12
+        )
+        if is_distinctive and not in_question and not in_options:
             answer_pat = re.compile(rf"(?<!\w){re.escape(norm_answer)}(?!\w)")
             if answer_pat.search(norm_text):
                 raise PromptLeakageError(
                     f"Reference answer leaked into {source_name} for item {item.item_id}"
                 )
 
-        # For short answers (e.g. "7", "B", "yes"), look for explicit answer-cue patterns.
+        # For short/common answers (e.g. "7", "B", "Crisp"), look for explicit answer-cue patterns.
         cue_pat = re.compile(
-            r"\b(?:answer|solution|correct(?:\s+option|\s+choice|\s+answer)?|label|truth)\b"
-            r"\s*(?:is|=|:|->)\s*['\"\(\[]?"
+            r"\b(?:answer|solution|correct(?:\s+option|\s+choice|\s+answer)?|label|truth|says|reads|printed)\b"
+            r"\s*(?:is|=|:|->)?\s*['\"\(\[]?"
             + re.escape(norm_answer)
             + r"['\"\)\]]?(?!\w)",
             re.IGNORECASE,

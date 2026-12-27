@@ -21,13 +21,20 @@ def _load_json(path: Path) -> dict[str, Any]:
 
 
 def _classify_v1_failure(benchmark: str, item: dict[str, Any]) -> tuple[str, str]:
-    tp = REPO_ROOT / item["trace_relpath"]
-    stop = "?"
-    tools: list[str] = []
-    if tp.is_file():
-        tr = TraceRecord.load_json(tp)
-        stop = tr.stop_reason
-        tools = [te.tool_name for st in tr.steps for te in st.tool_executions]
+    stop = item.get("stop_reason")
+    tools_raw = item.get("tools_used")
+    if stop is not None and isinstance(tools_raw, list):
+        tools = [str(t) for t in tools_raw]
+    else:
+        stop = stop or "?"
+        tools = []
+        rel = item.get("trace_relpath")
+        if rel:
+            tp = REPO_ROOT / rel
+            if tp.is_file():
+                tr = TraceRecord.load_json(tp)
+                stop = tr.stop_reason
+                tools = [te.tool_name for st in tr.steps for te in st.tool_executions]
 
     non_submit_tools = [t for t in tools if t != "submit_answer"]
     if not non_submit_tools and int(item.get("steps", 0)) <= 2:
@@ -194,8 +201,11 @@ def main() -> int:
         "| :--- | ---: | ---: | :--- |",
     ]
     for cat, cnt in counts.most_common():
-        examples = ", ".join(f"`{f['item_id']}`" for f in failures if f["category"] == cat)[:80]
-        lines.append(f"| `{cat}` | {cnt} | {cnt / total_fail * 100.0:.1f}% | {examples} |")
+        cat_ids = [f["item_id"] for f in failures if f["category"] == cat]
+        shown = ", ".join(f"`{cid}`" for cid in cat_ids[:5])
+        if len(cat_ids) > 5:
+            shown += f" (+{len(cat_ids) - 5} more)"
+        lines.append(f"| `{cat}` | {cnt} | {cnt / total_fail * 100.0:.1f}% | {shown} |")
 
     lines.extend(
         [

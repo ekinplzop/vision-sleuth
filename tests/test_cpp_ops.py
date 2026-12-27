@@ -192,3 +192,30 @@ def test_overlay_som_end_to_end_uses_cpp_identically() -> None:
     got_rects = np.asarray([m["tag_rect"] for m in markers_cpp], dtype=np.int32)
     assert np.array_equal(got_rects, ref_rects)
     assert canvas_cpp.shape == img.shape
+
+
+@pytest.mark.parametrize("bad_val", [float("nan"), float("inf"), float("-inf")])
+def test_non_finite_and_negative_tag_sizes_rejected(bad_val: float) -> None:
+    backends = ["python", "cpp"] if HAS_CPP_OPS else ["python"]
+    good_boxes = np.array([[10.0, 20.0, 50.0, 60.0], [15.0, 25.0, 55.0, 65.0]], dtype=np.float64)
+    good_scores = np.array([0.9, 0.8], dtype=np.float64)
+    bad_boxes = good_boxes.copy()
+    bad_boxes[0, 2] = bad_val
+    bad_scores = good_scores.copy()
+    bad_scores[1] = bad_val
+    good_tags = np.array([[20, 18], [20, 18]], dtype=np.int32)
+    bad_tags = np.array([[-1, 18], [20, 18]], dtype=np.int32)
+
+    for backend in backends:
+        with pytest.raises(ValueError):
+            nms(bad_boxes, good_scores, backend=backend)  # type: ignore[arg-type]
+        with pytest.raises(ValueError):
+            nms(good_boxes, bad_scores, backend=backend)  # type: ignore[arg-type]
+        with pytest.raises(ValueError):
+            soft_nms(bad_boxes, good_scores, backend=backend)  # type: ignore[arg-type]
+        with pytest.raises(ValueError):
+            soft_nms(good_boxes, bad_scores, backend=backend)  # type: ignore[arg-type]
+        with pytest.raises(ValueError):
+            som_greedy_layout(bad_boxes, good_tags, 200, 200, backend=backend)  # type: ignore[arg-type]
+        with pytest.raises(ValueError):
+            som_greedy_layout(good_boxes, bad_tags, 200, 200, backend=backend)  # type: ignore[arg-type]

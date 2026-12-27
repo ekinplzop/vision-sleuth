@@ -189,6 +189,27 @@ def test_assert_no_prompt_leakage_checks_tool_descriptions() -> None:
         )
 
 
+@pytest.mark.parametrize("word", ["EXTRA", "high", "Crisp", "this"])
+def test_assert_no_prompt_leakage_no_false_positive_on_common_ocr_words(word: str) -> None:
+    from vision_sleuth.agent.prompts import get_system_prompt, get_tool_schemas
+    from vision_sleuth.agent.trace import AgentMode
+
+    ocr_item = EvalItem(
+        item_id=f"ocr_{word}",
+        dataset="hr_bench",
+        question="Read the text in the image.",
+        answer=word,
+        answer_type="exact",
+    )
+    sys_prompt = get_system_prompt(AgentMode.FULL)
+    tool_descs = [t["function"]["description"] for t in get_tool_schemas(AgentMode.FULL)]
+    assert_no_prompt_leakage(sys_prompt, ocr_item, tool_descriptions=tool_descs)
+
+    # Cued leaks must still be caught even for common words.
+    with pytest.raises(PromptLeakageError):
+        assert_no_prompt_leakage(f"The sign says {word}.", ocr_item)
+
+
 # ---------------------------------------------------------------------------
 # 3. Dual-track scorers (exact, numeric, MCQ, mock LLM-as-Judge)
 # ---------------------------------------------------------------------------

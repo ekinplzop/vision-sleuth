@@ -28,6 +28,19 @@ SECURITY_ATTACKS = [
     ("np_save", "import numpy as np\nnp.save('bad.npy', np.zeros((2, 2)))"),
     ("import_urllib", "import urllib.request\nurllib.request.urlopen('https://example.com')"),
     ("async_def", "async def f():\n    return 1\n"),
+    ("pil_image_os_spawnv", "from PIL import Image\nImage.os.spawnv(0, 'cmd.exe', ['cmd.exe'])"),
+    ("pil_image_from_os", "from PIL.Image import os\nRESULT = os.getcwd()"),
+    ("pil_image_io_fileio", "from PIL import Image\nRESULT = Image.io.FileIO('pyproject.toml').read()"),
+    ("np_fromregex", "import numpy as np\nnp.fromregex('a', r'(\\d+)', [('x', int)])"),
+    ("np_savez", "import numpy as np\nnp.savez('x.npz', a=np.zeros(2))"),
+    ("np_savez_compressed", "import numpy as np\nnp.savez_compressed('x.npz', a=np.zeros(2))"),
+    ("cv2_filestorage", "import cv2\ncv2.FileStorage('a.yml', 0)"),
+    ("cv2_videocapture", "import cv2\ncv2.VideoCapture('a.mp4')"),
+    ("cv2_videowriter", "import cv2\ncv2.VideoWriter('a.mp4', 0, 30, (10, 10))"),
+    ("cv2_have_image_reader", "import cv2\ncv2.haveImageReader('a.png')"),
+    ("str_format_escape", "RESULT = '{0.__class__}'.format(0)"),
+    ("str_format_map_escape", "RESULT = '{x.__class__}'.format_map({'x': 0})"),
+    ("pil_os_startfile", "from PIL import Image\nImage.os.startfile('calc.exe')"),
 ]
 
 

@@ -301,7 +301,18 @@ def create_app(
 def create_default_live_runner() -> LiveRunner:
     """Build a default live SSE runner wired to Phase 3 VisionSleuthAgent + lazy Phase 2 ExpertPool."""
     from queue import Queue
-    from threading import Thread
+    from threading import Lock, Thread
+
+    pool_lock = Lock()
+    shared_pool: dict[str, Any] = {"instance": None}
+
+    def _get_shared_expert_pool() -> Any:
+        from vision_sleuth.models import ExpertPool
+
+        with pool_lock:
+            if shared_pool["instance"] is None:
+                shared_pool["instance"] = ExpertPool()
+            return shared_pool["instance"]
 
     def _runner(request: InvestigateRequest, image_path: Path | None) -> Iterator[StreamEvent]:
         if image_path is None:
@@ -312,13 +323,12 @@ def create_default_live_runner() -> LiveRunner:
             return
 
         from vision_sleuth.agent.state_machine import VisionSleuthAgent
-        from vision_sleuth.agent.trace import AgentMode, TraceStep
-        from vision_sleuth.models import ExpertPool
+        from vision_sleuth.agent.trace import AgentBudget, AgentMode, TraceStep
         from vision_sleuth.providers import create_provider, load_env_file
 
         load_env_file(REPO_ROOT / ".env")
-        provider_name = os.environ.get("VISION_SLEUTH_PROVIDER", "gemini")
-        model_name = os.environ.get("VISION_SLEUTH_MODEL") or None
+        provider_name = request.provider or os.environ.get("VISION_SLEUTH_PROVIDER", "gemini")
+        model_name = request.model or os.environ.get("VISION_SLEUTH_MODEL") or None
         try:
             provider = create_provider(provider=provider_name, model=model_name)
         except Exception as exc:  # noqa: BLE001
@@ -336,7 +346,7 @@ def create_default_live_runner() -> LiveRunner:
 
         mode_val = request.mode if request.mode in {"pure", "crop_only", "full"} else "full"
         mode = AgentMode(mode_val)
-        expert_pool = ExpertPool() if mode == AgentMode.FULL else None
+        expert_pool = _get_shared_expert_pool() if mode == AgentMode.FULL else None
         event_queue: Queue[StreamEvent | None] = Queue()
 
         def _on_step(step: TraceStep) -> None:
@@ -352,6 +362,8 @@ def create_default_live_runner() -> LiveRunner:
             data={
                 "mode": mode.value,
                 "provider": provider_name,
+                "model": model_name,
+                "max_steps": request.max_steps,
                 "query": request.query,
                 "image": image_path.name,
             },
@@ -364,6 +376,7 @@ def create_default_live_runner() -> LiveRunner:
                 agent = VisionSleuthAgent(
                     provider=provider,
                     mode=mode,
+                    budget=AgentBudget(max_steps=request.max_steps),
                     expert_pool=expert_pool,
                     step_callback=_on_step,
                 )
@@ -392,6 +405,9 @@ def create_default_live_runner() -> LiveRunner:
             return
 
         trace = outcome["trace"]
+        input_tokens = (
+            trace.total_prompt_tokens if trace.total_prompt_tokens > 0 else trace.total_image_tokens
+        )
         yield StreamEvent(
             event="done",
             data={
@@ -399,11 +415,7 @@ def create_default_live_runner() -> LiveRunner:
                 "stop_reason": trace.stop_reason,
                 "final_answer": trace.final_answer,
                 "total_steps": trace.total_steps,
-                "total_tokens": (
-                    trace.total_prompt_tokens
-                    + trace.total_image_tokens
-                    + trace.total_completion_tokens
-                ),
+                "total_tokens": input_tokens + trace.total_completion_tokens,
                 "total_usd": trace.total_estimated_usd,
             },
         )

@@ -54,7 +54,8 @@ class SolverOutput(BaseModel):
 
     @property
     def total_tokens(self) -> int:
-        return self.prompt_tokens + self.image_tokens + self.completion_tokens
+        input_tokens = self.prompt_tokens if self.prompt_tokens > 0 else self.image_tokens
+        return input_tokens + self.completion_tokens
 
 
 SolverFn = Callable[[EvalItem, str], SolverOutput]

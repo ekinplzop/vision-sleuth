@@ -197,6 +197,7 @@ def _eval_one_item(
             "prediction": trace.final_answer,
             "reference": item.answer,
             "stop_reason": trace.stop_reason,
+            "tools_used": [te.tool_name for st in trace.steps for te in st.tool_executions],
             "steps": trace.total_steps,
             "prompt_tokens": trace.total_prompt_tokens,
             "image_tokens": trace.total_image_tokens,

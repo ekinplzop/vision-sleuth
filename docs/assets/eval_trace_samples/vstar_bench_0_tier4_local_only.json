@@ -1,0 +1,236 @@
+{
+  "trace_id": "f198704f57304fea",
+  "schema_version": "1.0",
+  "created_at": "2026-12-27T06:36:00.662291+00:00",
+  "image_name": "0.jpg",
+  "image_sha256": "7fbbc4f28e251181d6e90e20e7f022dfaadf652f8b03419c936d7efee5caaaf7",
+  "image_width": 2000,
+  "image_height": 1500,
+  "query": "What is the material of the glove?\n(A) rubber\n(B) cotton\n(C) kevlar\n(D) leather\nAnswer with the option's letter from the given choices directly.\nRespond with only the single option letter (A, B, C, or D).",
+  "mode": "full",
+  "provider": "local",
+  "model": "Qwen/Qwen2.5-VL-3B-Instruct",
+  "final_answer": "D",
+  "stop_reason": "concluded",
+  "budget": {
+    "max_steps": 8,
+    "max_usd": 0.35,
+    "max_wall_time_s": 150.0,
+    "max_consecutive_errors": 3,
+    "stagnation_iou_threshold": 0.85,
+    "max_json_retries": 2
+  },
+  "steps": [
+    {
+      "step_index": 0,
+      "phase": "OBSERVE",
+      "thought": "Prepared foveated overview 'overview_1' (768x576) from root (2000x1500).",
+      "hypothesis": "",
+      "tool_executions": [],
+      "provenance_node_ids": [
+        "root",
+        "overview_1"
+      ],
+      "citations": [],
+      "prompt_tokens": 0,
+      "image_tokens": 0,
+      "completion_tokens": 0,
+      "estimated_usd": 0.0,
+      "latency_ms": 0.0,
+      "guard_event": null,
+      "raw_tool_calls_json": "[]"
+    },
+    {
+      "step_index": 1,
+      "phase": "CONCLUDE",
+      "thought": "D",
+      "hypothesis": "",
+      "tool_executions": [],
+      "provenance_node_ids": [],
+      "citations": [],
+      "prompt_tokens": 2547,
+      "image_tokens": 0,
+      "completion_tokens": 2,
+      "estimated_usd": 0.0,
+      "latency_ms": 785.0743999952101,
+      "guard_event": null,
+      "raw_tool_calls_json": "[]"
+    }
+  ],
+  "citations": [],
+  "provenance_tree": {
+    "root_id": "root",
+    "counter": 0,
+    "nodes": {
+      "root": {
+        "node_id": "root",
+        "parent_id": null,
+        "op": "root",
+        "width": 2000,
+        "height": 1500,
+        "params": {},
+        "matrix_from_parent": [
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "matrix_to_parent": [
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "matrix_from_root": [
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "matrix_to_root": [
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "extra": {}
+      },
+      "overview_1": {
+        "node_id": "overview_1",
+        "parent_id": "root",
+        "op": "resize",
+        "width": 768,
+        "height": 576,
+        "params": {
+          "new_width": 768,
+          "new_height": 576
+        },
+        "matrix_from_parent": [
+          [
+            0.384,
+            0.0,
+            -0.308
+          ],
+          [
+            0.0,
+            0.384,
+            -0.308
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "matrix_to_parent": [
+          [
+            2.6041666666666665,
+            0.0,
+            0.8020833333333333
+          ],
+          [
+            0.0,
+            2.6041666666666665,
+            0.8020833333333333
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "matrix_from_root": [
+          [
+            0.384,
+            0.0,
+            -0.308
+          ],
+          [
+            0.0,
+            0.384,
+            -0.308
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "matrix_to_root": [
+          [
+            2.6041666666666665,
+            0.0,
+            0.8020833333333333
+          ],
+          [
+            0.0,
+            2.6041666666666665,
+            0.8020833333333333
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "extra": {}
+      }
+    }
+  },
+  "total_steps": 2,
+  "total_prompt_tokens": 2547,
+  "total_image_tokens": 0,
+  "total_completion_tokens": 2,
+  "total_estimated_usd": 0.0,
+  "total_latency_ms": 785.074,
+  "metadata": {
+    "phase_history": [
+      "OBSERVE",
+      "CONCLUDE"
+    ]
+  }
+}

@@ -108,6 +108,14 @@ inline std::int64_t rect_overlap_area(const TagRect& a, const TagRect& b) noexce
     return static_cast<std::int64_t>(ix1 - ix0) * static_cast<std::int64_t>(iy1 - iy0);
 }
 
+inline void validate_finite(const double* ptr, std::size_t n, const char* name) {
+    for (std::size_t i = 0; i < n; ++i) {
+        if (!std::isfinite(ptr[i])) {
+            throw std::invalid_argument(std::string(name) + " must contain only finite values.");
+        }
+    }
+}
+
 inline int py_round_int(double value) noexcept {
     // IEEE 754 default rounding mode is round-to-nearest-even, matching Python's round().
     return static_cast<int>(std::llrint(value));
@@ -120,9 +128,14 @@ std::vector<std::int64_t> nms_impl(
     const double* scores,
     std::size_t n,
     double iou_threshold) {
+    if (!std::isfinite(iou_threshold)) {
+        throw std::invalid_argument("iou_threshold must be finite.");
+    }
     if (n == 0) {
         return {};
     }
+    validate_finite(boxes, n * 4, "boxes");
+    validate_finite(scores, n, "scores");
 
     std::vector<std::size_t> order(n);
     std::iota(order.begin(), order.end(), 0U);
@@ -174,12 +187,17 @@ std::pair<std::vector<std::int64_t>, std::vector<double>> soft_nms_impl(
     if (!use_gaussian && !use_linear) {
         throw std::invalid_argument("soft_nms method must be 'gaussian' or 'linear'.");
     }
+    if (!std::isfinite(sigma) || !std::isfinite(iou_threshold) || !std::isfinite(score_threshold)) {
+        throw std::invalid_argument("sigma, iou_threshold, and score_threshold must be finite.");
+    }
     if (use_gaussian && sigma <= 0.0) {
         throw std::invalid_argument("soft_nms sigma must be > 0 for gaussian method.");
     }
     if (n == 0) {
         return {{}, {}};
     }
+    validate_finite(boxes, n * 4, "boxes");
+    validate_finite(scores, n, "scores");
 
     std::vector<double> work_scores(scores, scores + n);
     std::vector<double> areas(n);
@@ -426,6 +444,12 @@ std::vector<std::int32_t> som_greedy_layout_impl(
     if (n == 0) {
         return result;
     }
+    validate_finite(boxes, n * 4, "boxes");
+    for (std::size_t i = 0; i < n * 2; ++i) {
+        if (tag_sizes[i] < 0) {
+            throw std::invalid_argument("tag_sizes must be non-negative.");
+        }
+    }
 
     std::vector<TagRect> placed;
     placed.reserve(n);
@@ -517,7 +541,13 @@ PYBIND11_MODULE(_cpp_ops, m) {
                 throw std::invalid_argument("scores must have shape (N,) matching boxes.");
             }
             const auto n = static_cast<std::size_t>(boxes.shape(0));
-            auto keep = vision_sleuth::ops::nms_impl(boxes.data(), scores.data(), n, iou_threshold);
+            const double* boxes_ptr = boxes.data();
+            const double* scores_ptr = scores.data();
+            std::vector<std::int64_t> keep;
+            {
+                py::gil_scoped_release release;
+                keep = vision_sleuth::ops::nms_impl(boxes_ptr, scores_ptr, n, iou_threshold);
+            }
             py::array_t<std::int64_t> out(static_cast<py::ssize_t>(keep.size()));
             if (!keep.empty()) {
                 std::copy(keep.begin(), keep.end(), out.mutable_data());
@@ -543,8 +573,17 @@ PYBIND11_MODULE(_cpp_ops, m) {
                 throw std::invalid_argument("scores must have shape (N,) matching boxes.");
             }
             const auto n = static_cast<std::size_t>(boxes.shape(0));
-            auto [indices, updated_scores] = vision_sleuth::ops::soft_nms_impl(
-                boxes.data(), scores.data(), n, sigma, iou_threshold, score_threshold, method);
+            const double* boxes_ptr = boxes.data();
+            const double* scores_ptr = scores.data();
+            std::vector<std::int64_t> indices;
+            std::vector<double> updated_scores;
+            {
+                py::gil_scoped_release release;
+                auto res = vision_sleuth::ops::soft_nms_impl(
+                    boxes_ptr, scores_ptr, n, sigma, iou_threshold, score_threshold, method);
+                indices = std::move(res.first);
+                updated_scores = std::move(res.second);
+            }
             py::array_t<std::int64_t> idx_arr(static_cast<py::ssize_t>(indices.size()));
             py::array_t<double> score_arr(static_cast<py::ssize_t>(updated_scores.size()));
             if (!indices.empty()) {
@@ -570,8 +609,13 @@ PYBIND11_MODULE(_cpp_ops, m) {
             }
             const int height = static_cast<int>(mask.shape(0));
             const int width = static_cast<int>(mask.shape(1));
-            auto res = vision_sleuth::ops::mask_connected_components_impl(
-                mask.data(), height, width, min_area, connectivity);
+            const std::uint8_t* mask_ptr = mask.data();
+            vision_sleuth::ops::ConnectedComponentsResult res;
+            {
+                py::gil_scoped_release release;
+                res = vision_sleuth::ops::mask_connected_components_impl(
+                    mask_ptr, height, width, min_area, connectivity);
+            }
 
             py::array_t<std::uint8_t> filtered({height, width});
             if (!res.filtered_mask.empty()) {
@@ -618,8 +662,14 @@ PYBIND11_MODULE(_cpp_ops, m) {
                 throw std::invalid_argument("tag_sizes must have shape (N, 2) matching boxes.");
             }
             const auto n = static_cast<std::size_t>(boxes.shape(0));
-            auto rects = vision_sleuth::ops::som_greedy_layout_impl(
-                boxes.data(), tag_sizes.data(), n, image_width, image_height);
+            const double* boxes_ptr = boxes.data();
+            const std::int32_t* tag_ptr = tag_sizes.data();
+            std::vector<std::int32_t> rects;
+            {
+                py::gil_scoped_release release;
+                rects = vision_sleuth::ops::som_greedy_layout_impl(
+                    boxes_ptr, tag_ptr, n, image_width, image_height);
+            }
             py::array_t<std::int32_t> out({static_cast<py::ssize_t>(n), static_cast<py::ssize_t>(4)});
             if (!rects.empty()) {
                 std::copy(rects.begin(), rects.end(), out.mutable_data());

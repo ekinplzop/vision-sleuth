@@ -32,9 +32,15 @@ def nms_py(
         raise ValueError("boxes must have shape (N, 4).")
     if s.ndim != 1 or s.shape[0] != b.shape[0]:
         raise ValueError("scores must have shape (N,) matching boxes.")
+    if not math.isfinite(iou_threshold):
+        raise ValueError("iou_threshold must be finite.")
     n = int(b.shape[0])
     if n == 0:
         return np.empty((0,), dtype=np.int64)
+    if not np.all(np.isfinite(b)):
+        raise ValueError("boxes must contain only finite values.")
+    if not np.all(np.isfinite(s)):
+        raise ValueError("scores must contain only finite values.")
 
     order = sorted(range(n), key=lambda idx: -float(s[idx]))
     areas = np.maximum(0.0, b[:, 2] - b[:, 0]) * np.maximum(0.0, b[:, 3] - b[:, 1])
@@ -75,12 +81,18 @@ def soft_nms_py(
         raise ValueError("scores must have shape (N,) matching boxes.")
     if method not in {"gaussian", "linear"}:
         raise ValueError("soft_nms method must be 'gaussian' or 'linear'.")
+    if not (math.isfinite(sigma) and math.isfinite(iou_threshold) and math.isfinite(score_threshold)):
+        raise ValueError("sigma, iou_threshold, and score_threshold must be finite.")
     if method == "gaussian" and sigma <= 0.0:
         raise ValueError("soft_nms sigma must be > 0 for gaussian method.")
 
     n = int(b.shape[0])
     if n == 0:
         return np.empty((0,), dtype=np.int64), np.empty((0,), dtype=np.float64)
+    if not np.all(np.isfinite(b)):
+        raise ValueError("boxes must contain only finite values.")
+    if not np.all(np.isfinite(s)):
+        raise ValueError("scores must contain only finite values.")
 
     work_scores = [float(v) for v in s]
     areas = [float(max(0.0, b[i, 2] - b[i, 0]) * max(0.0, b[i, 3] - b[i, 1])) for i in range(n)]
@@ -213,6 +225,11 @@ def som_greedy_layout_py(
 
     n = int(b.shape[0])
     out = np.zeros((n, 4), dtype=np.int32)
+    if n > 0:
+        if not np.all(np.isfinite(b)):
+            raise ValueError("boxes must contain only finite values.")
+        if np.any(ts < 0):
+            raise ValueError("tag_sizes must be non-negative.")
     placed_tags: list[tuple[int, int, int, int]] = []
 
     for idx in range(n):

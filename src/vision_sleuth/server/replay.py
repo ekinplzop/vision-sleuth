@@ -305,7 +305,9 @@ def _normalize_step(raw_step: Any, index: int) -> dict[str, Any]:
         prompt_t = _coerce_int(step.get("prompt_tokens", usage.get("prompt_tokens", 0)))
         image_t = _coerce_int(step.get("image_tokens", usage.get("image_tokens", 0)))
         comp_t = _coerce_int(step.get("completion_tokens", usage.get("completion_tokens", 0)))
-        tokens = usage.get("total_tokens", prompt_t + image_t + comp_t)
+        # Provider prompt_tokens already includes vision/image tokens; only fall back to image_tokens if prompt_tokens is 0.
+        input_t = prompt_t if prompt_t > 0 else image_t
+        tokens = usage.get("total_tokens", input_t + comp_t)
     step["tokens"] = _coerce_int(tokens)
 
     usd = step.get("usd")
@@ -343,11 +345,11 @@ def normalize_trace(
     if total_tokens is None and any(
         k in data for k in ("total_prompt_tokens", "total_image_tokens", "total_completion_tokens")
     ):
-        total_tokens = (
-            _coerce_int(data.get("total_prompt_tokens", 0))
-            + _coerce_int(data.get("total_image_tokens", 0))
-            + _coerce_int(data.get("total_completion_tokens", 0))
-        )
+        tp = _coerce_int(data.get("total_prompt_tokens", 0))
+        ti = _coerce_int(data.get("total_image_tokens", 0))
+        tc = _coerce_int(data.get("total_completion_tokens", 0))
+        # Provider prompt_tokens already includes vision/image tokens; avoid double-counting.
+        total_tokens = (tp if tp > 0 else ti) + tc
     if total_tokens is None:
         total_tokens = usage.get("total_tokens")
     if total_tokens is None:

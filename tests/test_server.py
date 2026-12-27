@@ -479,17 +479,17 @@ def test_phase3_trace_record_normalization_and_image_resolution(tmp_path: Path) 
     summaries = client.get("/api/traces").json()
     assert len(summaries) == 1
     assert summaries[0]["image_url"] == f"/api/uploads/{image_name}"
-    assert summaries[0]["total_tokens"] == 1500
+    assert summaries[0]["total_tokens"] == 1075
     assert summaries[0]["total_usd"] == 0.012345
     assert summaries[0]["filename"] == "phase3_sample.json"
 
     detail = client.get("/api/traces/phase3_sample").json()
     assert detail["image_url"] == f"/api/uploads/{image_name}"
-    assert detail["total_tokens"] == 1500
+    assert detail["total_tokens"] == 1075
     assert detail["total_usd"] == 0.012345
 
     step1 = detail["steps"][1]
-    assert step1["tokens"] == 950
+    assert step1["tokens"] == 525
     assert "crop_and_zoom" in step1["thought"]
 
     step2 = detail["steps"][2]
@@ -522,5 +522,88 @@ def test_phase3_trace_record_normalization_and_image_resolution(tmp_path: Path) 
     assert events[3][1]["citations"][1]["som_id"] == 1
     assert events[4][1]["sandbox_stdout"] == "2\n"
     assert events[5][1]["final_answer"] == "I count 2 traffic lights."
-    assert events[5][1]["total_tokens"] == 1500
+    assert events[5][1]["total_tokens"] == 1075
     assert events[5][1]["total_usd"] == 0.012345
+
+
+def test_default_live_runner_forwards_params_and_reuses_expert_pool(
+    tmp_path: Path,
+    monkeypatch: Any,
+) -> None:
+    import vision_sleuth.agent.state_machine as sm_mod
+    import vision_sleuth.models as models_mod
+    import vision_sleuth.providers as prov_mod
+    from vision_sleuth.agent.trace import AgentMode, TraceRecord
+    from vision_sleuth.server.app import create_default_live_runner
+
+    img_path = tmp_path / "img.png"
+    img_path.write_bytes(_make_png_bytes())
+
+    created_pools: list[object] = []
+    seen_calls: list[dict[str, Any]] = []
+
+    class FakePool:
+        def __init__(self) -> None:
+            created_pools.append(self)
+
+    class FakeProvider:
+        def close(self) -> None:
+            pass
+
+    class FakeAgent:
+        def __init__(self, *, provider: Any, mode: AgentMode, budget: Any, expert_pool: Any, step_callback: Any) -> None:
+            seen_calls.append(
+                {
+                    "mode": mode,
+                    "max_steps": budget.max_steps,
+                    "pool": expert_pool,
+                }
+            )
+
+        def run(self, *, image: Path, query: str) -> TraceRecord:
+            return TraceRecord(
+                image_name=image.name,
+                image_sha256="0" * 64,
+                image_width=64,
+                image_height=48,
+                query=query,
+                mode=AgentMode.FULL,
+                provider="custom_prov",
+                model="custom_model",
+                final_answer="ok",
+                total_prompt_tokens=200,
+                total_image_tokens=150,
+                total_completion_tokens=25,
+                total_estimated_usd=0.001,
+            )
+
+    seen_providers: list[tuple[str, str | None]] = []
+
+    def fake_create_provider(*, provider: str, model: str | None = None) -> FakeProvider:
+        seen_providers.append((provider, model))
+        return FakeProvider()
+
+    monkeypatch.setattr(models_mod, "ExpertPool", FakePool)
+    monkeypatch.setattr(prov_mod, "create_provider", fake_create_provider)
+    monkeypatch.setattr(prov_mod, "load_env_file", lambda *_a, **_kw: None)
+    monkeypatch.setattr(sm_mod, "VisionSleuthAgent", FakeAgent)
+
+    runner = create_default_live_runner()
+    req = InvestigateRequest(
+        mode="full",
+        query="count",
+        provider="custom_prov",
+        model="custom_model",
+        max_steps=7,
+    )
+    events1 = list(runner(req, img_path))
+    events2 = list(runner(req, img_path))
+
+    assert len(created_pools) == 1
+    assert seen_calls[0]["pool"] is seen_calls[1]["pool"]
+    assert seen_calls[0]["max_steps"] == 7
+    assert seen_providers == [("custom_prov", "custom_model"), ("custom_prov", "custom_model")]
+    done1 = events1[-1].data
+    done2 = events2[-1].data
+    assert done1["total_tokens"] == 225  # prompt (includes image) + completion, no double-count
+    assert done2["total_tokens"] == 225

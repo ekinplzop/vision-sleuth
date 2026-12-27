@@ -147,16 +147,45 @@ def _render_single_chart(
     if y_span <= 0:
         y_span = 10.0
 
-    _offset_map: dict[str, tuple[int, int]] = {
-        "tier4_local_only": (12, -8),
-        "tier1_pure_768": (-36, 18),
-        "tier1_pure_fullres": (-62, -34),
-        "tier2_crop_only": (-68, 16),
-        "tier3_full_hybrid": (-40, 22),
-        "tier3_full_hybrid_v1_1": (-10, -40),
-    }
-    ax.set_xlim(min(xs_all) - 0.16 * x_span, max(xs_all) + 0.30 * x_span)
-    ax.set_ylim(max(0.0, min(ys_all) - 0.22 * y_span), min(108.0, max(ys_all) + 0.24 * y_span))
+    is_vstar = "191 full" in title.lower()
+    if x_attr == "avg_usd" and not is_vstar:
+        _offset_map: dict[str, tuple[int, int]] = {
+            "tier4_local_only": (14, -8),
+            "tier1_pure_768": (-48, 28),
+            "tier1_pure_fullres": (-92, -56),
+            "tier2_crop_only": (-110, 32),
+            "tier3_full_hybrid": (-55, 36),
+            "tier3_full_hybrid_v1_1": (-10, -56),
+        }
+    elif x_attr == "avg_usd" and is_vstar:
+        _offset_map = {
+            "tier4_local_only": (14, -8),
+            "tier1_pure_768": (-48, 28),
+            "tier1_pure_fullres": (-115, -56),
+            "tier2_crop_only": (-110, 28),
+            "tier3_full_hybrid": (-60, 36),
+            "tier3_full_hybrid_v1_1": (-10, -56),
+        }
+    elif not is_vstar:
+        _offset_map = {
+            "tier4_local_only": (14, -8),
+            "tier1_pure_768": (-48, 28),
+            "tier1_pure_fullres": (-92, -56),
+            "tier2_crop_only": (-120, 32),
+            "tier3_full_hybrid": (-12, 34),
+            "tier3_full_hybrid_v1_1": (12, -56),
+        }
+    else:
+        _offset_map = {
+            "tier4_local_only": (14, -8),
+            "tier1_pure_768": (-48, 28),
+            "tier1_pure_fullres": (-100, -56),
+            "tier2_crop_only": (12, 24),
+            "tier3_full_hybrid": (-120, 36),
+            "tier3_full_hybrid_v1_1": (12, -52),
+        }
+    ax.set_xlim(min(xs_all) - 0.14 * x_span, max(xs_all) + 0.36 * x_span)
+    ax.set_ylim(max(0.0, min(ys_all) - 0.24 * y_span), min(112.0, max(ys_all) + 0.28 * y_span))
 
     for idx, pt in enumerate(points):
         xv = float(getattr(pt, x_attr))

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import base64
 import json
 import os
 import subprocess
@@ -79,10 +80,10 @@ class _WinJobObject:
             ]
 
         self._ctypes = ctypes
-        self._kernel32 = ctypes.windll.kernel32
+        self._kernel32 = ctypes.WinDLL("kernel32", use_last_error=True)
         self._handle = self._kernel32.CreateJobObjectW(None, None)
         if not self._handle:
-            raise OSError("CreateJobObjectW failed")
+            raise OSError(f"CreateJobObjectW failed (winerr={ctypes.get_last_error()})")
 
         info = JOBOBJECT_EXTENDED_LIMIT_INFORMATION()
         # JOB_OBJECT_LIMIT_PROCESS_MEMORY (0x0100) | JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE (0x2000)
@@ -104,9 +105,16 @@ class _WinJobObject:
         # PROCESS_SET_QUOTA (0x0100) | PROCESS_TERMINATE (0x0001)
         proc_handle = self._kernel32.OpenProcess(0x0100 | 0x0001, False, int(pid))
         if not proc_handle:
-            return
+            raise OSError(
+                f"OpenProcess failed for sandbox pid={pid} (winerr={self._ctypes.get_last_error()})"
+            )
         try:
-            self._kernel32.AssignProcessToJobObject(self._handle, proc_handle)
+            ok = self._kernel32.AssignProcessToJobObject(self._handle, proc_handle)
+            if not ok:
+                raise OSError(
+                    f"AssignProcessToJobObject failed for sandbox pid={pid} "
+                    f"(winerr={self._ctypes.get_last_error()})"
+                )
         finally:
             self._kernel32.CloseHandle(proc_handle)
 
@@ -160,10 +168,15 @@ class SandboxRunner:
                 elapsed_ms=(time.perf_counter() - t0) * 1000.0,
             )
 
+        image_b64: str | None = None
+        if image_path is not None:
+            raw_bytes = Path(image_path).read_bytes()
+            image_b64 = base64.b64encode(raw_bytes).decode("ascii")
+
         payload = json.dumps(
             {
                 "code": code,
-                "image_path": str(Path(image_path).resolve()) if image_path else None,
+                "image_b64": image_b64,
                 "context": context,
                 "max_output_chars": self.max_output_chars,
                 "max_code_bytes": self.max_code_bytes,
@@ -211,7 +224,12 @@ class SandboxRunner:
                     preexec_fn=preexec_fn,
                 )
                 if job is not None:
-                    job.assign(proc.pid)
+                    try:
+                        job.assign(proc.pid)
+                    except Exception:
+                        proc.kill()
+                        proc.communicate()
+                        raise
 
                 raw_out, raw_err = proc.communicate(input=payload, timeout=timeout)
             except subprocess.TimeoutExpired:

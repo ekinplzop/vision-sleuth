@@ -150,20 +150,25 @@ def _check_eval_leakage() -> tuple[bool, str]:
         REPO_ROOT / "src" / "vision_sleuth" / "agent",
         REPO_ROOT / "src" / "vision_sleuth" / "tools",
     ]
+    extra_files = [REPO_ROOT / "scripts" / "run_eval.py"]
     hits: list[str] = []
     scanned = 0
+    targets: list[Path] = []
     for root in roots:
-        if not root.is_dir():
-            continue
-        for py_file in sorted(root.rglob("*.py")):
-            scanned += 1
-            text = py_file.read_text(encoding="utf-8")
-            for lineno, line in enumerate(text.splitlines(), start=1):
-                lower = line.lower()
-                for token in LEAKAGE_TOKENS:
-                    if token in lower:
-                        rel = py_file.relative_to(REPO_ROOT).as_posix()
-                        hits.append(f"{rel}:{lineno}:{token}")
+        if root.is_dir():
+            targets.extend(sorted(root.rglob("*.py")))
+    for ef in extra_files:
+        if ef.is_file():
+            targets.append(ef)
+    for py_file in targets:
+        scanned += 1
+        text = py_file.read_text(encoding="utf-8")
+        for lineno, line in enumerate(text.splitlines(), start=1):
+            lower = line.lower()
+            for token in LEAKAGE_TOKENS:
+                if token in lower:
+                    rel = py_file.relative_to(REPO_ROOT).as_posix()
+                    hits.append(f"{rel}:{lineno}:{token}")
     if hits:
         return False, f"potential leakage tokens: {hits[:10]}"
     return True, f"0 leakage hits across {scanned} files"

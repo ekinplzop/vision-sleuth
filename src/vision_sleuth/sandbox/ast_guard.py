@@ -78,21 +78,66 @@ FORBIDDEN_ATTR_CALLS: frozenset[str] = frozenset(
         "imwritemulti",
         "tofile",
         "fromfile",
+        "fromregex",
         "save",
+        "savez",
+        "savez_compressed",
         "load",
         "loadtxt",
         "savetxt",
         "genfromtxt",
         "memmap",
+        "FileStorage",
+        "VideoCapture",
+        "VideoWriter",
+        "haveImageReader",
+        "haveImageWriter",
         "open",
+        "startfile",
+        "FileIO",
+        "BufferedReader",
+        "BufferedWriter",
+        "TextIOWrapper",
+        "format",
+        "format_map",
+        "read_bytes",
+        "read_text",
+        "write_bytes",
+        "write_text",
         "system",
         "popen",
         "spawn",
+        "spawnl",
+        "spawnle",
+        "spawnlp",
+        "spawnlpe",
+        "spawnv",
+        "spawnve",
+        "spawnvp",
+        "spawnvpe",
+        "execl",
+        "execle",
+        "execlp",
+        "execlpe",
+        "execv",
+        "execve",
+        "execvp",
+        "execvpe",
         "fork",
+        "forkpty",
+        "kill",
+        "killpg",
         "remove",
         "unlink",
         "rmdir",
         "mkdir",
+        "makedirs",
+        "rename",
+        "replace",
+        "chmod",
+        "chown",
+        "link",
+        "symlink",
     }
 )
 
@@ -146,6 +191,8 @@ def validate_code(code: str, max_bytes: int = 32768, max_nodes: int = 2000) -> N
                         raise SandboxSecurityError(f"Wildcard import forbidden: {module}.*")
                     if alias.name.startswith("_"):
                         raise SandboxSecurityError(f"Private import forbidden: {module}.{alias.name}")
+                    if alias.name in FORBIDDEN_NAMES or alias.name in FORBIDDEN_ATTR_CALLS:
+                        raise SandboxSecurityError(f"Forbidden import attribute: {module}.{alias.name}")
             else:
                 raise SandboxSecurityError(f"Import not allowed: from {module} import ...")
 
@@ -158,8 +205,12 @@ def validate_code(code: str, max_bytes: int = 32768, max_nodes: int = 2000) -> N
         elif isinstance(node, ast.Attribute):
             if node.attr.startswith("_"):
                 raise SandboxSecurityError(f"Private/dunder attribute access forbidden: .{node.attr}")
+            if node.attr in FORBIDDEN_NAMES:
+                raise SandboxSecurityError(f"Forbidden module/name attribute access: .{node.attr}")
             if node.attr in FORBIDDEN_ATTR_CALLS:
                 raise SandboxSecurityError(f"Forbidden attribute/IO call: .{node.attr}")
+            if node.attr.startswith(("spawn", "exec", "popen")):
+                raise SandboxSecurityError(f"Forbidden process execution attribute: .{node.attr}")
 
         elif isinstance(node, (ast.Global, ast.Nonlocal)):
             raise SandboxSecurityError(f"Statement forbidden: {type(node).__name__}")

@@ -6,8 +6,8 @@ Total failures analyzed across all 391 locked items (`tier3_full_hybrid` v1.0, `
 
 | Category | Count | Share | Example IDs |
 | :--- | ---: | ---: | :--- |
-| `early_stop` | 10 | 38.5% | `138`, `159`, `27`, `37`, `4`, `82`, `countbench_0000`, `countbench_0033`, `coun |
-| `ocr_error` | 5 | 19.2% | `hr_bench_0001`, `hr_bench_0028`, `hr_bench_0080`, `hr_bench_0082`, `hr_bench_00 |
+| `early_stop` | 10 | 38.5% | `138`, `159`, `27`, `37`, `4` (+5 more) |
+| `ocr_error` | 5 | 19.2% | `hr_bench_0001`, `hr_bench_0028`, `hr_bench_0080`, `hr_bench_0082`, `hr_bench_0093` |
 | `counting_error` | 4 | 15.4% | `countbench_0003`, `countbench_0009`, `countbench_0066`, `countbench_0094` |
 | `planning_drift` | 3 | 11.5% | `116`, `142`, `55` |
 | `grounding_miss` | 3 | 11.5% | `31`, `57`, `72` |

@@ -52,7 +52,9 @@
               "latency_ms": 785.074,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/0.json"
+              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/0.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "1",
@@ -64,7 +66,9 @@
               "latency_ms": 675.696,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/1.json"
+              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/1.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "10",
@@ -76,7 +80,9 @@
               "latency_ms": 693.459,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/10.json"
+              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/10.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "100",
@@ -88,7 +94,9 @@
               "latency_ms": 640.172,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/100.json"
+              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/100.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "101",
@@ -100,7 +108,9 @@
               "latency_ms": 662.762,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/101.json"
+              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/101.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "102",
@@ -112,7 +122,9 @@
               "latency_ms": 686.742,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/102.json"
+              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/102.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "103",
@@ -124,7 +136,9 @@
               "latency_ms": 725.004,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/103.json"
+              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/103.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "104",
@@ -136,7 +150,9 @@
               "latency_ms": 699.055,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/104.json"
+              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/104.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "105",
@@ -148,7 +164,9 @@
               "latency_ms": 816.725,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/105.json"
+              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/105.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "106",
@@ -160,7 +178,9 @@
               "latency_ms": 724.53,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/106.json"
+              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/106.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "107",
@@ -172,7 +192,9 @@
               "latency_ms": 713.369,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/107.json"
+              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/107.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "108",
@@ -184,7 +206,9 @@
               "latency_ms": 720.824,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/108.json"
+              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/108.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "109",
@@ -196,7 +220,9 @@
               "latency_ms": 715.291,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/109.json"
+              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/109.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "11",
@@ -208,7 +234,9 @@
               "latency_ms": 730.447,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/11.json"
+              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/11.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "110",
@@ -220,7 +248,9 @@
               "latency_ms": 711.233,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/110.json"
+              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/110.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "111",
@@ -232,7 +262,9 @@
               "latency_ms": 703.873,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/111.json"
+              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/111.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "112",
@@ -244,7 +276,9 @@
               "latency_ms": 716.495,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/112.json"
+              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/112.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "113",
@@ -256,7 +290,9 @@
               "latency_ms": 656.671,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/113.json"
+              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/113.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "114",
@@ -268,7 +304,9 @@
               "latency_ms": 636.017,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/114.json"
+              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/114.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "115",
@@ -280,7 +318,9 @@
               "latency_ms": 698.886,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/115.json"
+              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/115.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "116",
@@ -292,7 +332,9 @@
               "latency_ms": 722.122,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/116.json"
+              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/116.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "117",
@@ -304,7 +346,9 @@
               "latency_ms": 703.855,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/117.json"
+              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/117.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "118",
@@ -316,7 +360,9 @@
               "latency_ms": 713.076,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/118.json"
+              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/118.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "119",
@@ -328,7 +374,9 @@
               "latency_ms": 723.547,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/119.json"
+              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/119.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "12",
@@ -340,7 +388,9 @@
               "latency_ms": 716.872,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/12.json"
+              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/12.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "120",
@@ -352,7 +402,9 @@
               "latency_ms": 714.01,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/120.json"
+              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/120.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "121",
@@ -364,7 +416,9 @@
               "latency_ms": 725.887,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/121.json"
+              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/121.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "122",
@@ -376,7 +430,9 @@
               "latency_ms": 723.785,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/122.json"
+              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/122.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "123",
@@ -388,7 +444,9 @@
               "latency_ms": 708.123,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/123.json"
+              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/123.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "124",
@@ -400,7 +458,9 @@
               "latency_ms": 714.947,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/124.json"
+              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/124.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "125",
@@ -412,7 +472,9 @@
               "latency_ms": 732.585,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/125.json"
+              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/125.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "126",
@@ -424,7 +486,9 @@
               "latency_ms": 719.906,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/126.json"
+              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/126.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "127",
@@ -436,7 +500,9 @@
               "latency_ms": 674.891,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/127.json"
+              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/127.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "128",
@@ -448,7 +514,9 @@
               "latency_ms": 708.643,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/128.json"
+              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/128.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "129",
@@ -460,7 +528,9 @@
               "latency_ms": 719.774,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/129.json"
+              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/129.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "13",
@@ -472,7 +542,9 @@
               "latency_ms": 726.037,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/13.json"
+              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/13.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "130",
@@ -484,7 +556,9 @@
               "latency_ms": 726.073,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/130.json"
+              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/130.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "131",
@@ -496,7 +570,9 @@
               "latency_ms": 681.053,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/131.json"
+              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/131.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "132",
@@ -508,7 +584,9 @@
               "latency_ms": 721.813,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/132.json"
+              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/132.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "133",
@@ -520,7 +598,9 @@
               "latency_ms": 715.738,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/133.json"
+              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/133.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "134",
@@ -532,7 +612,9 @@
               "latency_ms": 724.983,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/134.json"
+              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/134.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "135",
@@ -544,7 +626,9 @@
               "latency_ms": 763.163,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/135.json"
+              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/135.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "136",
@@ -556,7 +640,9 @@
               "latency_ms": 727.581,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/136.json"
+              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/136.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "137",
@@ -568,7 +654,9 @@
               "latency_ms": 722.253,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/137.json"
+              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/137.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "138",
@@ -580,7 +668,9 @@
               "latency_ms": 715.477,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/138.json"
+              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/138.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "139",
@@ -592,7 +682,9 @@
               "latency_ms": 731.09,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/139.json"
+              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/139.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "14",
@@ -604,7 +696,9 @@
               "latency_ms": 724.166,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/14.json"
+              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/14.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "140",
@@ -616,7 +710,9 @@
               "latency_ms": 704.03,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/140.json"
+              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/140.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "141",
@@ -628,7 +724,9 @@
               "latency_ms": 726.371,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/141.json"
+              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/141.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "142",
@@ -640,7 +738,9 @@
               "latency_ms": 722.105,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/142.json"
+              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/142.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "143",
@@ -652,7 +752,9 @@
               "latency_ms": 705.894,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/143.json"
+              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/143.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "144",
@@ -664,7 +766,9 @@
               "latency_ms": 722.773,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/144.json"
+              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/144.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "145",
@@ -676,7 +780,9 @@
               "latency_ms": 707.026,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/145.json"
+              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/145.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "146",
@@ -688,7 +794,9 @@
               "latency_ms": 719.676,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/146.json"
+              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/146.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "147",
@@ -700,7 +808,9 @@
               "latency_ms": 735.033,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/147.json"
+              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/147.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "148",
@@ -712,7 +822,9 @@
               "latency_ms": 714.715,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/148.json"
+              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/148.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "149",
@@ -724,7 +836,9 @@
               "latency_ms": 711.121,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/149.json"
+              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/149.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "15",
@@ -736,7 +850,9 @@
               "latency_ms": 725.697,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/15.json"
+              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/15.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "150",
@@ -748,7 +864,9 @@
               "latency_ms": 726.989,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/150.json"
+              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/150.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "151",
@@ -760,7 +878,9 @@
               "latency_ms": 704.634,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/151.json"
+              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/151.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "152",
@@ -772,7 +892,9 @@
               "latency_ms": 726.858,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/152.json"
+              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/152.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "153",
@@ -784,7 +906,9 @@
               "latency_ms": 594.531,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/153.json"
+              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/153.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "154",
@@ -796,7 +920,9 @@
               "latency_ms": 729.713,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/154.json"
+              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/154.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "155",
@@ -808,7 +934,9 @@
               "latency_ms": 714.559,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/155.json"
+              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/155.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "156",
@@ -820,7 +948,9 @@
               "latency_ms": 707.849,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/156.json"
+              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/156.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "157",
@@ -832,7 +962,9 @@
               "latency_ms": 632.794,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/157.json"
+              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/157.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "158",
@@ -844,7 +976,9 @@
               "latency_ms": 724.985,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/158.json"
+              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/158.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "159",
@@ -856,7 +990,9 @@
               "latency_ms": 725.815,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/159.json"
+              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/159.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "16",
@@ -868,7 +1004,9 @@
               "latency_ms": 740.261,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/16.json"
+              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/16.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "160",
@@ -880,7 +1018,9 @@
               "latency_ms": 712.539,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/160.json"
+              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/160.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "161",
@@ -892,7 +1032,9 @@
               "latency_ms": 714.326,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/161.json"
+              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/161.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "162",
@@ -904,7 +1046,9 @@
               "latency_ms": 723.936,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/162.json"
+              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/162.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "163",
@@ -916,7 +1060,9 @@
               "latency_ms": 729.903,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/163.json"
+              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/163.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "164",
@@ -928,7 +1074,9 @@
               "latency_ms": 619.795,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/164.json"
+              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/164.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "165",
@@ -940,7 +1088,9 @@
               "latency_ms": 716.041,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/165.json"
+              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/165.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "166",
@@ -952,7 +1102,9 @@
               "latency_ms": 723.523,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/166.json"
+              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/166.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "167",
@@ -964,7 +1116,9 @@
               "latency_ms": 728.008,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/167.json"
+              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/167.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "168",
@@ -976,7 +1130,9 @@
               "latency_ms": 715.357,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/168.json"
+              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/168.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "169",
@@ -988,7 +1144,9 @@
               "latency_ms": 714.923,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/169.json"
+              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/169.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "17",
@@ -1000,7 +1158,9 @@
               "latency_ms": 719.262,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/17.json"
+              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/17.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "170",
@@ -1012,7 +1172,9 @@
               "latency_ms": 713.787,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/170.json"
+              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/170.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "171",
@@ -1024,7 +1186,9 @@
               "latency_ms": 717.706,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/171.json"
+              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/171.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "172",
@@ -1036,7 +1200,9 @@
               "latency_ms": 677.01,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/172.json"
+              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/172.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "173",
@@ -1048,7 +1214,9 @@
               "latency_ms": 714.155,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/173.json"
+              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/173.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "174",
@@ -1060,7 +1228,9 @@
               "latency_ms": 770.364,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/174.json"
+              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/174.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "175",
@@ -1072,7 +1242,9 @@
               "latency_ms": 722.415,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/175.json"
+              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/175.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "176",
@@ -1084,7 +1256,9 @@
               "latency_ms": 708.088,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/176.json"
+              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/176.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "177",
@@ -1096,7 +1270,9 @@
               "latency_ms": 665.127,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/177.json"
+              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/177.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "178",
@@ -1108,7 +1284,9 @@
               "latency_ms": 674.367,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/178.json"
+              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/178.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "179",
@@ -1120,7 +1298,9 @@
               "latency_ms": 670.07,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/179.json"
+              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/179.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "18",
@@ -1132,7 +1312,9 @@
               "latency_ms": 724.362,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/18.json"
+              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/18.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "180",
@@ -1144,7 +1326,9 @@
               "latency_ms": 699.619,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/180.json"
+              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/180.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "181",
@@ -1156,7 +1340,9 @@
               "latency_ms": 737.635,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/181.json"
+              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/181.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "182",
@@ -1168,7 +1354,9 @@
               "latency_ms": 724.178,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/182.json"
+              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/182.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "183",
@@ -1180,7 +1368,9 @@
               "latency_ms": 737.891,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/183.json"
+              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/183.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "184",
@@ -1192,7 +1382,9 @@
               "latency_ms": 630.052,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/184.json"
+              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/184.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "185",
@@ -1204,7 +1396,9 @@
               "latency_ms": 713.535,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/185.json"
+              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/185.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "186",
@@ -1216,7 +1410,9 @@
               "latency_ms": 726.675,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/186.json"
+              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/186.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "187",
@@ -1228,7 +1424,9 @@
               "latency_ms": 721.538,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/187.json"
+              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/187.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "188",
@@ -1240,7 +1438,9 @@
               "latency_ms": 682.571,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/188.json"
+              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/188.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "189",
@@ -1252,7 +1452,9 @@
               "latency_ms": 718.763,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/189.json"
+              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/189.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "19",
@@ -1264,7 +1466,9 @@
               "latency_ms": 716.328,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/19.json"
+              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/19.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "190",
@@ -1276,7 +1480,9 @@
               "latency_ms": 697.238,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/190.json"
+              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/190.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "2",
@@ -1288,7 +1494,9 @@
               "latency_ms": 743.047,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/2.json"
+              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/2.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "20",
@@ -1300,7 +1508,9 @@
               "latency_ms": 718.129,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/20.json"
+              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/20.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "21",
@@ -1312,7 +1522,9 @@
               "latency_ms": 647.776,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/21.json"
+              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/21.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "22",
@@ -1324,7 +1536,9 @@
               "latency_ms": 717.574,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/22.json"
+              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/22.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "23",
@@ -1336,7 +1550,9 @@
               "latency_ms": 741.709,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/23.json"
+              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/23.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "24",
@@ -1348,7 +1564,9 @@
               "latency_ms": 719.568,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/24.json"
+              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/24.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "25",
@@ -1360,7 +1578,9 @@
               "latency_ms": 724.085,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/25.json"
+              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/25.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "26",
@@ -1372,7 +1592,9 @@
               "latency_ms": 690.021,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/26.json"
+              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/26.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "27",
@@ -1384,7 +1606,9 @@
               "latency_ms": 713.713,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/27.json"
+              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/27.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "28",
@@ -1396,7 +1620,9 @@
               "latency_ms": 730.238,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/28.json"
+              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/28.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "29",
@@ -1408,7 +1634,9 @@
               "latency_ms": 748.076,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/29.json"
+              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/29.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "3",
@@ -1420,7 +1648,9 @@
               "latency_ms": 708.64,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/3.json"
+              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/3.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "30",
@@ -1432,7 +1662,9 @@
               "latency_ms": 736.922,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/30.json"
+              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/30.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "31",
@@ -1444,7 +1676,9 @@
               "latency_ms": 711.377,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/31.json"
+              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/31.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "32",
@@ -1456,7 +1690,9 @@
               "latency_ms": 722.384,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/32.json"
+              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/32.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "33",
@@ -1468,7 +1704,9 @@
               "latency_ms": 827.317,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/33.json"
+              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/33.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "34",
@@ -1480,7 +1718,9 @@
               "latency_ms": 706.954,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/34.json"
+              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/34.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "35",
@@ -1492,7 +1732,9 @@
               "latency_ms": 727.738,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/35.json"
+              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/35.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "36",
@@ -1504,7 +1746,9 @@
               "latency_ms": 710.516,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/36.json"
+              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/36.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "37",
@@ -1516,7 +1760,9 @@
               "latency_ms": 709.257,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/37.json"
+              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/37.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "38",
@@ -1528,7 +1774,9 @@
               "latency_ms": 729.448,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/38.json"
+              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/38.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "39",
@@ -1540,7 +1788,9 @@
               "latency_ms": 701.869,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/39.json"
+              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/39.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "4",
@@ -1552,7 +1802,9 @@
               "latency_ms": 712.93,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/4.json"
+              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/4.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "40",
@@ -1564,7 +1816,9 @@
               "latency_ms": 730.518,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/40.json"
+              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/40.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "41",
@@ -1576,7 +1830,9 @@
               "latency_ms": 722.022,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/41.json"
+              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/41.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "42",
@@ -1588,7 +1844,9 @@
               "latency_ms": 704.284,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/42.json"
+              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/42.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "43",
@@ -1600,7 +1858,9 @@
               "latency_ms": 613.065,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/43.json"
+              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/43.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "44",
@@ -1612,7 +1872,9 @@
               "latency_ms": 676.907,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/44.json"
+              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/44.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "45",
@@ -1624,7 +1886,9 @@
               "latency_ms": 723.0,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/45.json"
+              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/45.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "46",
@@ -1636,7 +1900,9 @@
               "latency_ms": 702.452,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/46.json"
+              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/46.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "47",
@@ -1648,7 +1914,9 @@
               "latency_ms": 732.163,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/47.json"
+              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/47.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "48",
@@ -1660,7 +1928,9 @@
               "latency_ms": 731.597,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/48.json"
+              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/48.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "49",
@@ -1672,7 +1942,9 @@
               "latency_ms": 721.482,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/49.json"
+              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/49.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "5",
@@ -1684,7 +1956,9 @@
               "latency_ms": 716.04,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/5.json"
+              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/5.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "50",
@@ -1696,7 +1970,9 @@
               "latency_ms": 731.618,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/50.json"
+              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/50.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "51",
@@ -1708,7 +1984,9 @@
               "latency_ms": 711.28,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/51.json"
+              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/51.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "52",
@@ -1720,7 +1998,9 @@
               "latency_ms": 710.602,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/52.json"
+              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/52.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "53",
@@ -1732,7 +2012,9 @@
               "latency_ms": 731.51,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/53.json"
+              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/53.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "54",
@@ -1744,7 +2026,9 @@
               "latency_ms": 709.607,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/54.json"
+              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/54.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "55",
@@ -1756,7 +2040,9 @@
               "latency_ms": 721.946,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/55.json"
+              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/55.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "56",
@@ -1768,7 +2054,9 @@
               "latency_ms": 732.552,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/56.json"
+              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/56.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "57",
@@ -1780,7 +2068,9 @@
               "latency_ms": 698.117,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/57.json"
+              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/57.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "58",
@@ -1792,7 +2082,9 @@
               "latency_ms": 760.356,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/58.json"
+              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/58.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "59",
@@ -1804,7 +2096,9 @@
               "latency_ms": 729.753,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/59.json"
+              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/59.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "6",
@@ -1816,7 +2110,9 @@
               "latency_ms": 751.536,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/6.json"
+              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/6.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "60",
@@ -1828,7 +2124,9 @@
               "latency_ms": 711.063,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/60.json"
+              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/60.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "61",
@@ -1840,7 +2138,9 @@
               "latency_ms": 712.945,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/61.json"
+              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/61.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "62",
@@ -1852,7 +2152,9 @@
               "latency_ms": 571.827,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/62.json"
+              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/62.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "63",
@@ -1864,7 +2166,9 @@
               "latency_ms": 737.829,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/63.json"
+              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/63.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "64",
@@ -1876,7 +2180,9 @@
               "latency_ms": 786.67,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/64.json"
+              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/64.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "65",
@@ -1888,7 +2194,9 @@
               "latency_ms": 730.695,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/65.json"
+              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/65.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "66",
@@ -1900,7 +2208,9 @@
               "latency_ms": 721.013,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/66.json"
+              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/66.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "67",
@@ -1912,7 +2222,9 @@
               "latency_ms": 710.173,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/67.json"
+              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/67.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "68",
@@ -1924,7 +2236,9 @@
               "latency_ms": 715.914,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/68.json"
+              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/68.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "69",
@@ -1936,7 +2250,9 @@
               "latency_ms": 718.212,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/69.json"
+              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/69.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "7",
@@ -1948,7 +2264,9 @@
               "latency_ms": 736.561,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/7.json"
+              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/7.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "70",
@@ -1960,7 +2278,9 @@
               "latency_ms": 719.408,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/70.json"
+              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/70.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "71",
@@ -1972,7 +2292,9 @@
               "latency_ms": 724.938,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/71.json"
+              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/71.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "72",
@@ -1984,7 +2306,9 @@
               "latency_ms": 750.454,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/72.json"
+              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/72.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "73",
@@ -1996,7 +2320,9 @@
               "latency_ms": 795.768,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/73.json"
+              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/73.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "74",
@@ -2008,7 +2334,9 @@
               "latency_ms": 706.811,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/74.json"
+              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/74.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "75",
@@ -2020,7 +2348,9 @@
               "latency_ms": 724.556,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/75.json"
+              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/75.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "76",
@@ -2032,7 +2362,9 @@
               "latency_ms": 704.846,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/76.json"
+              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/76.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "77",
@@ -2044,7 +2376,9 @@
               "latency_ms": 753.336,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/77.json"
+              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/77.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "78",
@@ -2056,7 +2390,9 @@
               "latency_ms": 725.648,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/78.json"
+              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/78.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "79",
@@ -2068,7 +2404,9 @@
               "latency_ms": 712.023,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/79.json"
+              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/79.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "8",
@@ -2080,7 +2418,9 @@
               "latency_ms": 683.267,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/8.json"
+              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/8.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "80",
@@ -2092,7 +2432,9 @@
               "latency_ms": 712.622,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/80.json"
+              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/80.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "81",
@@ -2104,7 +2446,9 @@
               "latency_ms": 705.108,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/81.json"
+              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/81.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "82",
@@ -2116,7 +2460,9 @@
               "latency_ms": 740.744,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/82.json"
+              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/82.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "83",
@@ -2128,7 +2474,9 @@
               "latency_ms": 693.434,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/83.json"
+              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/83.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "84",
@@ -2140,7 +2488,9 @@
               "latency_ms": 705.382,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/84.json"
+              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/84.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "85",
@@ -2152,7 +2502,9 @@
               "latency_ms": 719.843,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/85.json"
+              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/85.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "86",
@@ -2164,7 +2516,9 @@
               "latency_ms": 739.737,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/86.json"
+              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/86.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "87",
@@ -2176,7 +2530,9 @@
               "latency_ms": 720.039,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/87.json"
+              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/87.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "88",
@@ -2188,7 +2544,9 @@
               "latency_ms": 696.035,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/88.json"
+              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/88.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "89",
@@ -2200,7 +2558,9 @@
               "latency_ms": 745.235,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/89.json"
+              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/89.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "9",
@@ -2212,7 +2572,9 @@
               "latency_ms": 721.529,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/9.json"
+              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/9.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "90",
@@ -2224,7 +2586,9 @@
               "latency_ms": 694.671,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/90.json"
+              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/90.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "91",
@@ -2236,7 +2600,9 @@
               "latency_ms": 651.928,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/91.json"
+              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/91.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "92",
@@ -2248,7 +2614,9 @@
               "latency_ms": 731.875,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/92.json"
+              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/92.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "93",
@@ -2260,7 +2628,9 @@
               "latency_ms": 689.153,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/93.json"
+              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/93.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "94",
@@ -2272,7 +2642,9 @@
               "latency_ms": 711.214,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/94.json"
+              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/94.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "95",
@@ -2284,7 +2656,9 @@
               "latency_ms": 755.64,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/95.json"
+              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/95.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "96",
@@ -2296,7 +2670,9 @@
               "latency_ms": 735.411,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/96.json"
+              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/96.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "97",
@@ -2308,7 +2684,9 @@
               "latency_ms": 715.082,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/97.json"
+              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/97.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "98",
@@ -2320,7 +2698,9 @@
               "latency_ms": 710.928,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/98.json"
+              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/98.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "99",
@@ -2332,7 +2712,9 @@
               "latency_ms": 724.966,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/99.json"
+              "trace_relpath": "traces/eval/tier4_local_only/vstar_bench/99.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             }
           ]
         },
@@ -2360,7 +2742,9 @@
               "latency_ms": 4629.719,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0000.json"
+              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0000.json",
+              "stop_reason": "consecutive_tool_errors",
+              "tools_used": []
             },
             {
               "item_id": "countbench_0001",
@@ -2372,7 +2756,9 @@
               "latency_ms": 4241.526,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0001.json"
+              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0001.json",
+              "stop_reason": "consecutive_tool_errors",
+              "tools_used": []
             },
             {
               "item_id": "countbench_0002",
@@ -2384,7 +2770,9 @@
               "latency_ms": 5593.428,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0002.json"
+              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0002.json",
+              "stop_reason": "consecutive_tool_errors",
+              "tools_used": []
             },
             {
               "item_id": "countbench_0003",
@@ -2396,7 +2784,9 @@
               "latency_ms": 4071.806,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0003.json"
+              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0003.json",
+              "stop_reason": "consecutive_tool_errors",
+              "tools_used": []
             },
             {
               "item_id": "countbench_0004",
@@ -2408,7 +2798,9 @@
               "latency_ms": 4716.342,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0004.json"
+              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0004.json",
+              "stop_reason": "consecutive_tool_errors",
+              "tools_used": []
             },
             {
               "item_id": "countbench_0005",
@@ -2420,7 +2812,12 @@
               "latency_ms": 3218.117,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0005.json"
+              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0005.json",
+              "stop_reason": "concluded",
+              "tools_used": [
+                "detect_objects",
+                "submit_answer"
+              ]
             },
             {
               "item_id": "countbench_0006",
@@ -2432,7 +2829,9 @@
               "latency_ms": 3708.981,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0006.json"
+              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0006.json",
+              "stop_reason": "consecutive_tool_errors",
+              "tools_used": []
             },
             {
               "item_id": "countbench_0007",
@@ -2444,7 +2843,9 @@
               "latency_ms": 4859.958,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0007.json"
+              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0007.json",
+              "stop_reason": "consecutive_tool_errors",
+              "tools_used": []
             },
             {
               "item_id": "countbench_0008",
@@ -2456,7 +2857,9 @@
               "latency_ms": 4223.232,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0008.json"
+              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0008.json",
+              "stop_reason": "consecutive_tool_errors",
+              "tools_used": []
             },
             {
               "item_id": "countbench_0009",
@@ -2468,7 +2871,9 @@
               "latency_ms": 4493.283,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0009.json"
+              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0009.json",
+              "stop_reason": "consecutive_tool_errors",
+              "tools_used": []
             },
             {
               "item_id": "countbench_0010",
@@ -2480,7 +2885,9 @@
               "latency_ms": 3844.251,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0010.json"
+              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0010.json",
+              "stop_reason": "consecutive_tool_errors",
+              "tools_used": []
             },
             {
               "item_id": "countbench_0011",
@@ -2492,7 +2899,9 @@
               "latency_ms": 4316.228,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0011.json"
+              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0011.json",
+              "stop_reason": "consecutive_tool_errors",
+              "tools_used": []
             },
             {
               "item_id": "countbench_0012",
@@ -2504,7 +2913,9 @@
               "latency_ms": 5198.462,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0012.json"
+              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0012.json",
+              "stop_reason": "consecutive_tool_errors",
+              "tools_used": []
             },
             {
               "item_id": "countbench_0013",
@@ -2516,7 +2927,13 @@
               "latency_ms": 61543.562,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0013.json"
+              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0013.json",
+              "stop_reason": "consecutive_tool_errors",
+              "tools_used": [
+                "detect_objects",
+                "crop_and_zoom",
+                "read_text"
+              ]
             },
             {
               "item_id": "countbench_0014",
@@ -2528,7 +2945,12 @@
               "latency_ms": 6004.502,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0014.json"
+              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0014.json",
+              "stop_reason": "concluded",
+              "tools_used": [
+                "detect_objects",
+                "submit_answer"
+              ]
             },
             {
               "item_id": "countbench_0015",
@@ -2540,7 +2962,9 @@
               "latency_ms": 4543.925,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0015.json"
+              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0015.json",
+              "stop_reason": "consecutive_tool_errors",
+              "tools_used": []
             },
             {
               "item_id": "countbench_0016",
@@ -2552,7 +2976,9 @@
               "latency_ms": 4418.931,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0016.json"
+              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0016.json",
+              "stop_reason": "consecutive_tool_errors",
+              "tools_used": []
             },
             {
               "item_id": "countbench_0017",
@@ -2564,7 +2990,9 @@
               "latency_ms": 4305.75,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0017.json"
+              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0017.json",
+              "stop_reason": "consecutive_tool_errors",
+              "tools_used": []
             },
             {
               "item_id": "countbench_0018",
@@ -2576,7 +3004,9 @@
               "latency_ms": 5167.526,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0018.json"
+              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0018.json",
+              "stop_reason": "consecutive_tool_errors",
+              "tools_used": []
             },
             {
               "item_id": "countbench_0019",
@@ -2588,7 +3018,9 @@
               "latency_ms": 4833.361,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0019.json"
+              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0019.json",
+              "stop_reason": "consecutive_tool_errors",
+              "tools_used": []
             },
             {
               "item_id": "countbench_0020",
@@ -2600,7 +3032,9 @@
               "latency_ms": 4617.25,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0020.json"
+              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0020.json",
+              "stop_reason": "consecutive_tool_errors",
+              "tools_used": []
             },
             {
               "item_id": "countbench_0021",
@@ -2612,7 +3046,12 @@
               "latency_ms": 13445.168,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0021.json"
+              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0021.json",
+              "stop_reason": "concluded",
+              "tools_used": [
+                "detect_objects",
+                "submit_answer"
+              ]
             },
             {
               "item_id": "countbench_0022",
@@ -2624,7 +3063,9 @@
               "latency_ms": 4492.138,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0022.json"
+              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0022.json",
+              "stop_reason": "consecutive_tool_errors",
+              "tools_used": []
             },
             {
               "item_id": "countbench_0023",
@@ -2636,7 +3077,13 @@
               "latency_ms": 11937.881,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0023.json"
+              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0023.json",
+              "stop_reason": "consecutive_tool_errors",
+              "tools_used": [
+                "detect_objects",
+                "crop_and_zoom",
+                "detect_objects"
+              ]
             },
             {
               "item_id": "countbench_0024",
@@ -2648,7 +3095,9 @@
               "latency_ms": 6060.397,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0024.json"
+              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0024.json",
+              "stop_reason": "consecutive_tool_errors",
+              "tools_used": []
             },
             {
               "item_id": "countbench_0025",
@@ -2660,7 +3109,9 @@
               "latency_ms": 4515.002,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0025.json"
+              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0025.json",
+              "stop_reason": "consecutive_tool_errors",
+              "tools_used": []
             },
             {
               "item_id": "countbench_0026",
@@ -2672,7 +3123,9 @@
               "latency_ms": 4429.143,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0026.json"
+              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0026.json",
+              "stop_reason": "consecutive_tool_errors",
+              "tools_used": []
             },
             {
               "item_id": "countbench_0027",
@@ -2684,7 +3137,12 @@
               "latency_ms": 5912.787,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0027.json"
+              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0027.json",
+              "stop_reason": "concluded",
+              "tools_used": [
+                "detect_objects",
+                "submit_answer"
+              ]
             },
             {
               "item_id": "countbench_0028",
@@ -2696,7 +3154,9 @@
               "latency_ms": 5074.29,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0028.json"
+              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0028.json",
+              "stop_reason": "consecutive_tool_errors",
+              "tools_used": []
             },
             {
               "item_id": "countbench_0029",
@@ -2708,7 +3168,9 @@
               "latency_ms": 4553.227,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0029.json"
+              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0029.json",
+              "stop_reason": "consecutive_tool_errors",
+              "tools_used": []
             },
             {
               "item_id": "countbench_0030",
@@ -2720,7 +3182,9 @@
               "latency_ms": 4327.557,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0030.json"
+              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0030.json",
+              "stop_reason": "consecutive_tool_errors",
+              "tools_used": []
             },
             {
               "item_id": "countbench_0031",
@@ -2732,7 +3196,12 @@
               "latency_ms": 3397.814,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0031.json"
+              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0031.json",
+              "stop_reason": "concluded",
+              "tools_used": [
+                "detect_objects",
+                "submit_answer"
+              ]
             },
             {
               "item_id": "countbench_0032",
@@ -2744,7 +3213,9 @@
               "latency_ms": 4813.71,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0032.json"
+              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0032.json",
+              "stop_reason": "consecutive_tool_errors",
+              "tools_used": []
             },
             {
               "item_id": "countbench_0033",
@@ -2756,7 +3227,9 @@
               "latency_ms": 4199.135,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0033.json"
+              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0033.json",
+              "stop_reason": "consecutive_tool_errors",
+              "tools_used": []
             },
             {
               "item_id": "countbench_0034",
@@ -2768,7 +3241,9 @@
               "latency_ms": 5002.812,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0034.json"
+              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0034.json",
+              "stop_reason": "consecutive_tool_errors",
+              "tools_used": []
             },
             {
               "item_id": "countbench_0035",
@@ -2780,7 +3255,9 @@
               "latency_ms": 4703.776,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0035.json"
+              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0035.json",
+              "stop_reason": "consecutive_tool_errors",
+              "tools_used": []
             },
             {
               "item_id": "countbench_0036",
@@ -2792,7 +3269,9 @@
               "latency_ms": 4241.749,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0036.json"
+              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0036.json",
+              "stop_reason": "consecutive_tool_errors",
+              "tools_used": []
             },
             {
               "item_id": "countbench_0037",
@@ -2804,7 +3283,9 @@
               "latency_ms": 4552.331,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0037.json"
+              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0037.json",
+              "stop_reason": "consecutive_tool_errors",
+              "tools_used": []
             },
             {
               "item_id": "countbench_0038",
@@ -2816,7 +3297,12 @@
               "latency_ms": 4054.618,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0038.json"
+              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0038.json",
+              "stop_reason": "concluded",
+              "tools_used": [
+                "detect_objects",
+                "submit_answer"
+              ]
             },
             {
               "item_id": "countbench_0039",
@@ -2828,7 +3314,12 @@
               "latency_ms": 7117.918,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0039.json"
+              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0039.json",
+              "stop_reason": "concluded",
+              "tools_used": [
+                "detect_objects",
+                "submit_answer"
+              ]
             },
             {
               "item_id": "countbench_0040",
@@ -2840,7 +3331,12 @@
               "latency_ms": 3348.047,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0040.json"
+              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0040.json",
+              "stop_reason": "concluded",
+              "tools_used": [
+                "detect_objects",
+                "submit_answer"
+              ]
             },
             {
               "item_id": "countbench_0041",
@@ -2852,7 +3348,9 @@
               "latency_ms": 4560.421,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0041.json"
+              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0041.json",
+              "stop_reason": "consecutive_tool_errors",
+              "tools_used": []
             },
             {
               "item_id": "countbench_0042",
@@ -2864,7 +3362,9 @@
               "latency_ms": 4609.32,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0042.json"
+              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0042.json",
+              "stop_reason": "consecutive_tool_errors",
+              "tools_used": []
             },
             {
               "item_id": "countbench_0043",
@@ -2876,7 +3376,9 @@
               "latency_ms": 4990.649,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0043.json"
+              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0043.json",
+              "stop_reason": "consecutive_tool_errors",
+              "tools_used": []
             },
             {
               "item_id": "countbench_0044",
@@ -2888,7 +3390,9 @@
               "latency_ms": 4364.092,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0044.json"
+              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0044.json",
+              "stop_reason": "consecutive_tool_errors",
+              "tools_used": []
             },
             {
               "item_id": "countbench_0045",
@@ -2900,7 +3404,9 @@
               "latency_ms": 4375.576,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0045.json"
+              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0045.json",
+              "stop_reason": "consecutive_tool_errors",
+              "tools_used": []
             },
             {
               "item_id": "countbench_0046",
@@ -2912,7 +3418,9 @@
               "latency_ms": 5027.86,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0046.json"
+              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0046.json",
+              "stop_reason": "consecutive_tool_errors",
+              "tools_used": []
             },
             {
               "item_id": "countbench_0047",
@@ -2924,7 +3432,12 @@
               "latency_ms": 5050.6,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0047.json"
+              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0047.json",
+              "stop_reason": "concluded",
+              "tools_used": [
+                "detect_objects",
+                "submit_answer"
+              ]
             },
             {
               "item_id": "countbench_0048",
@@ -2936,7 +3449,9 @@
               "latency_ms": 4332.199,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0048.json"
+              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0048.json",
+              "stop_reason": "consecutive_tool_errors",
+              "tools_used": []
             },
             {
               "item_id": "countbench_0049",
@@ -2948,7 +3463,9 @@
               "latency_ms": 4911.044,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0049.json"
+              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0049.json",
+              "stop_reason": "consecutive_tool_errors",
+              "tools_used": []
             },
             {
               "item_id": "countbench_0050",
@@ -2960,7 +3477,9 @@
               "latency_ms": 4183.912,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0050.json"
+              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0050.json",
+              "stop_reason": "consecutive_tool_errors",
+              "tools_used": []
             },
             {
               "item_id": "countbench_0051",
@@ -2972,7 +3491,9 @@
               "latency_ms": 4933.589,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0051.json"
+              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0051.json",
+              "stop_reason": "consecutive_tool_errors",
+              "tools_used": []
             },
             {
               "item_id": "countbench_0052",
@@ -2984,7 +3505,9 @@
               "latency_ms": 4346.304,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0052.json"
+              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0052.json",
+              "stop_reason": "consecutive_tool_errors",
+              "tools_used": []
             },
             {
               "item_id": "countbench_0053",
@@ -2996,7 +3519,12 @@
               "latency_ms": 3513.641,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0053.json"
+              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0053.json",
+              "stop_reason": "concluded",
+              "tools_used": [
+                "detect_objects",
+                "submit_answer"
+              ]
             },
             {
               "item_id": "countbench_0054",
@@ -3008,7 +3536,9 @@
               "latency_ms": 4888.097,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0054.json"
+              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0054.json",
+              "stop_reason": "consecutive_tool_errors",
+              "tools_used": []
             },
             {
               "item_id": "countbench_0055",
@@ -3020,7 +3550,9 @@
               "latency_ms": 4567.333,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0055.json"
+              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0055.json",
+              "stop_reason": "consecutive_tool_errors",
+              "tools_used": []
             },
             {
               "item_id": "countbench_0056",
@@ -3032,7 +3564,9 @@
               "latency_ms": 4163.022,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0056.json"
+              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0056.json",
+              "stop_reason": "consecutive_tool_errors",
+              "tools_used": []
             },
             {
               "item_id": "countbench_0057",
@@ -3044,7 +3578,9 @@
               "latency_ms": 4686.425,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0057.json"
+              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0057.json",
+              "stop_reason": "consecutive_tool_errors",
+              "tools_used": []
             },
             {
               "item_id": "countbench_0058",
@@ -3056,7 +3592,9 @@
               "latency_ms": 4322.252,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0058.json"
+              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0058.json",
+              "stop_reason": "consecutive_tool_errors",
+              "tools_used": []
             },
             {
               "item_id": "countbench_0059",
@@ -3068,7 +3606,12 @@
               "latency_ms": 3523.119,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0059.json"
+              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0059.json",
+              "stop_reason": "concluded",
+              "tools_used": [
+                "detect_objects",
+                "submit_answer"
+              ]
             },
             {
               "item_id": "countbench_0060",
@@ -3080,7 +3623,9 @@
               "latency_ms": 5224.396,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0060.json"
+              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0060.json",
+              "stop_reason": "consecutive_tool_errors",
+              "tools_used": []
             },
             {
               "item_id": "countbench_0061",
@@ -3092,7 +3637,9 @@
               "latency_ms": 4441.201,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0061.json"
+              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0061.json",
+              "stop_reason": "consecutive_tool_errors",
+              "tools_used": []
             },
             {
               "item_id": "countbench_0062",
@@ -3104,7 +3651,9 @@
               "latency_ms": 4480.253,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0062.json"
+              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0062.json",
+              "stop_reason": "consecutive_tool_errors",
+              "tools_used": []
             },
             {
               "item_id": "countbench_0063",
@@ -3116,7 +3665,9 @@
               "latency_ms": 4878.94,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0063.json"
+              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0063.json",
+              "stop_reason": "consecutive_tool_errors",
+              "tools_used": []
             },
             {
               "item_id": "countbench_0064",
@@ -3128,7 +3679,9 @@
               "latency_ms": 4711.896,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0064.json"
+              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0064.json",
+              "stop_reason": "consecutive_tool_errors",
+              "tools_used": []
             },
             {
               "item_id": "countbench_0065",
@@ -3140,7 +3693,9 @@
               "latency_ms": 4476.25,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0065.json"
+              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0065.json",
+              "stop_reason": "consecutive_tool_errors",
+              "tools_used": []
             },
             {
               "item_id": "countbench_0066",
@@ -3152,7 +3707,9 @@
               "latency_ms": 4079.924,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0066.json"
+              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0066.json",
+              "stop_reason": "consecutive_tool_errors",
+              "tools_used": []
             },
             {
               "item_id": "countbench_0067",
@@ -3164,7 +3721,12 @@
               "latency_ms": 7035.747,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0067.json"
+              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0067.json",
+              "stop_reason": "concluded",
+              "tools_used": [
+                "detect_objects",
+                "submit_answer"
+              ]
             },
             {
               "item_id": "countbench_0068",
@@ -3176,7 +3738,9 @@
               "latency_ms": 4195.278,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0068.json"
+              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0068.json",
+              "stop_reason": "consecutive_tool_errors",
+              "tools_used": []
             },
             {
               "item_id": "countbench_0069",
@@ -3188,7 +3752,9 @@
               "latency_ms": 4500.748,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0069.json"
+              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0069.json",
+              "stop_reason": "consecutive_tool_errors",
+              "tools_used": []
             },
             {
               "item_id": "countbench_0070",
@@ -3200,7 +3766,9 @@
               "latency_ms": 4890.334,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0070.json"
+              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0070.json",
+              "stop_reason": "consecutive_tool_errors",
+              "tools_used": []
             },
             {
               "item_id": "countbench_0071",
@@ -3212,7 +3780,9 @@
               "latency_ms": 4494.084,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0071.json"
+              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0071.json",
+              "stop_reason": "consecutive_tool_errors",
+              "tools_used": []
             },
             {
               "item_id": "countbench_0072",
@@ -3224,7 +3794,12 @@
               "latency_ms": 3223.848,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0072.json"
+              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0072.json",
+              "stop_reason": "concluded",
+              "tools_used": [
+                "detect_objects",
+                "submit_answer"
+              ]
             },
             {
               "item_id": "countbench_0073",
@@ -3236,7 +3811,9 @@
               "latency_ms": 4688.618,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0073.json"
+              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0073.json",
+              "stop_reason": "consecutive_tool_errors",
+              "tools_used": []
             },
             {
               "item_id": "countbench_0074",
@@ -3248,7 +3825,9 @@
               "latency_ms": 5475.219,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0074.json"
+              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0074.json",
+              "stop_reason": "consecutive_tool_errors",
+              "tools_used": []
             },
             {
               "item_id": "countbench_0075",
@@ -3260,7 +3839,9 @@
               "latency_ms": 4382.03,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0075.json"
+              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0075.json",
+              "stop_reason": "consecutive_tool_errors",
+              "tools_used": []
             },
             {
               "item_id": "countbench_0076",
@@ -3272,7 +3853,9 @@
               "latency_ms": 4560.07,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0076.json"
+              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0076.json",
+              "stop_reason": "consecutive_tool_errors",
+              "tools_used": []
             },
             {
               "item_id": "countbench_0077",
@@ -3284,7 +3867,9 @@
               "latency_ms": 4379.743,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0077.json"
+              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0077.json",
+              "stop_reason": "consecutive_tool_errors",
+              "tools_used": []
             },
             {
               "item_id": "countbench_0078",
@@ -3296,7 +3881,12 @@
               "latency_ms": 5142.35,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0078.json"
+              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0078.json",
+              "stop_reason": "concluded",
+              "tools_used": [
+                "detect_objects",
+                "submit_answer"
+              ]
             },
             {
               "item_id": "countbench_0079",
@@ -3308,7 +3898,9 @@
               "latency_ms": 4158.685,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0079.json"
+              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0079.json",
+              "stop_reason": "consecutive_tool_errors",
+              "tools_used": []
             },
             {
               "item_id": "countbench_0080",
@@ -3320,7 +3912,9 @@
               "latency_ms": 4603.24,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0080.json"
+              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0080.json",
+              "stop_reason": "consecutive_tool_errors",
+              "tools_used": []
             },
             {
               "item_id": "countbench_0081",
@@ -3332,7 +3926,9 @@
               "latency_ms": 4493.346,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0081.json"
+              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0081.json",
+              "stop_reason": "consecutive_tool_errors",
+              "tools_used": []
             },
             {
               "item_id": "countbench_0082",
@@ -3344,7 +3940,9 @@
               "latency_ms": 4706.541,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0082.json"
+              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0082.json",
+              "stop_reason": "consecutive_tool_errors",
+              "tools_used": []
             },
             {
               "item_id": "countbench_0083",
@@ -3356,7 +3954,9 @@
               "latency_ms": 4789.034,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0083.json"
+              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0083.json",
+              "stop_reason": "consecutive_tool_errors",
+              "tools_used": []
             },
             {
               "item_id": "countbench_0084",
@@ -3368,7 +3968,12 @@
               "latency_ms": 13796.346,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0084.json"
+              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0084.json",
+              "stop_reason": "concluded",
+              "tools_used": [
+                "detect_objects",
+                "submit_answer"
+              ]
             },
             {
               "item_id": "countbench_0085",
@@ -3380,7 +3985,9 @@
               "latency_ms": 4605.244,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0085.json"
+              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0085.json",
+              "stop_reason": "consecutive_tool_errors",
+              "tools_used": []
             },
             {
               "item_id": "countbench_0086",
@@ -3392,7 +3999,9 @@
               "latency_ms": 5582.886,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0086.json"
+              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0086.json",
+              "stop_reason": "consecutive_tool_errors",
+              "tools_used": []
             },
             {
               "item_id": "countbench_0087",
@@ -3404,7 +4013,9 @@
               "latency_ms": 5037.144,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0087.json"
+              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0087.json",
+              "stop_reason": "consecutive_tool_errors",
+              "tools_used": []
             },
             {
               "item_id": "countbench_0088",
@@ -3416,7 +4027,9 @@
               "latency_ms": 4519.521,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0088.json"
+              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0088.json",
+              "stop_reason": "consecutive_tool_errors",
+              "tools_used": []
             },
             {
               "item_id": "countbench_0089",
@@ -3428,7 +4041,9 @@
               "latency_ms": 4188.24,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0089.json"
+              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0089.json",
+              "stop_reason": "consecutive_tool_errors",
+              "tools_used": []
             },
             {
               "item_id": "countbench_0090",
@@ -3440,7 +4055,9 @@
               "latency_ms": 4797.297,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0090.json"
+              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0090.json",
+              "stop_reason": "consecutive_tool_errors",
+              "tools_used": []
             },
             {
               "item_id": "countbench_0091",
@@ -3452,7 +4069,9 @@
               "latency_ms": 4584.224,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0091.json"
+              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0091.json",
+              "stop_reason": "consecutive_tool_errors",
+              "tools_used": []
             },
             {
               "item_id": "countbench_0092",
@@ -3464,7 +4083,9 @@
               "latency_ms": 4305.883,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0092.json"
+              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0092.json",
+              "stop_reason": "consecutive_tool_errors",
+              "tools_used": []
             },
             {
               "item_id": "countbench_0093",
@@ -3476,7 +4097,9 @@
               "latency_ms": 4605.696,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0093.json"
+              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0093.json",
+              "stop_reason": "consecutive_tool_errors",
+              "tools_used": []
             },
             {
               "item_id": "countbench_0094",
@@ -3488,7 +4111,12 @@
               "latency_ms": 3531.503,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0094.json"
+              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0094.json",
+              "stop_reason": "concluded",
+              "tools_used": [
+                "detect_objects",
+                "submit_answer"
+              ]
             },
             {
               "item_id": "countbench_0095",
@@ -3500,7 +4128,11 @@
               "latency_ms": 5887.466,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0095.json"
+              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0095.json",
+              "stop_reason": "consecutive_tool_errors",
+              "tools_used": [
+                "detect_objects"
+              ]
             },
             {
               "item_id": "countbench_0096",
@@ -3512,7 +4144,9 @@
               "latency_ms": 4453.394,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0096.json"
+              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0096.json",
+              "stop_reason": "consecutive_tool_errors",
+              "tools_used": []
             },
             {
               "item_id": "countbench_0097",
@@ -3524,7 +4158,9 @@
               "latency_ms": 4560.966,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0097.json"
+              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0097.json",
+              "stop_reason": "consecutive_tool_errors",
+              "tools_used": []
             },
             {
               "item_id": "countbench_0098",
@@ -3536,7 +4172,12 @@
               "latency_ms": 5485.232,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0098.json"
+              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0098.json",
+              "stop_reason": "concluded",
+              "tools_used": [
+                "detect_objects",
+                "submit_answer"
+              ]
             },
             {
               "item_id": "countbench_0099",
@@ -3548,7 +4189,12 @@
               "latency_ms": 3394.702,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0099.json"
+              "trace_relpath": "traces/eval/tier4_local_only/countbench/countbench_0099.json",
+              "stop_reason": "concluded",
+              "tools_used": [
+                "detect_objects",
+                "submit_answer"
+              ]
             }
           ]
         },
@@ -3576,7 +4222,9 @@
               "latency_ms": 508.67,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0000.json"
+              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0000.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "hr_bench_0001",
@@ -3588,7 +4236,9 @@
               "latency_ms": 1207.593,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0001.json"
+              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0001.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "hr_bench_0002",
@@ -3600,7 +4250,9 @@
               "latency_ms": 479.835,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0002.json"
+              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0002.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "hr_bench_0003",
@@ -3612,7 +4264,9 @@
               "latency_ms": 780.025,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0003.json"
+              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0003.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "hr_bench_0004",
@@ -3624,7 +4278,9 @@
               "latency_ms": 1264.014,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0004.json"
+              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0004.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "hr_bench_0005",
@@ -3636,7 +4292,9 @@
               "latency_ms": 822.001,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0005.json"
+              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0005.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "hr_bench_0006",
@@ -3648,7 +4306,9 @@
               "latency_ms": 1270.724,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0006.json"
+              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0006.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "hr_bench_0007",
@@ -3660,7 +4320,9 @@
               "latency_ms": 1290.597,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0007.json"
+              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0007.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "hr_bench_0008",
@@ -3672,7 +4334,9 @@
               "latency_ms": 1261.907,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0008.json"
+              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0008.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "hr_bench_0009",
@@ -3684,7 +4348,9 @@
               "latency_ms": 1252.235,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0009.json"
+              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0009.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "hr_bench_0010",
@@ -3696,7 +4362,9 @@
               "latency_ms": 483.075,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0010.json"
+              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0010.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "hr_bench_0011",
@@ -3708,7 +4376,9 @@
               "latency_ms": 1256.586,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0011.json"
+              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0011.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "hr_bench_0012",
@@ -3720,7 +4390,9 @@
               "latency_ms": 495.683,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0012.json"
+              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0012.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "hr_bench_0013",
@@ -3732,7 +4404,9 @@
               "latency_ms": 1409.862,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0013.json"
+              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0013.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "hr_bench_0014",
@@ -3744,7 +4418,9 @@
               "latency_ms": 475.402,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0014.json"
+              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0014.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "hr_bench_0015",
@@ -3756,7 +4432,9 @@
               "latency_ms": 1212.428,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0015.json"
+              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0015.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "hr_bench_0016",
@@ -3768,7 +4446,9 @@
               "latency_ms": 1286.611,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0016.json"
+              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0016.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "hr_bench_0017",
@@ -3780,7 +4460,9 @@
               "latency_ms": 1195.615,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0017.json"
+              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0017.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "hr_bench_0018",
@@ -3792,7 +4474,9 @@
               "latency_ms": 1291.474,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0018.json"
+              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0018.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "hr_bench_0019",
@@ -3804,7 +4488,9 @@
               "latency_ms": 1277.444,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0019.json"
+              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0019.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "hr_bench_0020",
@@ -3816,7 +4502,9 @@
               "latency_ms": 1509.363,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0020.json"
+              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0020.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "hr_bench_0021",
@@ -3828,7 +4516,9 @@
               "latency_ms": 516.486,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0021.json"
+              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0021.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "hr_bench_0022",
@@ -3840,7 +4530,9 @@
               "latency_ms": 1268.696,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0022.json"
+              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0022.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "hr_bench_0023",
@@ -3852,7 +4544,9 @@
               "latency_ms": 1255.066,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0023.json"
+              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0023.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "hr_bench_0024",
@@ -3864,7 +4558,9 @@
               "latency_ms": 867.017,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0024.json"
+              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0024.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "hr_bench_0025",
@@ -3876,7 +4572,9 @@
               "latency_ms": 1301.629,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0025.json"
+              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0025.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "hr_bench_0026",
@@ -3888,7 +4586,9 @@
               "latency_ms": 1213.346,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0026.json"
+              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0026.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "hr_bench_0027",
@@ -3900,7 +4600,9 @@
               "latency_ms": 1314.529,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0027.json"
+              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0027.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "hr_bench_0028",
@@ -3912,7 +4614,9 @@
               "latency_ms": 1251.46,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0028.json"
+              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0028.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "hr_bench_0029",
@@ -3924,7 +4628,9 @@
               "latency_ms": 509.629,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0029.json"
+              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0029.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "hr_bench_0030",
@@ -3936,7 +4642,9 @@
               "latency_ms": 884.236,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0030.json"
+              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0030.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "hr_bench_0031",
@@ -3948,7 +4656,9 @@
               "latency_ms": 550.282,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0031.json"
+              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0031.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "hr_bench_0032",
@@ -3960,7 +4670,9 @@
               "latency_ms": 4969.15,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0032.json"
+              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0032.json",
+              "stop_reason": "consecutive_tool_errors",
+              "tools_used": []
             },
             {
               "item_id": "hr_bench_0033",
@@ -3972,7 +4684,9 @@
               "latency_ms": 1348.159,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0033.json"
+              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0033.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "hr_bench_0034",
@@ -3984,7 +4698,9 @@
               "latency_ms": 1309.496,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0034.json"
+              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0034.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "hr_bench_0035",
@@ -3996,7 +4712,9 @@
               "latency_ms": 510.638,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0035.json"
+              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0035.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "hr_bench_0036",
@@ -4008,7 +4726,9 @@
               "latency_ms": 1294.181,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0036.json"
+              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0036.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "hr_bench_0037",
@@ -4020,7 +4740,9 @@
               "latency_ms": 1253.252,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0037.json"
+              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0037.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "hr_bench_0038",
@@ -4032,7 +4754,9 @@
               "latency_ms": 1487.854,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0038.json"
+              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0038.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "hr_bench_0039",
@@ -4044,7 +4768,9 @@
               "latency_ms": 490.439,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0039.json"
+              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0039.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "hr_bench_0040",
@@ -4056,7 +4782,9 @@
               "latency_ms": 1303.652,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0040.json"
+              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0040.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "hr_bench_0041",
@@ -4068,7 +4796,9 @@
               "latency_ms": 1318.236,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0041.json"
+              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0041.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "hr_bench_0042",
@@ -4080,7 +4810,9 @@
               "latency_ms": 1301.984,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0042.json"
+              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0042.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "hr_bench_0043",
@@ -4092,7 +4824,9 @@
               "latency_ms": 1334.825,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0043.json"
+              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0043.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "hr_bench_0044",
@@ -4104,7 +4838,9 @@
               "latency_ms": 1188.121,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0044.json"
+              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0044.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "hr_bench_0045",
@@ -4116,7 +4852,9 @@
               "latency_ms": 1226.2,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0045.json"
+              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0045.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "hr_bench_0046",
@@ -4128,7 +4866,9 @@
               "latency_ms": 1210.142,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0046.json"
+              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0046.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "hr_bench_0047",
@@ -4140,7 +4880,9 @@
               "latency_ms": 463.158,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0047.json"
+              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0047.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "hr_bench_0048",
@@ -4152,7 +4894,9 @@
               "latency_ms": 1215.464,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0048.json"
+              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0048.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "hr_bench_0049",
@@ -4164,7 +4908,9 @@
               "latency_ms": 1280.909,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0049.json"
+              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0049.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "hr_bench_0050",
@@ -4176,7 +4922,9 @@
               "latency_ms": 496.215,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0050.json"
+              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0050.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "hr_bench_0051",
@@ -4188,7 +4936,9 @@
               "latency_ms": 1221.658,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0051.json"
+              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0051.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "hr_bench_0052",
@@ -4200,7 +4950,9 @@
               "latency_ms": 1160.114,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0052.json"
+              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0052.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "hr_bench_0053",
@@ -4212,7 +4964,9 @@
               "latency_ms": 517.637,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0053.json"
+              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0053.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "hr_bench_0054",
@@ -4224,7 +4978,9 @@
               "latency_ms": 1262.305,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0054.json"
+              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0054.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "hr_bench_0055",
@@ -4236,7 +4992,9 @@
               "latency_ms": 1198.211,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0055.json"
+              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0055.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "hr_bench_0056",
@@ -4248,7 +5006,9 @@
               "latency_ms": 495.709,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0056.json"
+              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0056.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "hr_bench_0057",
@@ -4260,7 +5020,9 @@
               "latency_ms": 512.927,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0057.json"
+              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0057.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "hr_bench_0058",
@@ -4272,7 +5034,9 @@
               "latency_ms": 1258.622,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0058.json"
+              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0058.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "hr_bench_0059",
@@ -4284,7 +5048,9 @@
               "latency_ms": 522.291,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0059.json"
+              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0059.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "hr_bench_0060",
@@ -4296,7 +5062,9 @@
               "latency_ms": 510.996,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0060.json"
+              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0060.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "hr_bench_0061",
@@ -4308,7 +5076,9 @@
               "latency_ms": 511.411,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0061.json"
+              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0061.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "hr_bench_0062",
@@ -4320,7 +5090,9 @@
               "latency_ms": 1245.479,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0062.json"
+              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0062.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "hr_bench_0063",
@@ -4332,7 +5104,9 @@
               "latency_ms": 464.238,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0063.json"
+              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0063.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "hr_bench_0064",
@@ -4344,7 +5118,9 @@
               "latency_ms": 464.508,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0064.json"
+              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0064.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "hr_bench_0065",
@@ -4356,7 +5132,9 @@
               "latency_ms": 1266.594,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0065.json"
+              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0065.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "hr_bench_0066",
@@ -4368,7 +5146,9 @@
               "latency_ms": 1243.723,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0066.json"
+              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0066.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "hr_bench_0067",
@@ -4380,7 +5160,9 @@
               "latency_ms": 1374.284,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0067.json"
+              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0067.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "hr_bench_0068",
@@ -4392,7 +5174,9 @@
               "latency_ms": 1482.833,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0068.json"
+              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0068.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "hr_bench_0069",
@@ -4404,7 +5188,9 @@
               "latency_ms": 1379.488,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0069.json"
+              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0069.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "hr_bench_0070",
@@ -4416,7 +5202,9 @@
               "latency_ms": 484.69,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0070.json"
+              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0070.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "hr_bench_0071",
@@ -4428,7 +5216,9 @@
               "latency_ms": 462.84,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0071.json"
+              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0071.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "hr_bench_0072",
@@ -4440,7 +5230,9 @@
               "latency_ms": 1261.096,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0072.json"
+              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0072.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "hr_bench_0073",
@@ -4452,7 +5244,9 @@
               "latency_ms": 563.975,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0073.json"
+              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0073.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "hr_bench_0074",
@@ -4464,7 +5258,9 @@
               "latency_ms": 1312.898,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0074.json"
+              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0074.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "hr_bench_0075",
@@ -4476,7 +5272,9 @@
               "latency_ms": 484.252,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0075.json"
+              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0075.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "hr_bench_0076",
@@ -4488,7 +5286,9 @@
               "latency_ms": 490.686,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0076.json"
+              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0076.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "hr_bench_0077",
@@ -4500,7 +5300,9 @@
               "latency_ms": 1248.152,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0077.json"
+              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0077.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "hr_bench_0078",
@@ -4512,7 +5314,9 @@
               "latency_ms": 496.86,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0078.json"
+              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0078.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "hr_bench_0079",
@@ -4524,7 +5328,9 @@
               "latency_ms": 475.978,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0079.json"
+              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0079.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "hr_bench_0080",
@@ -4536,7 +5342,9 @@
               "latency_ms": 518.517,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0080.json"
+              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0080.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "hr_bench_0081",
@@ -4548,7 +5356,9 @@
               "latency_ms": 1316.054,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0081.json"
+              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0081.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "hr_bench_0082",
@@ -4560,7 +5370,9 @@
               "latency_ms": 535.766,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0082.json"
+              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0082.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "hr_bench_0083",
@@ -4572,7 +5384,9 @@
               "latency_ms": 1209.687,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0083.json"
+              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0083.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "hr_bench_0084",
@@ -4584,7 +5398,9 @@
               "latency_ms": 1571.651,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0084.json"
+              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0084.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "hr_bench_0085",
@@ -4596,7 +5412,9 @@
               "latency_ms": 539.869,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0085.json"
+              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0085.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "hr_bench_0086",
@@ -4608,7 +5426,9 @@
               "latency_ms": 500.527,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0086.json"
+              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0086.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "hr_bench_0087",
@@ -4620,7 +5440,9 @@
               "latency_ms": 493.557,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0087.json"
+              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0087.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "hr_bench_0088",
@@ -4632,7 +5454,9 @@
               "latency_ms": 528.831,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0088.json"
+              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0088.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "hr_bench_0089",
@@ -4644,7 +5468,9 @@
               "latency_ms": 513.753,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0089.json"
+              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0089.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "hr_bench_0090",
@@ -4656,7 +5482,9 @@
               "latency_ms": 1229.748,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0090.json"
+              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0090.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "hr_bench_0091",
@@ -4668,7 +5496,9 @@
               "latency_ms": 536.501,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0091.json"
+              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0091.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "hr_bench_0092",
@@ -4680,7 +5510,9 @@
               "latency_ms": 1246.823,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0092.json"
+              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0092.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "hr_bench_0093",
@@ -4692,7 +5524,9 @@
               "latency_ms": 560.168,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0093.json"
+              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0093.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "hr_bench_0094",
@@ -4704,7 +5538,9 @@
               "latency_ms": 481.839,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0094.json"
+              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0094.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "hr_bench_0095",
@@ -4716,7 +5552,9 @@
               "latency_ms": 1223.355,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0095.json"
+              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0095.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "hr_bench_0096",
@@ -4728,7 +5566,9 @@
               "latency_ms": 1306.098,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0096.json"
+              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0096.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "hr_bench_0097",
@@ -4740,7 +5580,9 @@
               "latency_ms": 1256.508,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0097.json"
+              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0097.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "hr_bench_0098",
@@ -4752,7 +5594,9 @@
               "latency_ms": 511.098,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0098.json"
+              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0098.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             },
             {
               "item_id": "hr_bench_0099",
@@ -4764,7 +5608,9 @@
               "latency_ms": 1269.005,
               "estimated_usd": 0.0,
               "error": null,
-              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0099.json"
+              "trace_relpath": "traces/eval/tier4_local_only/hr_bench/hr_bench_0099.json",
+              "stop_reason": "concluded",
+              "tools_used": []
             }
           ]
         }

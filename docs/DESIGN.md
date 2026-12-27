@@ -76,7 +76,7 @@ $$
 
 - **Points & Polygons**: multiply homogeneous coordinates $[x, y, 1]^\top$ by $M_{0 \leftarrow n}$.
 - **Bounding Boxes**: transform all **4 corners** of `[x0, y0, x1, y1]` (handling arbitrary rotations cleanly) and take the axis-aligned envelope `[min x, min y, max x, max y]`.
-- **Binary Masks**: warp back to root dimensions `(H_root, W_root)` via `cv2.warpAffine` using `M_{0 <- n}[:2, :]` and nearest-neighbor thresholding.
+- **Binary Masks**: warp back to root dimensions `(H_root, W_root)` via `cv2.warpAffine` using `M_{0 <- n}[:2, :]` with `cv2.INTER_LINEAR` interpolation and `>= 0.5` thresholding (`project_mask`).
 - **Serialization**: the entire tree serializes cleanly into `TraceRecord.provenance_tree` for deterministic replay and offline Workbench rendering.
 
 ### 2.3 Gate 1 Verified Accuracy
@@ -123,15 +123,15 @@ $$
 1. **Layer 1 — Static AST Allowlist (`ast_guard.py`)**:
    - Hard caps: `max_bytes = 32768`, `max_nodes = 2000`.
    - Strict `ALLOWED_IMPORTS`: `math`, `statistics`, `collections`, `itertools`, `functools`, `json`, `re`, `fractions`, `decimal`, `numpy`, `cv2`, `PIL` (`Image`, `ImageDraw`, `ImageStat`, `ImageFilter`).
-   - Blocks `FORBIDDEN_NAMES` (`open`, `eval`, `exec`, `compile`, `getattr`, `globals`, `os`, `sys`, `subprocess`, `socket`, `urllib`, `pathlib`, `ctypes`, `pickle`, `threading`, `asyncio`, etc.) and `FORBIDDEN_ATTR_CALLS` (`imread`, `imwrite`, `save`, `load`, `memmap`, `system`, `popen`, `unlink`, `mkdir`, etc.).
+   - Blocks `FORBIDDEN_NAMES` (`open`, `eval`, `exec`, `compile`, `getattr`, `globals`, `os`, `sys`, `subprocess`, `socket`, `urllib`, `pathlib`, `ctypes`, `pickle`, `threading`, `asyncio`, etc.) on **both identifiers and `ast.Attribute` access** (blocking chains such as `PIL.Image.os.spawnv` and `PIL.Image.io.FileIO`), plus `FORBIDDEN_ATTR_CALLS` (`imread`, `imwrite`, `fromregex`, `save`, `savez`, `savez_compressed`, `load`, `memmap`, `FileStorage`, `VideoCapture`, `VideoWriter`, `haveImageReader`, `startfile`, `FileIO`, `format`, `format_map`, `spawn*`, `exec*`, `popen*`, `unlink`, `mkdir`, etc.).
    - Blocks `async def` and dunder attribute escape chains (`().__class__.__base__.__subclasses__()`).
 2. **Layer 2 — Isolated Subprocess (`_worker.py`, `runner.py`)**:
    - Executes with `python -I` (isolated mode: ignores user site-packages, `PYTHONPATH`, and current working directory).
-   - Passes `IMAGE` and detection/mask context via serialized IPC without exposing host filesystem paths.
+   - Passes image bytes **in-memory as base64 over stdin JSON** (`cv2.imdecode`) alongside detection/mask context — never passing host filesystem paths to the worker.
 3. **Layer 3 — OS Resource & Timeout Enforcement**:
-   - **`512 MB` memory cap** enforced via **Windows Job Object** (`JOB_OBJECT_LIMIT_PROCESS_MEMORY`) on Windows and `resource.RLIMIT_AS` on POSIX.
+   - **`512 MB` memory cap** enforced via **Windows Job Object** (`JOB_OBJECT_LIMIT_PROCESS_MEMORY`, strictly checking `OpenProcess` and `AssignProcessToJobObject` return values with `use_last_error=True`) on Windows and `resource.RLIMIT_AS` on POSIX.
    - **Hard wall-clock timeout kill** terminating the entire process tree.
-   - **Gate 1 verified**: `15/15` security attacks blocked, infinite loop killed in **`1012.2 ms`**, `2/2` memory bombs (`1 GB bytearray`, `25000×25000 float64`) cleanly caught as `MemoryError`.
+   - **Gate 1 + `v1.0.1` verified**: `28/28` security attacks blocked (including 13 blind adversarial escape payloads), infinite loop killed in **`1012.2 ms`**, `2/2` memory bombs (`1 GB bytearray`, `25000×25000 float64`) cleanly caught as `MemoryError`.
 
 ---
 
@@ -145,8 +145,8 @@ OBSERVE -> HYPOTHESIZE -> ACT -> VERIFY -> CONCLUDE
 
 - **Tool gating by ablation mode**:
   - `pure`: no visual tools (single-pass baseline).
-  - `crop_only`: `crop_and_zoom`, `enhance_contrast`, `draw_coord_grid`, `submit_answer`.
-  - `full`: adds `detect_objects` (GroundingDINO + optional SoM), `segment_object` (SAM 2.1), `read_text` (RapidOCR), and `run_python_sandbox`.
+  - `crop_only`: `crop_and_zoom`, `rotate_image`, `enhance_contrast`, `draw_coord_grid`, `submit_answer`.
+  - `full`: adds `detect_objects` (GroundingDINO + optional SoM), `segment_region` (SAM 2.1), `read_text` (RapidOCR), and `run_python_sandbox`.
 - **`LoopGuard` safeguards**:
   - `max_steps`, `max_usd`, `max_wall_time_s`, and `max_consecutive_errors` hard cutoffs.
   - **ROI IoU stagnation detector**: warns/redirects the planner when repeated crop ROIs overlap an earlier crop with `IoU >= 0.85`.
@@ -170,14 +170,18 @@ OBSERVE -> HYPOTHESIZE -> ACT -> VERIFY -> CONCLUDE
 
 ## 7. Reproducible Anti-Leakage Evaluation & Visual Detective Workbench
 
-### 7.1 Benchmark Integrity
+### 7.1 Benchmark Integrity & Statistical Significance
 
-Every evaluation reads from SHA256-locked manifests checked automatically by `scripts/audit.py`:
-- `benchmarks/manifests/vstar_bench.jsonl` (`191` items, `sha256=c72755f9c917a61acbfaf3cbf867178daf9e4bbd27e241c39c9bd5b0ccfeeddd`)
-- `benchmarks/manifests/countbench.jsonl` (`100` items, `sha256=b12cb24e7806c3bc0c835a3b504dde669c91590b08abf0152aaaea4b23d46069`)
-- `benchmarks/manifests/hr_bench.jsonl` (`100` items, `sha256=21db3f6565d622f4b6f3df5f4ab6db3a5b362a96a0274fd2d81f4989792a79c5`)
+Every evaluation reads from SHA256-locked LF manifests (enforced via `.gitattributes`) checked automatically by `scripts/audit.py`:
+- `benchmarks/manifests/vstar_bench.jsonl` (`191` items, mean `2246×1583`, median long side `2250px`, `191/191 >= 1024px`, `sha256=c72755f9c917a61acbfaf3cbf867178daf9e4bbd27e241c39c9bd5b0ccfeeddd`)
+- `benchmarks/manifests/countbench.jsonl` (`100` items, mean `538×427`, median long side `450px`, `12/100 >= 1024px`, `sha256=b12cb24e7806c3bc0c835a3b504dde669c91590b08abf0152aaaea4b23d46069`)
+- `benchmarks/manifests/hr_bench.jsonl` (`100` items, mean `198×66`, median long side `130px`, `1/100 >= 1024px`, `sha256=21db3f6565d622f4b6f3df5f4ab6db3a5b362a96a0274fd2d81f4989792a79c5`)
 
-`scripts/audit.py` enforces `0` leakage tokens (`ground_truth`, `gt_answer`, `gold_answer`, `correct_option`, `expected_answer`) across `src/vision_sleuth/agent/` and `src/vision_sleuth/tools/`, `0` local absolute paths in docs, valid JSON schemas across `benchmarks/*.json`, and clean git state.
+Exact two-sided paired **McNemar tests**:
+- `V* Bench`: `tier3_full_hybrid` v1.0 vs `tier1_pure_768` → discordant `32` vs `5`, **`p = 7.43e-6`** (statistically significant); vs `tier1_pure_fullres` → `16` vs `11`, `p = 0.442`; vs `tier2_crop_only` → `13` vs `10`, `p = 0.678`; vs `tier3_full_hybrid_v1_1` → `15` vs `9`, `p = 0.307`.
+- `CountBenchQA`: `tier3_full_hybrid_v1_1` vs `tier3_full_hybrid` v1.0 → discordant `6` vs `3`, `p = 0.508`.
+
+`scripts/audit.py` enforces `0` leakage tokens (`ground_truth`, `gt_answer`, `gold_answer`, `correct_option`, `expected_answer`) across `src/vision_sleuth/agent/`, `src/vision_sleuth/tools/`, and `scripts/run_eval.py`; `0` local absolute paths in docs; valid JSON schemas across `benchmarks/*.json`; and clean git state.
 
 ### 7.2 FastAPI + SSE Workbench (`src/vision_sleuth/server/`, `web/`)
 

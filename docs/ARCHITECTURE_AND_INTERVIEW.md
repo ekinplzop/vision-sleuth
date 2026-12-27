@@ -11,7 +11,7 @@ Everything in this guide is grounded directly in verified artifacts (`benchmarks
 **VisionSleuth — 超高分辨率主动视觉推理与可溯源取证 Agent 系统**（Python / PyTorch / FastAPI / SSE / C++20）
 - **主动视觉状态机（Thinking with Images）**：针对单次全图送入云端 VLM 导致的 Token 膨胀与小目标漏看，设计 `OBSERVE → HYPOTHESIZE → ACT → VERIFY → CONCLUDE` 闭环状态机，结合中央凹策略（`768px` 全局概览 + `1024px` 按需局部裁剪）与 `LoopGuard`（预算熔断、IoU≥0.85 停滞检测、JSON 工具调用自动修复）。
 - **像素级可溯源证据链**：构建 `3×3 float64` 齐次仿射坐标溯源树，完整跟踪 `crop` / 像素中心 `resize` / 任意角度 `rotate` / `letterbox_pad` 链式变换；60 组 3–5 层随机嵌套往返测试代数误差 **`2.050e-13 px`**、像素误差 **`0.2008 px`**、Mask 往返 **`IoU 0.9960`**。
-- **纵深防御代码沙箱与云边协同**：实现 AST 白名单 + `python -I` 子进程 + `512 MB` Windows Job Object / POSIX `RLIMIT_AS` + 超时强杀沙箱（**15/15** 逃逸攻击拦截、死循环 **`1012.2 ms`** 强杀）；本地 RTX 5070 Ti（`bf16`）驻留 GroundingDINO + SAM 2.1 + CPU RapidOCR 仅 **`603.75 MB`**（峰值 **`1.20 GB`**），配合 SHA256 L1/L2 原子缓存达成 **100%** 字节级命中。
+- **纵深防御代码沙箱与云边协同**：实现 AST 白名单（含属性 `FORBIDDEN_NAMES` 检查）+ `python -I` 子进程 + 内存 base64 传图 + `512 MB` Windows Job Object / POSIX `RLIMIT_AS` + 超时强杀沙箱（**28/28** 逃逸攻击拦截、死循环 **`1012.2 ms`** 强杀）；本地 RTX 5070 Ti（`bf16`）驻留 GroundingDINO + SAM 2.1 + CPU RapidOCR 仅 **`603.75 MB`**（峰值 **`1.20 GB`**），配合 SHA256 L1/L2 原子缓存达成 **100%** 字节级命中。
 - **严谨消融评测与 Bad-Case 迭代**：在 3 份 SHA256 锁定无泄漏 Manifest（共 `391` 题 × `6` 档 = **`2,346`** 次评测，`0` 错误）上，云边协同 `Tier 3 v1.0` 在 `V* Bench` 达到 **`93.72%`**（较 `768px` **`+14.14 pp`**，较原生 4K **`+2.62 pp`**，图像 Token **`-31.5%`**）；通过 26 例失败归因迭代 `v1.1` 将 `CountBenchQA` 从 `91.00%` 提升至 **`94.00%`**（整体延迟 `15.31 s → 12.79 s`，费用 **`-10.2%`**），同时诚实记录端侧 `3B` 离线基线（`28.39%`, `$0`）的能力边界。
 
 ### 版本二：计算机视觉 / 多模态系统与推理加速版
@@ -25,8 +25,8 @@ Everything in this guide is grounded directly in verified artifacts (`benchmarks
 ### 版本三：全栈 AI 工程精简版
 
 **VisionSleuth — 可视化主动视觉推理工作台**（FastAPI / SSE / HTML5 Canvas / Python / C++20）
-- 设计云边协同多步视觉取证 Agent（`gpt-6.3-astra` + 本地 RTX 5070 Ti GroundingDINO/SAM 2.1/OCR），`V* Bench` 达 **`93.72%`**（较 `768px` **`+14.14 pp`**，较原生全图 **`+2.62 pp`** 且图像 Token **`-31.5%`**）。
-- 实现 `3×3` 仿射坐标溯源树（嵌套误差 **`0.20 px`**）、三层隔离 Python/OpenCV 沙箱（**15/15** 攻击拦截）及 C++20 `pybind11` 加速核（单算子 **`7.15×–388.58×`** 完全对齐）。
+- 设计云边协同多步视觉取证 Agent（云端多模态 VLM + 本地 RTX 5070 Ti GroundingDINO/SAM 2.1/OCR），`V* Bench` 达 **`93.72%`**（较 `768px` **`+14.14 pp`**, McNemar `p=7.43e-6`；较原生全图 **`+2.62 pp`** 且图像 Token **`-31.5%`**）。
+- 实现 `3×3` 仿射坐标溯源树（嵌套误差 **`0.20 px`**）、三层隔离 Python/OpenCV 沙箱（**28/28** 攻击拦截）及 C++20 `pybind11` 加速核（单算子 **`7.15×–388.58×`** 完全对齐）。
 - 开发 **FastAPI + SSE Visual Detective Workbench**：支持实时流式遥测（步数/Token/USD/VRAM）、零 API 成本离线 Trace 回放、目录穿越防护、DINO/SAM/Zoom/SoM 图层开关与原图-时间线双向点击联动（无头 Edge 验证 `0` 报错）。
 - 建立自动化门禁 `scripts/audit.py` + GitHub Actions CI（90 项单元/GPU/对齐测试全绿、3 份 SHA256 Manifest 防篡改、0 泄漏、0 本地路径残留）。
 
@@ -35,7 +35,7 @@ Everything in this guide is grounded directly in verified artifacts (`benchmarks
 ## B. 20 Deep-Dive Technical Interview Q&As
 
 ### Q1. 为什么做“主动视觉推理（Thinking with Images）”，而不是直接把 4K 原图塞进云端 VLM？
-直接送入原生高分图有三个问题：一是 Vision Token 开销陡增（在 191 题 `V* Bench` 上，`tier1_pure_fullres` 平均 **`2659.92` img tok/题**，是 `768px` 的 `5.38×`）；二是远距离小文字/细粒度目标仍易被全局注意力淹没；三是无法产出可验证的局部坐标和代码证据。VisionSleuth 采用 `768px` 中央凹概览按需放大到 `1024px`，在 `V* Bench` 上不仅把准确率从 `91.10%` 推到 **`93.72%`**，还把图像 Token 砍掉 **`31.5%`**（`1823.27`），并附带可点击的像素级 Citation。
+直接送入原生高分图有三个问题：一是 Vision Token 开销陡增（在 191 题 `V* Bench` 上，`tier1_pure_fullres` 平均 **`2659.92` img tok/题**，是 `768px` 的 `5.38×`）；二是远距离小文字/细粒度目标仍易被全局注意力淹没；三是无法产出可验证的局部坐标和代码证据。VisionSleuth 采用 `768px` 中央凹概览按需放大到 `1024px`，在真正高分辨率的 `V* Bench`（`191/191 >= 1024px`，均值 `2246×1583`）上不仅把准确率从 `79.58%` 推到 **`93.72%`**（McNemar **`p = 7.43e-6`**），相比原生全图 `91.10%` 也高出 **`+2.62 pp`**（`p = 0.442`），并把图像 Token 砍掉 **`31.5%`**（`1823.27`），附带可点击的像素级 Citation。相比之下，`CountBenchQA`（仅 `12/100 >= 1024px`）和 `OCRBench`（仅 `1/100 >= 1024px`）大多是小图，因此主动裁剪增益主要集中在 `V* Bench`。
 
 ### Q2. 为什么 `resize` 仿射矩阵的平移项是 $\frac{1}{2}(s_x - 1)$ 而不是 `0`？
 因为在 OpenCV 和图像几何里，像素索引 $(x, y)$ 代表像素格子的**中心**，连续图像域是 $[-0.5, W-0.5]$。要让缩放前后边界严格对齐，必须满足 $x_{\text{dst}} + 0.5 = s_x (x_{\text{src}} + 0.5)$，解出来正是 $x_{\text{dst}} = s_x x_{\text{src}} + 0.5(s_x - 1)$。忽略这半像素偏移后，在 `crop → resize → rotate → letterbox` 4–5 层嵌套往返中会累积肉眼可见的漂移。加入该项后，我们 60 组随机 3–5 层变换的代数误差降到了 **`2.050e-13 px`**，像素往返最大误差仅 **`0.2008 px`**。
@@ -73,7 +73,7 @@ AST 白名单（`ast_guard.py`）在执行前拦截危险导入（`os`/`subproce
 2. `DreamMr/HR-Bench` 的 Viewer API 返回 `404`/`401`/空行，我们在 `docs/PROGRESS.md` 和 `README.md` 透明记录原因，改用 `echo840/OCRBench`（`100` 题，`seed=42`）作为 `hr_bench` 锁定替代集。
 
 ### Q12. `Tier 3 v1.0 → v1.1` 的真实得失是什么？为什么不隐藏 `V*` 掉了 `3.14 pp`？
-`v1.0` 共有 `26 / 391` 个失败题，前两大根因是 `early_stop`（`38.5%`）和在 `run_python_sandbox` 里盲目做 OpenCV 阈值连通域计数（`15.4%`）。`v1.1` 做了两件事：一是要求计数优先走 `detect_objects(..., overlay_som=True)`，这直接把 **`CountBenchQA` 从 `91.00%` 拉到 `94.00%` (`+3.00 pp`)**、整体延迟从 `15.31 s` 降到 **`12.79 s`**、总费用 **`-10.2%`**；二是一刀切加了“回答前必须 crop”，结果对原本 `768px` 就已清晰的 `V*` 题产生了过度裁剪，导致 `V*` 从 `93.72%` 滑落到 `90.58%`。**保留真实权衡比粉饰指标更重要**——工程结论很清晰：生产版应保留 SoM 计数规则，同时把强制裁剪改为仅在低置信度时触发。
+`v1.0` 共有 `26 / 391` 个失败题，前两大根因是 `early_stop`（`38.5%`）和在 `run_python_sandbox` 里盲目做 OpenCV 阈值连通域计数（`15.4%`）。`v1.1` 做了两件事：一是要求计数优先走 `detect_objects(..., overlay_som=True)`，这直接把 **`CountBenchQA` 从 `91.00%` 拉到 `94.00%` (`+3.00 pp`, McNemar `p = 0.508`, `N=100`)**、整体延迟从 `15.31 s` 降到 **`12.79 s`**、总费用 **`-10.2%`**；二是一刀切加了“回答前必须 crop”，结果对原本 `768px` 就已清晰的 `V*` 题产生了过度裁剪，导致 `V*` 从 `93.72%` 滑落到 `90.58%`（McNemar `p = 0.307`, `N=191`）。**保留真实权衡比粉饰指标更重要**——工程结论很清晰：生产版应保留 SoM 计数规则，同时把强制裁剪改为仅在低置信度时触发。
 
 ### Q13. 为什么 `tier2_crop_only` 在整体 Micro（`93.86%`）上甚至略高于 `tier3_full_hybrid`（`93.35%`）？
 分数据集看就一目了然：在真正考验超高分局部定位的 **`V* Bench`** 上，`tier3_full_hybrid` v1.0 是全场最高 **`93.72%`**（比 `tier2_crop_only` `92.15%` 高 **`+1.57 pp`**，比原生 4K `91.10%` 高 **`+2.62 pp`**）。整体微平均被 `CountBenchQA` 中 `v1.0` 的 4 道盲目 OpenCV 计数题（`-4%`）拉低了；一旦在 `v1.1` 修好计数策略，`CountBenchQA` 就追平到 `94.00%`。

@@ -1,0 +1,310 @@
+{
+  "count": 18,
+  "note": "Representative full Trace JSON samples exported from traces/eval/ for independent auditing (local paths sanitized).",
+  "samples": [
+    {
+      "file": "vstar_bench_1_tier3_full_hybrid.json",
+      "benchmark": "vstar_bench",
+      "item_id": "1",
+      "tier": "tier3_full_hybrid",
+      "sample_role": "v1_win",
+      "correct": true,
+      "prediction": "C",
+      "reference": "C",
+      "stop_reason": "concluded",
+      "tools_used": [
+        "crop_and_zoom",
+        "submit_answer"
+      ],
+      "steps": 4,
+      "estimated_usd": 0.0137025
+    },
+    {
+      "file": "vstar_bench_10_tier3_full_hybrid.json",
+      "benchmark": "vstar_bench",
+      "item_id": "10",
+      "tier": "tier3_full_hybrid",
+      "sample_role": "v1_win",
+      "correct": true,
+      "prediction": "C",
+      "reference": "C",
+      "stop_reason": "concluded",
+      "tools_used": [
+        "crop_and_zoom",
+        "submit_answer"
+      ],
+      "steps": 4,
+      "estimated_usd": 0.00852875
+    },
+    {
+      "file": "vstar_bench_116_tier3_full_hybrid_v1_1.json",
+      "benchmark": "vstar_bench",
+      "item_id": "116",
+      "tier": "tier3_full_hybrid_v1_1",
+      "sample_role": "v1_1_recover",
+      "correct": true,
+      "prediction": "A",
+      "reference": "A",
+      "stop_reason": "concluded",
+      "tools_used": [
+        "detect_objects",
+        "crop_and_zoom",
+        "submit_answer"
+      ],
+      "steps": 5,
+      "estimated_usd": 0.0591625
+    },
+    {
+      "file": "vstar_bench_138_tier3_full_hybrid_v1_1.json",
+      "benchmark": "vstar_bench",
+      "item_id": "138",
+      "tier": "tier3_full_hybrid_v1_1",
+      "sample_role": "v1_1_recover",
+      "correct": true,
+      "prediction": "A",
+      "reference": "A",
+      "stop_reason": "concluded",
+      "tools_used": [
+        "crop_and_zoom",
+        "submit_answer"
+      ],
+      "steps": 4,
+      "estimated_usd": 0.01217
+    },
+    {
+      "file": "vstar_bench_116_tier3_full_hybrid.json",
+      "benchmark": "vstar_bench",
+      "item_id": "116",
+      "tier": "tier3_full_hybrid",
+      "sample_role": "v1_fail",
+      "correct": false,
+      "prediction": "B",
+      "reference": "A",
+      "stop_reason": "concluded",
+      "tools_used": [
+        "crop_and_zoom",
+        "enhance_contrast",
+        "crop_and_zoom",
+        "run_python_sandbox",
+        "submit_answer"
+      ],
+      "steps": 7,
+      "estimated_usd": 0.02239625
+    },
+    {
+      "file": "vstar_bench_0_tier4_local_only.json",
+      "benchmark": "vstar_bench",
+      "item_id": "0",
+      "tier": "tier4_local_only",
+      "sample_role": "tier4_local",
+      "correct": false,
+      "prediction": "D",
+      "reference": "A",
+      "stop_reason": "concluded",
+      "tools_used": [],
+      "steps": 2,
+      "estimated_usd": 0.0
+    },
+    {
+      "file": "countbench_countbench_0002_tier3_full_hybrid.json",
+      "benchmark": "countbench",
+      "item_id": "countbench_0002",
+      "tier": "tier3_full_hybrid",
+      "sample_role": "v1_win",
+      "correct": true,
+      "prediction": "3",
+      "reference": "3",
+      "stop_reason": "concluded",
+      "tools_used": [
+        "run_python_sandbox",
+        "run_python_sandbox",
+        "run_python_sandbox",
+        "submit_answer"
+      ],
+      "steps": 6,
+      "estimated_usd": 0.01808375
+    },
+    {
+      "file": "countbench_countbench_0004_tier3_full_hybrid.json",
+      "benchmark": "countbench",
+      "item_id": "countbench_0004",
+      "tier": "tier3_full_hybrid",
+      "sample_role": "v1_win",
+      "correct": true,
+      "prediction": "6",
+      "reference": "6",
+      "stop_reason": "concluded",
+      "tools_used": [
+        "run_python_sandbox",
+        "run_python_sandbox",
+        "submit_answer"
+      ],
+      "steps": 5,
+      "estimated_usd": 0.0117875
+    },
+    {
+      "file": "countbench_countbench_0000_tier3_full_hybrid_v1_1.json",
+      "benchmark": "countbench",
+      "item_id": "countbench_0000",
+      "tier": "tier3_full_hybrid_v1_1",
+      "sample_role": "v1_1_recover",
+      "correct": true,
+      "prediction": "10",
+      "reference": "10",
+      "stop_reason": "concluded",
+      "tools_used": [
+        "crop_and_zoom",
+        "submit_answer"
+      ],
+      "steps": 4,
+      "estimated_usd": 0.009585
+    },
+    {
+      "file": "countbench_countbench_0003_tier3_full_hybrid_v1_1.json",
+      "benchmark": "countbench",
+      "item_id": "countbench_0003",
+      "tier": "tier3_full_hybrid_v1_1",
+      "sample_role": "v1_1_recover",
+      "correct": true,
+      "prediction": "8",
+      "reference": "8",
+      "stop_reason": "concluded",
+      "tools_used": [
+        "crop_and_zoom",
+        "submit_answer"
+      ],
+      "steps": 4,
+      "estimated_usd": 0.0091475
+    },
+    {
+      "file": "countbench_countbench_0000_tier3_full_hybrid.json",
+      "benchmark": "countbench",
+      "item_id": "countbench_0000",
+      "tier": "tier3_full_hybrid",
+      "sample_role": "v1_fail",
+      "correct": false,
+      "prediction": "9",
+      "reference": "10",
+      "stop_reason": "concluded",
+      "tools_used": [],
+      "steps": 2,
+      "estimated_usd": 0.01030125
+    },
+    {
+      "file": "countbench_countbench_0000_tier4_local_only.json",
+      "benchmark": "countbench",
+      "item_id": "countbench_0000",
+      "tier": "tier4_local_only",
+      "sample_role": "tier4_local",
+      "correct": false,
+      "prediction": "[Stopped: consecutive_tool_errors] ```json\n{\n  \"answer\": 8,\n  \"confidence\": 0.95,\n  \"summary\": \"The image shows eight different headsets arranged in two rows of four.\"\n}\n```",
+      "reference": "10",
+      "stop_reason": "consecutive_tool_errors",
+      "tools_used": [],
+      "steps": 5,
+      "estimated_usd": 0.0
+    },
+    {
+      "file": "hr_bench_hr_bench_0000_tier3_full_hybrid.json",
+      "benchmark": "hr_bench",
+      "item_id": "hr_bench_0000",
+      "tier": "tier3_full_hybrid",
+      "sample_role": "v1_win",
+      "correct": true,
+      "prediction": "Centre",
+      "reference": "CENTRE",
+      "stop_reason": "concluded",
+      "tools_used": [
+        "enhance_contrast",
+        "read_text",
+        "rotate_image",
+        "run_python_sandbox",
+        "submit_answer"
+      ],
+      "steps": 5,
+      "estimated_usd": 0.0166175
+    },
+    {
+      "file": "hr_bench_hr_bench_0002_tier3_full_hybrid.json",
+      "benchmark": "hr_bench",
+      "item_id": "hr_bench_0002",
+      "tier": "tier3_full_hybrid",
+      "sample_role": "v1_win",
+      "correct": true,
+      "prediction": "Chain",
+      "reference": "CHAIN",
+      "stop_reason": "concluded",
+      "tools_used": [
+        "crop_and_zoom",
+        "submit_answer"
+      ],
+      "steps": 4,
+      "estimated_usd": 0.007425
+    },
+    {
+      "file": "hr_bench_hr_bench_0001_tier3_full_hybrid_v1_1.json",
+      "benchmark": "hr_bench",
+      "item_id": "hr_bench_0001",
+      "tier": "tier3_full_hybrid_v1_1",
+      "sample_role": "v1_1_recover",
+      "correct": true,
+      "prediction": "Friend",
+      "reference": "FRIEND",
+      "stop_reason": "concluded",
+      "tools_used": [
+        "crop_and_zoom",
+        "submit_answer"
+      ],
+      "steps": 4,
+      "estimated_usd": 0.0084575
+    },
+    {
+      "file": "hr_bench_hr_bench_0028_tier3_full_hybrid_v1_1.json",
+      "benchmark": "hr_bench",
+      "item_id": "hr_bench_0028",
+      "tier": "tier3_full_hybrid_v1_1",
+      "sample_role": "v1_1_recover",
+      "correct": true,
+      "prediction": "Zula",
+      "reference": "zula",
+      "stop_reason": "concluded",
+      "tools_used": [
+        "crop_and_zoom",
+        "submit_answer"
+      ],
+      "steps": 4,
+      "estimated_usd": 0.0083175
+    },
+    {
+      "file": "hr_bench_hr_bench_0001_tier3_full_hybrid.json",
+      "benchmark": "hr_bench",
+      "item_id": "hr_bench_0001",
+      "tier": "tier3_full_hybrid",
+      "sample_role": "v1_fail",
+      "correct": false,
+      "prediction": "Frieng",
+      "reference": "FRIEND",
+      "stop_reason": "concluded",
+      "tools_used": [
+        "read_text",
+        "submit_answer"
+      ],
+      "steps": 4,
+      "estimated_usd": 0.0178625
+    },
+    {
+      "file": "hr_bench_hr_bench_0000_tier4_local_only.json",
+      "benchmark": "hr_bench",
+      "item_id": "hr_bench_0000",
+      "tier": "tier4_local_only",
+      "sample_role": "tier4_local",
+      "correct": false,
+      "prediction": "Centie",
+      "reference": "CENTRE",
+      "stop_reason": "concluded",
+      "tools_used": [],
+      "steps": 2,
+      "estimated_usd": 0.0
+    }
+  ]
+}

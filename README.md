@@ -58,8 +58,9 @@ All configurations were evaluated on the **exact same SHA256-locked manifests** 
 
 ### Key Takeaways
 
-- **Ultra-high-res `V* Bench` (`Tier 3 v1.0`)**: **`+14.14 pp`** vs `768px` (`79.58% -> 93.72%`) and **`+2.62 pp`** vs native full-res (`91.10% -> 93.72%`), while cutting **`V*` image tokens by `31.5%`** (`2659.92 -> 1823.27`), matching native full-res latency (`16.99 s` vs `17.22 s`), and emitting pixel-grounded citations.
-- **Bad-Case Iteration (`v1.0 -> v1.1`)**: See [`docs/assets/bad_case_taxonomy.md`](docs/assets/bad_case_taxonomy.md). Steering counting tasks to `detect_objects(..., overlay_som=True)` instead of blind OpenCV thresholding recovered **`CountBenchQA` `+3.00 pp`** (`91.00% -> 94.00%`), cut overall latency (`15.31 s -> 12.79 s`), and lowered total USD by **`-10.2%`** (`$5.4912 -> $4.9295`). The blanket anti-early-stop rule over-cropped already-clear `V*` items (`93.72% -> 90.58%`, `-3.14 pp`), documenting a clear production policy takeaway.
+- **Ultra-high-res `V* Bench` (`Tier 3 v1.0`)**: **`+14.14 pp`** vs `768px` (`79.58% -> 93.72%`, paired McNemar **`p = 7.43e-6`**) and **`+2.62 pp`** vs native full-res (`91.10% -> 93.72%`, `p = 0.442`, `N=191`), while cutting **`V*` image tokens by `31.5%`** (`2659.92 -> 1823.27`), matching native full-res latency (`16.99 s` vs `17.22 s`), and emitting pixel-grounded citations.
+- **Bad-Case Iteration (`v1.0 -> v1.1`)**: See [`docs/assets/bad_case_taxonomy.md`](docs/assets/bad_case_taxonomy.md) (plus 18 exported full Trace JSON samples in [`docs/assets/eval_trace_samples/`](docs/assets/eval_trace_samples/index.json)). Steering counting tasks to `detect_objects(..., overlay_som=True)` instead of blind OpenCV thresholding recovered **`CountBenchQA` `+3.00 pp`** (`91.00% -> 94.00%`, McNemar `p = 0.508`, `N=100`), cut overall latency (`15.31 s -> 12.79 s`), and lowered total USD by **`-10.2%`** (`$5.4912 -> $4.9295`). The blanket anti-early-stop rule over-cropped already-clear `V*` items (`93.72% -> 90.58%`, `-3.14 pp`, `p = 0.307`), documenting a clear production policy takeaway.
+- **Dataset Resolution Context**: Only `V* Bench` is truly ultra-high-resolution (`191/191 >= 1024px`, mean `2246×1583`, median long side `2250px`); `CountBenchQA` (`12/100 >= 1024px`, mean `538×427`) and `OCRBench` (`1/100 >= 1024px`, mean `198×66`) are mostly compact images, explaining why `crop_only` / `full` gains concentrate on `V* Bench`.
 - **Offline Edge Reality (`Tier 4`)**: `Qwen2.5-VL-3B-Instruct` ran zero-OOM at **`$0.0000`** (`0.71 s/q` on `V*`), but struggled with reliable multi-turn JSON tool calling (`28.39%` micro accuracy) — quantifying the **`+65 pp`** gap between a tiny 3B offline planner and the cloud-edge hybrid (`Tier 3`).
 
 ### Pareto Frontiers
@@ -112,7 +113,8 @@ Built with MSVC 14.44 (`/std:c++20 /O2 /fp:precise /W4`) and verified against th
 ## Quickstart & Reproducibility
 
 ```bash
-# 1. Install package (plus optional C++20 / dev / server dependencies)
+# 1. Install PyTorch cu128 for RTX 5070 Ti (Blackwell sm_120) first, then package
+pip install --index-url https://download.pytorch.org/whl/cu128 torch torchvision
 pip install -e ".[all,dev,cpp]"
 
 # 2. Verify RTX 5070 Ti Blackwell sm_120 environment (PyTorch cu128 + bf16)

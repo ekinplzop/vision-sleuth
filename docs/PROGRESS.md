@@ -337,6 +337,31 @@ StopReason=concluded | Mode=crop_only | Steps=4 | Citations=1 | Tokens(p/i/c)=29
 - Full test suite (`pytest -v`), CPU-only parity (`pytest -m "not gpu" -v`), `ruff check src tests scripts benchmarks`, and `scripts/audit.py` (`0` local paths across `6` markdown files, `0` leakage, `3` locked manifests verified, `8` benchmark JSONs valid) passed.
 - Tagged `phase-8` and `v1.0.0`.
 
+---
+
+## Release `v1.0.1` — Independent Audit Hardening & Polish
+
+Resolved all findings from independent multi-agent adversarial review of `4ae3806` (`v1.0.0`):
+
+1. **[CRITICAL] Sandbox escape hardening** (`src/vision_sleuth/sandbox/{ast_guard.py,_worker.py,runner.py}`, `tests/test_sandbox.py`):
+   - Enforced `FORBIDDEN_NAMES` on `ast.Attribute` and `ast.ImportFrom` (blocking `PIL.Image.os.spawnv`, `from PIL.Image import os`, `PIL.Image.io.FileIO`, `PIL.Image.os.startfile`), expanded `FORBIDDEN_ATTR_CALLS` (`fromregex`, `savez`, `savez_compressed`, `FileStorage`, `VideoCapture`, `VideoWriter`, `haveImageReader`, `format`, `format_map`, `FileIO`, `startfile`, `spawn*`/`exec*`/`popen*`).
+   - Switched sandbox image transfer to **in-memory base64 over stdin JSON** (`cv2.imdecode`), removing host filesystem paths from worker IPC.
+   - Enabled `use_last_error=True` in `_WinJobObject` and strictly validated `OpenProcess` / `AssignProcessToJobObject` return values (killing the subprocess if assignment fails).
+   - Added 13 blind adversarial attack tests (`28/28` total security attack payloads blocked).
+2. **[HIGH] Cross-platform LF manifest integrity** (`.gitattributes`): locked `* text=auto eol=lf` (including `*.jsonl`, `*.sha256`, `*.json`, code, markdown, YAML) so Windows `core.autocrlf=true` clones pass `scripts/audit.py`.
+3. **[HIGH] C++20 strict weak ordering & GIL release** (`cpp/src/ops.cpp`, `src/vision_sleuth/ops/reference.py`, `tests/test_cpp_ops.py`): validated `std::isfinite` on all box/score/threshold inputs and `tag_sizes >= 0` in both C++20 and Python reference; added `py::gil_scoped_release` around pure C++ compute blocks; rebuilt `_cpp_ops` (`0` warnings, `0` errors) and added `NaN`/`+Inf`/`-Inf` regression tests.
+4. **[HIGH] Reproducible taxonomy without `/traces/` & audit trace samples** (`scripts/run_eval.py`, `benchmarks/build_ablation_matrix.py`, `benchmarks/eval_*.json`, `docs/assets/eval_trace_samples/`):
+   - Backfilled `stop_reason` + `tools_used` into all `2,346` `per_item_index` entries across the 4 `eval_*.json` files (zero numeric/correctness fields altered) and updated `build_ablation_matrix.py` to classify failures without requiring local `traces/eval/`.
+   - Fixed the unclosed backtick truncation bug in `docs/assets/bad_case_taxonomy.md`.
+   - Exported `18` representative sanitized full Trace JSON samples (`6` per benchmark: wins, `v1.1` recoveries, `v1.0` failure, `tier4_local_only`) + `index.json`.
+5. **[MEDIUM/LOW] Token口径, Live Runner, Leakage Guard, Pareto Charts & Docs**:
+   - Fixed `image_tokens` double-counting in `server/replay.py`, `server/app.py`, and `eval/runner.py`.
+   - Fixed `create_default_live_runner()` to honor `request.provider`, `request.model`, `request.max_steps` and reuse a thread-safe lazy `ExpertPool` singleton.
+   - Fixed `eval/loaders.py::assert_no_prompt_leakage()` false positives on generic English OCR words (`EXTRA`/`high`/`Crisp`/`this`) while tightening cued leak detection (`says`/`reads`/`printed`); added `scripts/run_eval.py` to `scripts/audit.py` leakage scan.
+   - Tuned chart-specific annotation offsets in `benchmarks/plot_pareto.py` and regenerated all 4 Pareto PNGs with zero label overlap.
+   - Aligned `docs/DESIGN.md` (`segment_region`, `rotate_image`, `cv2.INTER_LINEAR`), `README.md` (`torch cu128` Quickstart), `docs/ARCHITECTURE_AND_INTERVIEW.md` (generic resume phrasing), paired McNemar exact p-values, and dataset resolution distributions.
+
+
 
 
 

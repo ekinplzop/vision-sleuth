@@ -1,0 +1,236 @@
+{
+  "trace_id": "d22ba63c3c2b411d",
+  "schema_version": "1.0",
+  "created_at": "2026-12-27T06:47:30.527866+00:00",
+  "image_name": "hr_bench_0000.jpg",
+  "image_sha256": "e51451c164110e03090c14f8ea6b8a46c527a5fd55178210bc6b403a3b4b6cd5",
+  "image_width": 104,
+  "image_height": 27,
+  "query": "what is written in the image?\nRespond concisely with only the exact text written in the image.",
+  "mode": "full",
+  "provider": "local",
+  "model": "Qwen/Qwen2.5-VL-3B-Instruct",
+  "final_answer": "Centie",
+  "stop_reason": "concluded",
+  "budget": {
+    "max_steps": 8,
+    "max_usd": 0.35,
+    "max_wall_time_s": 150.0,
+    "max_consecutive_errors": 3,
+    "stagnation_iou_threshold": 0.85,
+    "max_json_retries": 2
+  },
+  "steps": [
+    {
+      "step_index": 0,
+      "phase": "OBSERVE",
+      "thought": "Prepared foveated overview 'overview_1' (104x27) from root (104x27).",
+      "hypothesis": "",
+      "tool_executions": [],
+      "provenance_node_ids": [
+        "root",
+        "overview_1"
+      ],
+      "citations": [],
+      "prompt_tokens": 0,
+      "image_tokens": 0,
+      "completion_tokens": 0,
+      "estimated_usd": 0.0,
+      "latency_ms": 0.0,
+      "guard_event": null,
+      "raw_tool_calls_json": "[]"
+    },
+    {
+      "step_index": 1,
+      "phase": "CONCLUDE",
+      "thought": "Centie",
+      "hypothesis": "",
+      "tool_executions": [],
+      "provenance_node_ids": [],
+      "citations": [],
+      "prompt_tokens": 1946,
+      "image_tokens": 0,
+      "completion_tokens": 3,
+      "estimated_usd": 0.0,
+      "latency_ms": 508.6700999963796,
+      "guard_event": null,
+      "raw_tool_calls_json": "[]"
+    }
+  ],
+  "citations": [],
+  "provenance_tree": {
+    "root_id": "root",
+    "counter": 0,
+    "nodes": {
+      "root": {
+        "node_id": "root",
+        "parent_id": null,
+        "op": "root",
+        "width": 104,
+        "height": 27,
+        "params": {},
+        "matrix_from_parent": [
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "matrix_to_parent": [
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "matrix_from_root": [
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "matrix_to_root": [
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "extra": {}
+      },
+      "overview_1": {
+        "node_id": "overview_1",
+        "parent_id": "root",
+        "op": "resize",
+        "width": 104,
+        "height": 27,
+        "params": {
+          "new_width": 104,
+          "new_height": 27
+        },
+        "matrix_from_parent": [
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "matrix_to_parent": [
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "matrix_from_root": [
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "matrix_to_root": [
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "extra": {}
+      }
+    }
+  },
+  "total_steps": 2,
+  "total_prompt_tokens": 1946,
+  "total_image_tokens": 0,
+  "total_completion_tokens": 3,
+  "total_estimated_usd": 0.0,
+  "total_latency_ms": 508.67,
+  "metadata": {
+    "phase_history": [
+      "OBSERVE",
+      "CONCLUDE"
+    ]
+  }
+}
