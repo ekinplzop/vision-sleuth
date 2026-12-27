@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VisionSleuth — Visual Detective Workbench</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Status & Control Bar -->
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span class="brand-name">VisionSleuth</span>
+        <span class="brand-tag">WORKBENCH</span>
+      </div>
+
+      <div class="control-group" role="group" aria-label="Execution Mode">
+        <div class="mode-switcher" id="modeSwitcher">
+          <button type="button" class="mode-btn" data-mode="pure">Pure</button>
+          <button type="button" class="mode-btn" data-mode="crop_only">Crop-Only</button>
+          <button type="button" class="mode-btn" data-mode="full">Full</button>
+          <button type="button" class="mode-btn active" data-mode="replay">Replay</button>
+        </div>
+
+        <select id="tracePicker" class="trace-picker" aria-label="Select offline trace">
+          <option value="">No traces loaded</option>
+        </select>
+
+        <label class="btn btn-secondary upload-btn" for="imageUpload">
+          <span>Upload Image</span>
+          <input id="imageUpload" type="file" accept="image/*" hidden />
+        </label>
+
+        <button type="button" id="runBtn" class="btn btn-primary">Replay Trace</button>
+      </div>
+
+      <div class="telemetry-bar">
+        <div class="metric-pill" title="Active / Total Steps">
+          <span class="metric-label">STEPS</span>
+          <span class="metric-value mono" id="stepCounter">0 / 0</span>
+        </div>
+        <div class="metric-pill" title="Cumulative Tokens">
+          <span class="metric-label">TOKENS</span>
+          <span class="metric-value mono" id="tokenCounter">0</span>
+        </div>
+        <div class="metric-pill" title="Estimated Cost (USD)">
+          <span class="metric-label">USD</span>
+          <span class="metric-value mono" id="usdCounter">$0.0000</span>
+        </div>
+        <div class="vram-gauge" title="Local GPU VRAM Telemetry (/api/health)">
+          <div class="vram-header">
+            <span class="metric-label" id="vramLabel">VRAM</span>
+            <span class="metric-value mono" id="vramValue">CPU</span>
+          </div>
+          <div class="vram-track">
+            <div class="vram-fill" id="vramFill" style="width: 0%;"></div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Split-Pane Workspace -->
+    <main class="workspace">
+      <!-- Left Panel: Interactive High-Res Canvas -->
+      <section class="canvas-pane" aria-label="Image Evidence Canvas">
+        <div class="canvas-toolbar">
+          <div class="layer-toggles" id="layerToggles">
+            <label class="toggle-chip chip-dino">
+              <input type="checkbox" data-layer="box" checked />
+              <span class="chip-swatch"></span>
+              DINO Boxes
+            </label>
+            <label class="toggle-chip chip-sam">
+              <input type="checkbox" data-layer="mask" checked />
+              <span class="chip-swatch"></span>
+              SAM 2.1 Masks
+            </label>
+            <label class="toggle-chip chip-zoom">
+              <input type="checkbox" data-layer="zoom" checked />
+              <span class="chip-swatch"></span>
+              Zoom ROIs
+            </label>
+            <label class="toggle-chip chip-som">
+              <input type="checkbox" data-layer="som" checked />
+              <span class="chip-swatch"></span>
+              SoM Badges
+            </label>
+          </div>
+
+          <div class="zoom-controls">
+            <button type="button" class="icon-btn" id="zoomOutBtn" title="Zoom Out">&minus;</button>
+            <span class="zoom-readout mono" id="zoomReadout">100%</span>
+            <button type="button" class="icon-btn" id="zoomInBtn" title="Zoom In">+</button>
+            <button type="button" class="icon-btn icon-btn-wide" id="fitViewBtn" title="Fit Image to View">Fit</button>
+          </div>
+        </div>
+
+        <div class="canvas-stage" id="canvasStage">
+          <canvas id="evidenceCanvas"></canvas>
+          <div class="canvas-empty" id="canvasEmpty">
+            <div class="empty-icon" aria-hidden="true">&#9635;</div>
+            <p class="empty-title">No visual evidence loaded</p>
+            <p class="empty-desc">
+              Select an offline trace from the picker or upload a high-resolution image to inspect detections, masks, zoom ROIs, and SoM badges.
+            </p>
+          </div>
+          <div class="canvas-hint mono" id="canvasHint">Scroll: Zoom &middot; Drag: Pan &middot; Click Box: Jump to Step</div>
+        </div>
+      </section>
+
+      <!-- Right Panel: Clickable Detective Timeline -->
+      <aside class="timeline-pane" aria-label="Detective Timeline">
+        <div class="query-bar">
+          <label class="query-label" for="queryInput">INVESTIGATION QUERY</label>
+          <input
+            id="queryInput"
+            type="text"
+            class="query-input"
+            placeholder="Select a trace to replay or enter a visual forensics question..."
+          />
+          <div class="status-line">
+            <span class="status-dot" id="statusDot"></span>
+            <span class="status-text mono" id="statusText">Idle &middot; Ready</span>
+          </div>
+        </div>
+
+        <div class="answer-banner hidden" id="answerBanner">
+          <div class="answer-label">FINAL CONCLUSION</div>
+          <div class="answer-text" id="answerText"></div>
+        </div>
+
+        <div class="timeline-scroll" id="timelineList">
+          <div class="timeline-empty" id="timelineEmpty">
+            <p class="empty-title">No traces loaded yet</p>
+            <p class="empty-desc">
+              Place Trace JSON files in your configured traces directory to replay investigations at zero API cost, or upload an image and configure a Phase 3 live runner.
+            </p>
+          </div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <script src="/app.js" defer></script>
+</body>
+</html>
