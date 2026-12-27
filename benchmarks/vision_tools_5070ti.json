@@ -1,0 +1,181 @@
+{
+  "hardware": {
+    "device_name": "NVIDIA GeForce RTX 5070 Ti",
+    "total_vram_mb": 16302.56,
+    "dtype": "bfloat16",
+    "baseline_vram_mb": 0.0,
+    "resident_allocated_mb": 603.75,
+    "resident_reserved_mb": 1368.0,
+    "peak_allocated_mb": 1225.94,
+    "peak_allocated_gb": 1.1972,
+    "post_unload_allocated_mb": 73.12,
+    "target_3_5gb_met": true,
+    "limit_5_0gb_met": true
+  },
+  "cold_load": {
+    "grounding_dino": {
+      "cold_load_plus_warmup_ms": 3585.01,
+      "warmup_call_ms": 3584.97,
+      "vram_allocated_after_mb": 463.72,
+      "vram_delta_mb": 463.72
+    },
+    "sam2": {
+      "cold_load_plus_warmup_ms": 250.13,
+      "warmup_call_ms": 250.11,
+      "vram_allocated_after_mb": 603.75,
+      "vram_delta_mb": 140.03
+    },
+    "rapid_ocr": {
+      "cold_load_plus_warmup_ms": 394.96,
+      "warmup_call_ms": 394.94,
+      "vram_allocated_after_mb": 603.75,
+      "vram_delta_mb": 0.0
+    }
+  },
+  "latency_uncached": {
+    "grounding_dino": {
+      "count": 10,
+      "mean_ms": 124.698,
+      "p50_ms": 119.925,
+      "p95_ms": 150.959,
+      "min_ms": 113.201,
+      "max_ms": 151.867
+    },
+    "sam2": {
+      "count": 10,
+      "mean_ms": 58.298,
+      "p50_ms": 57.877,
+      "p95_ms": 62.287,
+      "min_ms": 55.883,
+      "max_ms": 63.798
+    },
+    "rapid_ocr": {
+      "count": 10,
+      "mean_ms": 192.66,
+      "p50_ms": 193.86,
+      "p95_ms": 247.052,
+      "min_ms": 123.461,
+      "max_ms": 262.994
+    }
+  },
+  "cache_verification": {
+    "l1_hit_rate": 1.0,
+    "l2_hit_rate": 1.0,
+    "byte_equal_l1": true,
+    "byte_equal_l2": true,
+    "l1_latency": {
+      "grounding_dino": {
+        "count": 3,
+        "mean_ms": 1.242,
+        "p50_ms": 1.195,
+        "p95_ms": 1.321,
+        "min_ms": 1.195,
+        "max_ms": 1.335
+      },
+      "sam2": {
+        "count": 3,
+        "mean_ms": 1.178,
+        "p50_ms": 1.189,
+        "p95_ms": 1.202,
+        "min_ms": 1.141,
+        "max_ms": 1.204
+      },
+      "rapid_ocr": {
+        "count": 3,
+        "mean_ms": 1.145,
+        "p50_ms": 1.143,
+        "p95_ms": 1.153,
+        "min_ms": 1.139,
+        "max_ms": 1.154
+      }
+    },
+    "l2_latency": {
+      "grounding_dino": {
+        "count": 3,
+        "mean_ms": 4.024,
+        "p50_ms": 4.215,
+        "p95_ms": 5.389,
+        "min_ms": 2.338,
+        "max_ms": 5.519
+      },
+      "sam2": {
+        "count": 3,
+        "mean_ms": 3.854,
+        "p50_ms": 4.667,
+        "p95_ms": 4.69,
+        "min_ms": 2.203,
+        "max_ms": 4.693
+      },
+      "rapid_ocr": {
+        "count": 3,
+        "mean_ms": 5.106,
+        "p50_ms": 5.374,
+        "p95_ms": 5.668,
+        "min_ms": 4.243,
+        "max_ms": 5.701
+      }
+    },
+    "l1_speedup_p50": {
+      "grounding_dino": 100.36,
+      "sam2": 48.68,
+      "rapid_ocr": 169.61
+    },
+    "l2_speedup_p50": {
+      "grounding_dino": 28.45,
+      "sam2": 12.4,
+      "rapid_ocr": 36.07
+    }
+  },
+  "samples": [
+    {
+      "filename": "dense_street.jpg",
+      "size": [
+        2048,
+        1365
+      ],
+      "prompt": "car. person. traffic light. street sign.",
+      "det_count": 48,
+      "seg_count": 4,
+      "ocr_count": 1,
+      "ocr_preview": [
+        "RAD-OU"
+      ],
+      "overlay_path": "docs/assets/phase2_verification/01_dense_street_overlay.png"
+    },
+    {
+      "filename": "small_text_signage.jpg",
+      "size": [
+        2048,
+        1366
+      ],
+      "prompt": "billboard. sign. person. car.",
+      "det_count": 50,
+      "seg_count": 4,
+      "ocr_count": 12,
+      "ocr_preview": [
+        "RXR",
+        "rxrrealty.com",
+        "MAZDALOITAL",
+        "SERVICES",
+        "aping Newxtk",
+        "for the2istCnty"
+      ],
+      "overlay_path": "docs/assets/phase2_verification/02_small_text_overlay.png"
+    },
+    {
+      "filename": "occluded_objects.jpg",
+      "size": [
+        2048,
+        1536
+      ],
+      "prompt": "bell pepper. cucumber. cabbage. price tag.",
+      "det_count": 14,
+      "seg_count": 4,
+      "ocr_count": 1,
+      "ocr_preview": [
+        "0"
+      ],
+      "overlay_path": "docs/assets/phase2_verification/03_occluded_objects_overlay.png"
+    }
+  ]
+}

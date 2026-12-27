@@ -87,3 +87,53 @@ Test coverage summary:
 - `tests/test_image_ops.py`: foveated overview & `crop_and_zoom`, exact `cv2.rotate` match at 90°/180°/270°, CLAHE/unsharp & grid shape preservation, dense overlapping SoM tag collision avoidance.
 - `tests/test_sandbox.py`: 15/15 security attack vectors blocked (`SandboxSecurityError`), infinite loop timeout kill, 2/2 memory bomb protections (`MemoryError`), valid OpenCV connected-components counting/area ratio and geometry distance scripts.
 
+---
+
+## Phase 2 — RTX 5070 Ti Local Visual Expert Toolbox & SHA256 Cache
+
+- **Status**: PASS
+- **Tag**: `phase-2`
+- **Summary**:
+  - Installed `rapidocr-onnxruntime==1.4.4` (CPU ONNXRuntime, zero PaddlePaddle/CUDA conflict).
+  - Implemented `src/vision_sleuth/core/vram_monitor.py` (`VRAMSnapshot`, peak reset, cache clear with CPU-safe fallback) and `src/vision_sleuth/tools/cache.py` (deterministic SHA256 two-tier L1 memory LRU + L2 atomic disk JSON cache, lossless `zlib_b64_u8` mask codec).
+  - Implemented `scripts/download_models.py` (ModelScope-first Xet-free parallel HTTP-Range downloader with `hf-mirror.com` / `huggingface.co` fallbacks) and downloaded/verified:
+    - `IDEA-Research/grounding-dino-base` (`890.2 MB`, `sha256=5548f844c928c4b6f411fa8cbcc2bfa8dbbba437cb1d513975519f93c2a9ed21`)
+    - `facebook/sam2.1-hiera-small` (`175.8 MB`, `sha256=0a4067b11ce1e23d5229203f11c718a823060d15a4b23fa2372a7d4b77cbbc60`)
+  - Implemented pure-PyTorch HF wrappers `grounding_dino.py` (`transformers 5.27.1` `threshold` + `text_labels`, zero C++ `ms_deform_attn`), `sam2_seg.py` (`bf16` autocast + float32 CPU post-process), `rapid_ocr.py` (eager `importlib.metadata` version resolution for consistent cold/warm cache keys), and lazy-loaded `expert_pool.py` with post-cache provenance projection.
+  - Added `benchmarks/bench_vision_tools.py`, `tests/test_cache.py`, `tests/test_expert_pool.py`, and `@pytest.mark.gpu` `tests/test_vision_experts_gpu.py`.
+  - Fixed `.gitignore` anchoring (`/models/`, `/data/`, `/.cache/`, `/cache/`, `/traces/`) so `src/vision_sleuth/models/` is tracked cleanly while root weights/data remain ignored.
+
+### Gate 2 Commands & Key Metrics
+
+Commands:
+```text
+python benchmarks/bench_vision_tools.py
+python -m pytest -v
+python -m ruff check src tests scripts benchmarks
+```
+
+VRAM & performance highlights (from `benchmarks/vision_tools_5070ti.json`, `bfloat16` on `NVIDIA GeForce RTX 5070 Ti`):
+- **VRAM (3 models simultaneously resident)**:
+  - Resident allocated: **`603.75 MB`** (`grounding_dino`: `+463.72 MB`, `sam2`: `+140.03 MB`, `rapid_ocr`: `+0.0 MB`)
+  - Peak allocated (`max_memory_allocated`): **`1225.94 MB` (`1.1972 GB`)** — meets both `<= 3.5 GB` target and `<= 5.0 GB` hard limit
+  - Post-unload allocated: **`73.12 MB`**
+- **Cold load + warmup**: `grounding_dino` `3585.01 ms`, `sam2` `250.13 ms`, `rapid_ocr` `394.96 ms`
+- **Uncached inference latency (10 calls/tool across 3 real 2048px ROIs)**:
+  - `grounding_dino`: mean `124.70 ms`, P50 **`119.93 ms`**, P95 **`150.96 ms`**
+  - `sam2`: mean `58.30 ms`, P50 **`57.88 ms`**, P95 **`62.29 ms`**
+  - `rapid_ocr`: mean `192.66 ms`, P50 **`193.86 ms`**, P95 **`247.05 ms`**
+- **SHA256 cache verification**:
+  - L1 hit rate: **`1.0` (`100%`)**, `byte_equal_l1=true` — P50 speedup: GDINO **`100.36x`**, SAM2 **`48.68x`**, OCR **`169.61x`**
+  - L2 disk hit rate: **`1.0` (`100%`)**, `byte_equal_l2=true` — P50 speedup: GDINO **`28.45x`**, SAM2 **`12.40x`**, OCR **`36.07x`**
+- **Visual alignment verification (inspected all 3 overlays in `docs/assets/phase2_verification/`)**:
+  - `01_dense_street_overlay.png` (`2048x1365`, 48 dets / 4 segs / 1 OCR): taxis, SUVs, traffic lights, pedestrians, SAM 2.1 mask, and vertical `RADIO C` OCR box align cleanly inside the back-projected crop ROI.
+  - `02_small_text_overlay.png` (`2048x1366`, 50 dets / 4 segs / 12 OCR): billboards, `RXR`/`rxrrealty.com`/`CHAMPS`/`CHASE`/`SERVICES` OCR quads, pedestrians, and car align cleanly inside the back-projected crop ROI.
+  - `03_occluded_objects_overlay.png` (`2048x1536`, 14 dets / 4 segs / 1 OCR): overlapping produce bins (`bell pepper`, `cucumber`, `cabbage`) and SAM 2.1 masks/centroids align cleanly inside the back-projected crop ROI.
+- **Tests & lint**: `36 passed in 10.57s` (CPU + GPU), `All checks passed!`
+
+### Bugs Caught & Fixed During Gate 2
+
+- `RapidOCRTool` previously mutated `model_version` from `default` to `1.4.4` only during `.load()`, causing a fresh unloaded `ExpertPool` to miss the L2 disk cache. Fixed by resolving package version eagerly via `importlib.metadata.version("rapidocr-onnxruntime")`.
+- Missing `preprocessor_config.json` and `video_preprocessor_config.json` for `sam2.1-hiera-small`; added to `scripts/download_models.py`.
+
+

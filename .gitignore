@@ -17,18 +17,18 @@ build/
 .env.*
 !.env.example
 
-# Model weights, datasets, caches, traces
-models/
-data/
+# Model weights, datasets, caches, traces (anchor to repo root)
+/models/
+/data/
 *.pt
 *.pth
 *.bin
 *.safetensors
 *.onnx
 *.ckpt
-.cache/
-cache/
-traces/
+/.cache/
+/cache/
+/traces/
 
 # OS / IDE
 .DS_Store

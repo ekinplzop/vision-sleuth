@@ -15,6 +15,7 @@ dependencies = [
     "pydantic>=2.7",
     "transformers>=4.49",
     "onnxruntime>=1.19",
+    "rapidocr-onnxruntime>=1.4.0",
 ]
 
 [project.optional-dependencies]
@@ -29,6 +30,9 @@ where = ["src"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-ra"
+markers = [
+    "gpu: tests requiring RTX 5070 Ti GPU and downloaded model weights",
+]
 
 [tool.ruff]
 line-length = 100
