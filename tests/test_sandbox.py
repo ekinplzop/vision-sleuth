@@ -184,3 +184,12 @@ def test_worker_audit_hook_blocks_runtime_escape_even_if_ast_bypassed() -> None:
 
     results = json.loads(proc.stdout.strip().splitlines()[-1])
     assert all(val == "BLOCKED" for val in results.values()), f"Audit hook leak: {results}"
+
+
+def test_sandbox_runtime_exception_returns_structured_error_under_audit_hook() -> None:
+    runner = SandboxRunner()
+    res = runner.run("x = 1 / 0", timeout_s=3.0)
+    assert not res.ok
+    assert res.error_type == "ZeroDivisionError"
+    assert res.error_type != "WorkerCrash"
+    assert "line 1" in (res.error_message or "")

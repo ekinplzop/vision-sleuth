@@ -1,6 +1,6 @@
-# VisionSleuth `v1.0.0` — Multi-Agent Independent Audit Dossier
+# VisionSleuth `v1.0.3` — Multi-Agent Independent Audit Dossier
 
-This dossier is a self-contained handoff package designed for **multi-round, multi-agent independent verification** of VisionSleuth (`v1.0.0`). Every metric, SHA256 digest, commit hash, deviation, and known limitation below maps directly to committed files inside this repository.
+This dossier is a self-contained handoff package designed for **multi-round, multi-agent independent verification** of VisionSleuth (`v1.0.3`). Every metric, SHA256 digest, commit hash, deviation, and known limitation below maps directly to committed files inside this repository.
 
 ---
 
@@ -8,7 +8,7 @@ This dossier is a self-contained handoff package designed for **multi-round, mul
 
 - **Repository**: `https://github.com/ekinplzop/vision-sleuth`
 - **Default Branch**: `main` (pushed & verified remotely)
-- **Release Tag**: `v1.0.0` (`15b8ad33f33643dd25f27498185aa3f034d12002`)
+- **Release Tag**: `v1.0.3` (see tag table below; supersedes `v1.0.0` `15b8ad3`, `v1.0.1` `0c0e4fa`, `v1.0.2` `07f84a5`)
 - **Host / Toolchain Verified**:
   - GPU: `NVIDIA GeForce RTX 5070 Ti` (`16302.56 MB` / `15.92 GB`, Blackwell `sm_120`, capability `(12, 0)`)
   - OS / Runtime: Native Windows (`Windows-10-10.0.19045-SP0`, Python `3.12.10`)
@@ -29,6 +29,9 @@ This dossier is a self-contained handoff package designed for **multi-round, mul
 | `phase-7` | `c2b2750f813c2407a0d266a905c081692633730c` | `c2b2750` | C++20 / `pybind11` kernels (`nms`, `soft_nms`, `mask_cc`, `som_layout`) + bench |
 | `phase-8` | `15b8ad33f33643dd25f27498185aa3f034d12002` | `15b8ad3` | `README.md`, `DESIGN.md`, `ARCHITECTURE_AND_INTERVIEW.md`, Linux C++20 CI |
 | `v1.0.0` | `15b8ad33f33643dd25f27498185aa3f034d12002` | `15b8ad3` | Official `v1.0.0` release tag |
+| `v1.0.1` | `0c0e4fa7703aa3961bd5b6ab2207f3e3dbc33332` | `0c0e4fa` | Round-1 audit fixes: sandbox attrs + base64 IPC, `.gitattributes` LF, C++20 `isfinite`/GIL, reproducible taxonomy + 18 trace samples, token double-count, live runner singleton, Pareto polish |
+| `v1.0.2` | `07f84a5ae490921fc948ec05727f77978761f95e` | `07f84a5` | Round-2 audit fixes: `ast.Match` ban + alias/arg checks + C-level `sys.addaudithook`, 391-item zero-FP leakage guard, C++20 `clamp_round_int`, LF `newline="\n"` |
+| `v1.0.3` | `HEAD` (tagged `v1.0.3`) | `v1.0.3` | Round-3 closure: pure in-memory `<sandbox>` traceback formatting without `linecache`/`open()` under armed audit hook |
 
 ---
 
@@ -119,6 +122,7 @@ This dossier is a self-contained handoff package designed for **multi-round, mul
 - Taxonomy: `bad_case_taxonomy.md`
 - Phase 2 Overlays: `phase2_verification/{01_dense_street,02_small_text,03_occluded_objects}_overlay.png`
 - Phase 3 Real Traces + Evidence: `phase3_samples/case_0{1..5}_*.{json,_evidence.png}`
+- Eval Trace Samples (`v1.0.1+`): `eval_trace_samples/` (`18` sanitized representative full Trace JSONs + `index.json`, `6` per benchmark)
 
 ---
 

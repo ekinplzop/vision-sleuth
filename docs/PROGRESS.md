@@ -378,6 +378,16 @@ Closed all 4 remaining second-round adversarial audit items:
 4. **[LOW] LF `newline="\n"` & doc sync** (`benchmarks/build_ablation_matrix.py`, `docs/ARCHITECTURE_AND_INTERVIEW.md`, `docs/DESIGN.md`, `docs/AUDIT_DOSSIER.md`):
    - Enforced `newline="\n"` on all 3 outputs in `build_ablation_matrix.py` and updated stale `15/15` references to `36/36` + `sys.addaudithook`.
 
+---
+
+## Release `v1.0.3` — Third-Round Audit Final Closure
+
+1. **In-memory `<sandbox>` traceback formatting** (`src/vision_sleuth/sandbox/_worker.py`, `tests/test_sandbox.py`):
+   - Replaced `traceback.TracebackException(...).format()` (which lazily invokes `linecache -> tokenize.open` and trips the armed `sys.addaudithook`) with pure in-memory `_format_sandbox_traceback()` walking `exc.__traceback__` and emitting only `<sandbox>` frames.
+   - Added `test_sandbox_runtime_exception_returns_structured_error_under_audit_hook` verifying `1 / 0` returns structured `ZeroDivisionError` with `"line 1"` (not `WorkerCrash`).
+2. **Audit dossier sync** (`docs/AUDIT_DOSSIER.md`): updated title, release tag metadata, tag chain (`v1.0.1`–`v1.0.3`), and `docs/assets/eval_trace_samples/` listing.
+
+
 
 
 

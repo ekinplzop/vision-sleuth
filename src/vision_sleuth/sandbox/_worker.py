@@ -7,7 +7,6 @@ import builtins
 import io
 import json
 import sys
-import traceback
 from contextlib import redirect_stderr, redirect_stdout
 from typing import Any
 
@@ -152,6 +151,18 @@ def _truncate(text: str, limit: int) -> str:
     return text[:limit] + f"\n... [truncated {len(text) - limit} chars]"
 
 
+def _format_sandbox_traceback(exc: BaseException, limit: int = 3) -> str:
+    """Format in-memory `<sandbox>` traceback frames without invoking linecache/open()."""
+    frames: list[str] = []
+    tb = exc.__traceback__
+    while tb is not None:
+        code = tb.tb_frame.f_code
+        if code.co_filename == "<sandbox>":
+            frames.append(f'  File "{code.co_filename}", line {tb.tb_lineno}, in {code.co_name}')
+        tb = tb.tb_next
+    return "\n".join(frames[-limit:])
+
+
 def _json_safe(value: Any) -> Any:
     if value is None or isinstance(value, (bool, int, float, str)):
         return value
@@ -232,10 +243,8 @@ def main() -> int:
         response["error_message"] = "Sandbox memory limit exceeded"
     except Exception as exc:  # noqa: BLE001
         response["error_type"] = type(exc).__name__
-        tb_text = "".join(
-            traceback.TracebackException.from_exception(exc, limit=3, lookup_lines=False).format()
-        )
-        response["error_message"] = f"{exc}\n{tb_text}"
+        tb_text = _format_sandbox_traceback(exc, limit=3)
+        response["error_message"] = f"{exc}\n{tb_text}" if tb_text else str(exc)
 
     real_stdout.write(json.dumps(response, ensure_ascii=False))
     real_stdout.flush()
