@@ -2,11 +2,13 @@
 
 from __future__ import annotations
 
+import asyncio
 import inspect
 import io
 import mimetypes
 import os
 import uuid
+import warnings
 from collections.abc import AsyncIterator, Callable, Iterator
 from pathlib import Path
 from typing import Any
@@ -35,6 +37,7 @@ from vision_sleuth.server.schemas import (
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
 MAX_UPLOAD_BYTES = 50 * 1024 * 1024  # 50 MiB
+MAX_UPLOAD_PIXELS = 100_000_000  # 100 MP cap (blocks Pillow decompression bombs)
 ALLOWED_IMAGE_EXTS = {".png", ".jpg", ".jpeg", ".webp", ".bmp", ".tif", ".tiff", ".gif"}
 EXT_TO_MIME = {
     ".png": "image/png",
@@ -46,6 +49,30 @@ EXT_TO_MIME = {
     ".tiff": "image/tiff",
     ".gif": "image/gif",
 }
+PIL_FORMAT_TO_EXTS: dict[str, set[str]] = {
+    "PNG": {".png"},
+    "JPEG": {".jpg", ".jpeg"},
+    "WEBP": {".webp"},
+    "BMP": {".bmp"},
+    "TIFF": {".tif", ".tiff"},
+    "GIF": {".gif"},
+}
+PIL_FORMAT_TO_MIMES: dict[str, set[str]] = {
+    "PNG": {"image/png"},
+    "JPEG": {"image/jpeg", "image/jpg"},
+    "WEBP": {"image/webp"},
+    "BMP": {"image/bmp", "image/x-ms-bmp"},
+    "TIFF": {"image/tiff"},
+    "GIF": {"image/gif"},
+}
+_SYNC_STREAM_STOP = object()
+
+
+def _next_sync_item(it: Iterator[Any]) -> Any:
+    try:
+        return next(it)
+    except StopIteration:
+        return _SYNC_STREAM_STOP
 
 LiveRunner = Callable[
     [InvestigateRequest, Path | None],
@@ -185,11 +212,44 @@ def create_app(
             raise HTTPException(status_code=413, detail="Uploaded image exceeds 50 MiB limit.")
 
         try:
-            with Image.open(io.BytesIO(raw)) as img:
-                width, height = img.size
-                img.verify()
+            with warnings.catch_warnings():
+                warnings.simplefilter("ignore", Image.DecompressionBombWarning)
+                with Image.open(io.BytesIO(raw)) as img:
+                    width, height = img.size
+                    detected_format = (img.format or "").upper()
+                    if width <= 0 or height <= 0:
+                        raise HTTPException(status_code=400, detail="Invalid image dimensions.")
+                    if width * height > MAX_UPLOAD_PIXELS:
+                        raise HTTPException(
+                            status_code=413,
+                            detail=f"Uploaded image exceeds maximum pixel limit ({MAX_UPLOAD_PIXELS:,} pixels).",
+                        )
+                    img.verify()
+        except Image.DecompressionBombError as exc:
+            raise HTTPException(
+                status_code=413,
+                detail=f"Uploaded image exceeds maximum pixel limit ({MAX_UPLOAD_PIXELS:,} pixels).",
+            ) from exc
+        except HTTPException:
+            raise
         except (UnidentifiedImageError, OSError, ValueError) as exc:
             raise HTTPException(status_code=400, detail="Invalid or corrupted image file.") from exc
+
+        if detected_format not in PIL_FORMAT_TO_EXTS:
+            raise HTTPException(
+                status_code=400,
+                detail=f"Unsupported detected image format '{detected_format or 'unknown'}'.",
+            )
+        if ext not in PIL_FORMAT_TO_EXTS[detected_format]:
+            raise HTTPException(
+                status_code=400,
+                detail=f"File extension '{ext}' does not match detected image format '{detected_format}'.",
+            )
+        if content_type and content_type not in PIL_FORMAT_TO_MIMES[detected_format]:
+            raise HTTPException(
+                status_code=400,
+                detail=f"Content-Type '{content_type}' does not match detected image format '{detected_format}'.",
+            )
 
         resolved_uploads.mkdir(parents=True, exist_ok=True)
         stored_name = f"{uuid.uuid4().hex}{ext}"
@@ -267,12 +327,20 @@ def create_app(
                 return
 
             try:
-                stream = runner(request, image_path)
+                if inspect.isasyncgenfunction(runner):
+                    stream = runner(request, image_path)
+                else:
+                    stream = await asyncio.to_thread(runner, request, image_path)
+
                 if inspect.isasyncgen(stream) or hasattr(stream, "__aiter__"):
                     async for raw_event in stream:
                         yield _coerce_stream_event(raw_event).to_sse()
                 else:
-                    for raw_event in stream:
+                    sync_iter = iter(stream)
+                    while True:
+                        raw_event = await asyncio.to_thread(_next_sync_item, sync_iter)
+                        if raw_event is _SYNC_STREAM_STOP:
+                            break
                         yield _coerce_stream_event(raw_event).to_sse()
             except Exception as exc:  # noqa: BLE001
                 yield StreamEvent(

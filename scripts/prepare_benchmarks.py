@@ -431,7 +431,7 @@ def _print_dry_run(specs: list[BenchmarkSpec], output_dir: Path, endpoints: list
         print(f"    description : {spec.description}")
         print(f"    primary     : {spec.primary.repo_id} (split={spec.primary.split})")
         for fb in spec.fallbacks:
-            print(f"    fallback    : {fb.repo_id} (split={fb.split}) — {fb.notes}")
+            print(f"    fallback    : {fb.repo_id} (split={fb.split}) - {fb.notes}")
         print(f"    outputs     : {manifest_file.as_posix()}, {sha_file.as_posix()}")
     print("\nNo files were downloaded or written (--dry-run).")
 
@@ -599,6 +599,9 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
 
 
 def main(argv: list[str] | None = None) -> int:
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8", errors="replace")
     args = parse_args(argv)
     requested = args.subset or ["all"]
     if "all" in requested:

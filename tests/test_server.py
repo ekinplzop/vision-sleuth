@@ -607,3 +607,78 @@ def test_default_live_runner_forwards_params_and_reuses_expert_pool(
     done2 = events2[-1].data
     assert done1["total_tokens"] == 225  # prompt (includes image) + completion, no double-count
     assert done2["total_tokens"] == 225
+
+
+def test_upload_rejects_decompression_bomb(tmp_path: Path) -> None:
+    app = create_app(traces_dir=tmp_path / "traces", uploads_dir=tmp_path / "uploads")
+    client = TestClient(app)
+
+    buf = io.BytesIO()
+    Image.new("1", (14000, 14000), color=0).save(buf, format="PNG")
+    bomb_bytes = buf.getvalue()
+
+    res = client.post(
+        "/api/upload",
+        files={"file": ("bomb.png", bomb_bytes, "image/png")},
+    )
+    assert res.status_code == 413
+
+
+def test_upload_rejects_extension_and_mime_spoofing(tmp_path: Path) -> None:
+    app = create_app(traces_dir=tmp_path / "traces", uploads_dir=tmp_path / "uploads")
+    client = TestClient(app)
+
+    png_bytes = _make_png_bytes(width=32, height=32)
+
+    spoof_ext = client.post(
+        "/api/upload",
+        files={"file": ("spoof.jpg", png_bytes, "image/jpeg")},
+    )
+    assert spoof_ext.status_code == 400
+
+    spoof_mime = client.post(
+        "/api/upload",
+        files={"file": ("ok.png", png_bytes, "image/jpeg")},
+    )
+    assert spoof_mime.status_code == 400
+
+
+def test_sync_live_runner_does_not_block_health(tmp_path: Path) -> None:
+    import asyncio
+    import time
+
+    import httpx
+
+    def slow_sync_runner(req: InvestigateRequest, _image_path: Path | None) -> Iterator[StreamEvent]:
+        time.sleep(0.6)
+        yield StreamEvent(event="done", data={"status": "completed", "final_answer": req.query})
+
+    app = create_app(
+        traces_dir=tmp_path / "traces",
+        uploads_dir=tmp_path / "uploads",
+        live_runner=slow_sync_runner,
+    )
+
+    async def _run() -> tuple[int, int, str, float]:
+        transport = httpx.ASGITransport(app=app)
+        async with httpx.AsyncClient(transport=transport, base_url="http://testserver") as ac:
+            stream_task = asyncio.create_task(
+                ac.post("/api/investigate/stream", json={"mode": "full", "query": "slow"})
+            )
+            await asyncio.sleep(0.05)
+            t0 = time.perf_counter()
+            health_res = await ac.get("/api/health")
+            health_elapsed = time.perf_counter() - t0
+            stream_res = await stream_task
+            return (
+                stream_res.status_code,
+                health_res.status_code,
+                health_res.json()["version"],
+                health_elapsed,
+            )
+
+    stream_status, health_status, version, health_elapsed = asyncio.run(_run())
+    assert stream_status == 200
+    assert health_status == 200
+    assert version == "1.0.4"
+    assert health_elapsed < 0.35, f"Health endpoint blocked by sync runner: {health_elapsed:.3f}s"

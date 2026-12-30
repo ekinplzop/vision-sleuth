@@ -170,9 +170,18 @@ def letterbox_pad_image(
     resized = cv2.resize(image, (sw, sh), interpolation=interp)
 
     if image.ndim == 2:
-        canvas = np.full((th, tw), pad_value, dtype=image.dtype)
+        fill_val: Any = pad_value[0] if isinstance(pad_value, (tuple, list)) else pad_value
+        canvas = np.full((th, tw), fill_val, dtype=image.dtype)
     else:
-        canvas = np.full((th, tw, image.shape[2]), pad_value, dtype=image.dtype)
+        ch = image.shape[2]
+        if isinstance(pad_value, (tuple, list)) and len(pad_value) != ch:
+            if len(pad_value) > ch:
+                fill_val = tuple(pad_value[:ch])
+            else:
+                fill_val = tuple([*pad_value, *([pad_value[-1]] * (ch - len(pad_value)))])
+        else:
+            fill_val = pad_value
+        canvas = np.full((th, tw, ch), fill_val, dtype=image.dtype)
     canvas[pad_top : pad_top + sh, pad_left : pad_left + sw] = resized
 
     return ImageOpResult(

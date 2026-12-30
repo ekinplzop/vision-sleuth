@@ -93,8 +93,8 @@ Python 的 `round()` 使用 **IEEE 754 银行家舍入（round-half-to-even）**
 ### Q18. Phase 6 工作台接 Phase 3 真实 Trace 时遇到哪些适配问题？怎么做的安全防护？
 Phase 3 输出的是嵌套的 `TraceRecord`（坐标在 `citations[].root_bbox`、`tool_executions[]` 里藏着 `sandbox_code`/`sandbox_stdout`、标签带 `#1 ...` 前缀、图片仅记录 `image_name`）。我们在 `server/replay.py` 里做了兼容归一化层：统一提取 `root_bbox`、`som_id`、`image_tokens` 与 `total_estimated_usd`，并用 `TraceStore(traces_dir, uploads_dir=...)` 安全解析 `/api/uploads/<image_name>`；同时用 `validate_safe_id()` 和 `resolve_safe_child()` 严格拦截 `/`, `\`, `..`, `%2e%2e` 与目录逃逸（全返回 `400`）。
 
-### Q19. 跑 `2,346` 次云端评测时遇到中转站 SSL 断流怎么办？
-首轮 `v1.0` 评测因为中转站 `[SSL: UNEXPECTED_EOF_WHILE_READING]` 出现 11 次瞬时错误。我们在 `openai_compat.py` 里针对 `(httpx.TimeoutException, httpx.TransportError)` 增加了 **4 次指数退避重试**，配合 `scripts/run_eval.py` 的逐题持久化断点续跑，最终 6 档 × 391 题全部以 **`0 errors`** 干净冻结。
+### Q19. 跑 `2,346` 次云端评测时遇到中转站 SSL 断流怎么办？仓库里每题 Token 明细都能直接重算吗？
+首轮 `v1.0` 评测因为中转站 `[SSL: UNEXPECTED_EOF_WHILE_READING]` 出现 11 次瞬时错误。我们在 `openai_compat.py` 里针对 `(httpx.TimeoutException, httpx.TransportError)` 增加了 **4 次指数退避重试**，配合 `scripts/run_eval.py` 的逐题持久化断点续跑，最终 6 档 × 391 题全部以 **`0 errors`** 干净冻结。**关于可复核口径**：`benchmarks/eval_*.json` 提交了全部 `2,346` 条逐题记录的预测、参考答案、正确性、延迟、USD、`stop_reason` 与 `tools_used`，可直接重算准确率、费用、延迟及 McNemar p 值；完整 `traces/` 目录未入库（`.gitignore`），Token 指标以评测级汇总（`avg_prompt_tokens` / `avg_image_tokens` / `avg_completion_tokens`）呈现，并辅以 `docs/assets/eval_trace_samples/` 下 `18` 份脱敏完整 Trace JSON 样本供抽查。
 
 ### Q20. 如果继续做 `VisionSleuth v2.0`，最值得投入的 3 个方向是什么？
 1. **自适应门控策略（解决 `v1.0 → v1.1` 权衡）**：保留 `v1.1` 的 SoM 计数规则，并基于概览图熵值 / 目标尺度或首轮置信度动态决定是否强制 `crop_and_zoom`，兼得 `V* 93.7%+` 与 `CountBenchQA 94%+`。

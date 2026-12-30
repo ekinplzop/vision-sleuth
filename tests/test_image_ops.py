@@ -12,6 +12,7 @@ from vision_sleuth.tools.image_ops import (
     draw_coord_grid,
     enhance_contrast,
     foveated_overview,
+    letterbox_pad_image,
     overlay_som,
     rotate_image,
 )
@@ -91,3 +92,19 @@ def test_overlay_som_unique_ids_and_collision_avoidance() -> None:
         for j in range(i + 1, len(rects))
     ]
     assert sum(pair_overlaps) == 0, f"Expected zero tag overlap, got {pair_overlaps}"
+
+
+def test_letterbox_pad_grayscale_with_tuple_pad_value() -> None:
+    gray = np.full((3, 5), 128, dtype=np.uint8)
+    tree = CoordinateProvenanceTree(5, 3)
+    res = letterbox_pad_image(
+        gray,
+        tree,
+        "root",
+        target_width=10,
+        target_height=10,
+        pad_value=(0, 0, 0),
+    )
+    assert res.image.shape == (10, 10)
+    assert res.image.dtype == np.uint8
+    assert res.image[0, 0] == 0

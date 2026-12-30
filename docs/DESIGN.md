@@ -1,6 +1,6 @@
 # VisionSleuth System Design Whitepaper
 
-This document describes the architecture, mathematical derivations, security boundaries, and verified engineering trade-offs behind **VisionSleuth v1.0.0**. All numeric metrics correspond verbatim to committed artifacts under `benchmarks/*.json` and `docs/PROGRESS.md`.
+This document describes the architecture, mathematical derivations, security boundaries, and verified engineering trade-offs behind **VisionSleuth v1.0.4**. All numeric metrics correspond verbatim to committed artifacts under `benchmarks/*.json` and `docs/PROGRESS.md`. Note on committed audit granularity: `benchmarks/eval_*.json` commits per-item accuracy, latency, USD, errors, `stop_reason`, and `tools_used` across all `2,346` runs, while token metrics are reported as benchmark-level aggregates backed by `18` sanitized full Trace JSON samples under `docs/assets/eval_trace_samples/`.
 
 ---
 

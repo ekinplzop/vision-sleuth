@@ -6,7 +6,7 @@ from vision_sleuth.core.types import BBox
 
 
 def test_package_version_and_defaults() -> None:
-    assert __version__ == "0.1.0"
+    assert __version__ == "1.0.4"
     cfg = VisionSleuthConfig()
     assert cfg.foveated.overview_max_side == 768
     assert cfg.foveated.zoom_max_side == 1024

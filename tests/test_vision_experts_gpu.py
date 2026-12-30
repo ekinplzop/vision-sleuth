@@ -7,7 +7,6 @@ from pathlib import Path
 import cv2
 import numpy as np
 import pytest
-import torch
 
 from vision_sleuth.core.vram_monitor import reset_peak_vram
 from vision_sleuth.models import ExpertPool
@@ -19,6 +18,7 @@ SAMPLES_DIR = REPO_ROOT / "data" / "phase2_samples"
 
 @pytest.mark.gpu
 def test_real_visual_experts_cache_and_vram_budget(tmp_path: Path) -> None:
+    torch = pytest.importorskip("torch")
     if not torch.cuda.is_available():
         pytest.skip("CUDA not available")
 

@@ -9,7 +9,6 @@ from typing import Any
 import cv2
 import numpy as np
 import pytest
-import torch
 from fastapi.testclient import TestClient
 
 from vision_sleuth.agent.state_machine import VisionSleuthAgent
@@ -268,6 +267,7 @@ def test_e2e_agent_to_server_sse_replay_cpu(tmp_path: Path) -> None:
 
 @pytest.mark.gpu
 def test_e2e_real_5070ti_agent_and_sse_replay(tmp_path: Path) -> None:
+    torch = pytest.importorskip("torch")
     if not torch.cuda.is_available():
         pytest.skip("CUDA not available")
     sample_path = SAMPLES_DIR / "small_text_signage.jpg"

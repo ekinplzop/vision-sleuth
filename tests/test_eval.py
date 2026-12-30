@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import importlib.util
 import json
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -540,6 +541,8 @@ def test_prepare_benchmarks_dry_run_smoke() -> None:
         capture_output=True,
         text=True,
         encoding="utf-8",
+        errors="replace",
+        env={**os.environ, "PYTHONUTF8": "1"},
     )
     assert proc.returncode == 0, proc.stderr
     assert "HF_HUB_DISABLE_XET=1" in proc.stdout

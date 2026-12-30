@@ -46,6 +46,7 @@ All configurations were evaluated on the **exact same SHA256-locked manifests** 
 - **Cloud Planner**: `gpt-6.3-astra` (OpenAI-compatible endpoint)
 - **Local Edge Planner (`Tier 4`)**: `Qwen/Qwen2.5-VL-3B-Instruct` (`bf16`, RTX 5070 Ti, `$0.0000` API cost)
 - **Manifests**: `vstar_bench` (`craigwu/vstar_bench`, `191` full), `countbench` (`vikhyatk/CountBenchQA`, `100` seed=42), `hr_bench` (`echo840/OCRBench`, `100` seed=42 fallback; see [Limitations](#honest-limitations--trade-offs))
+- **Auditability Scope**: All `2,346` per-item accuracy, latency, USD, error, `stop_reason`, `tools_used`, and paired McNemar p-values are directly recomputable from `benchmarks/eval_*.json`. Full `traces/` are gitignored; token metrics (`avg_prompt_tokens`, `avg_image_tokens`, `avg_completion_tokens`) are reported as benchmark-level aggregates backed by `18` sanitized full Trace JSON samples in [`docs/assets/eval_trace_samples/`](docs/assets/eval_trace_samples/index.json).
 
 | Configuration | V\* Bench (191) | V\* Img Tok | CountBenchQA (100) | OCRBench (100) | Micro (391) | Macro | Avg Latency | Total USD | Avg Citations |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |

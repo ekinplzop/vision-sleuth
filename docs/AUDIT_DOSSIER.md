@@ -1,6 +1,6 @@
-# VisionSleuth `v1.0.3` — Multi-Agent Independent Audit Dossier
+# VisionSleuth `v1.0.4` — Multi-Agent Independent Audit Dossier
 
-This dossier is a self-contained handoff package designed for **multi-round, multi-agent independent verification** of VisionSleuth (`v1.0.3`). Every metric, SHA256 digest, commit hash, deviation, and known limitation below maps directly to committed files inside this repository.
+This dossier is a self-contained handoff package designed for **multi-round, multi-agent independent verification** of VisionSleuth (`v1.0.4`). Every metric, SHA256 digest, commit hash, deviation, and known limitation below maps directly to committed files inside this repository.
 
 ---
 
@@ -8,7 +8,7 @@ This dossier is a self-contained handoff package designed for **multi-round, mul
 
 - **Repository**: `https://github.com/ekinplzop/vision-sleuth`
 - **Default Branch**: `main` (pushed & verified remotely)
-- **Release Tag**: `v1.0.3` (see tag table below; supersedes `v1.0.0` `15b8ad3`, `v1.0.1` `0c0e4fa`, `v1.0.2` `07f84a5`)
+- **Release Tag**: `v1.0.4` (see tag table below; supersedes `v1.0.0` `15b8ad3`, `v1.0.1` `0c0e4fa`, `v1.0.2` `07f84a5`, `v1.0.3` `56d00c8`)
 - **Host / Toolchain Verified**:
   - GPU: `NVIDIA GeForce RTX 5070 Ti` (`16302.56 MB` / `15.92 GB`, Blackwell `sm_120`, capability `(12, 0)`)
   - OS / Runtime: Native Windows (`Windows-10-10.0.19045-SP0`, Python `3.12.10`)
@@ -31,7 +31,8 @@ This dossier is a self-contained handoff package designed for **multi-round, mul
 | `v1.0.0` | `15b8ad33f33643dd25f27498185aa3f034d12002` | `15b8ad3` | Official `v1.0.0` release tag |
 | `v1.0.1` | `0c0e4fa7703aa3961bd5b6ab2207f3e3dbc33332` | `0c0e4fa` | Round-1 audit fixes: sandbox attrs + base64 IPC, `.gitattributes` LF, C++20 `isfinite`/GIL, reproducible taxonomy + 18 trace samples, token double-count, live runner singleton, Pareto polish |
 | `v1.0.2` | `07f84a5ae490921fc948ec05727f77978761f95e` | `07f84a5` | Round-2 audit fixes: `ast.Match` ban + alias/arg checks + C-level `sys.addaudithook`, 391-item zero-FP leakage guard, C++20 `clamp_round_int`, LF `newline="\n"` |
-| `v1.0.3` | `HEAD` (tagged `v1.0.3`) | `v1.0.3` | Round-3 closure: pure in-memory `<sandbox>` traceback formatting without `linecache`/`open()` under armed audit hook |
+| `v1.0.3` | `56d00c84db77c9acd8db280af1ba3f1f67a0a0a4` | `56d00c8` | Round-3 closure: pure in-memory `<sandbox>` traceback formatting without `linecache`/`open()` under armed audit hook |
+| `v1.0.4` | `HEAD` (tagged `v1.0.4`) | `v1.0.4` | Round-4 closure: clean no-torch CPU test collection, upload decompression-bomb (`413`) & format/MIME spoofing (`400`) defenses, non-blocking sync SSE live runner, grayscale `letterbox_pad_image`, Windows UTF-8 CLI smoke, `numpy.random.default_rng` audit-hook warmup, `1.0.4` version sync, and honest token-auditability wording |
 
 ---
 
@@ -154,6 +155,7 @@ This dossier is a self-contained handoff package designed for **multi-round, mul
 2. **Tier 4 3B edge gap**: `Qwen2.5-VL-3B-Instruct` proves `$0` zero-OOM execution, not competitive multi-turn planning (`+65 pp` below `Tier 3`).
 3. **Amdahl's Law**: C++20 `7.15×–388.58×` speedups eliminate CPU tail stalls; they do *not* multiply end-to-end cloud-VLM turnaround (`12.79–15.31 s`) by 388×.
 4. **Live server API key / GPU model weights**: Git repo excludes `.env`, `models/`, and `data/`; reviewers without weights/keys can run all CPU tests, `cpp-ops` tests (after `scripts/build_cpp.py`), `audit.py --cpu-only`, and offline Workbench Replay using `docs/assets/phase3_samples/`.
+5. **Committed evaluation granularity (`per_item_index` vs token aggregates)**: All `2,346` committed `per_item_index` records in `benchmarks/eval_*.json` allow independent recomputation of accuracy, latency, USD, errors, `stop_reason`, `tools_used`, and paired McNemar p-values. Full `traces/` are gitignored; token metrics (`avg_prompt_tokens`, `avg_image_tokens`, `avg_completion_tokens`) are committed as benchmark-level aggregates backed by `18` sanitized full Trace JSON samples under `docs/assets/eval_trace_samples/`.
 
 ---
 
@@ -181,7 +183,7 @@ Run these 4 independent reviewer roles in parallel (fresh context per agent) and
 - **Inspect**: `benchmarks/*.json`, `benchmarks/manifests/*.sha256`, `benchmarks/build_ablation_matrix.py`, `README.md`, `docs/DESIGN.md`, `docs/ARCHITECTURE_AND_INTERVIEW.md`, `docs/PROGRESS.md`, `docs/assets/bad_case_taxonomy.md`.
 - **Checks**:
   1. Write a quick read-only Python verifier comparing **every single number** cited in `README.md`, `docs/DESIGN.md`, `docs/ARCHITECTURE_AND_INTERVIEW.md`, and `docs/AUDIT_DOSSIER.md` directly against `benchmarks/*.json` (flag any rounding discrepancy, swapped metric, or unsupported claim).
-  2. Recompute accuracies, micro/macro averages, `v1.0 -> v1.1` deltas, token totals, USD sums, and error counts **directly from the raw per-item records** inside `eval_baseline.json`, `eval_tier2_tier3_v1.json`, `eval_tier3_v1_1.json`, and `eval_tier4_local.json`.
+  2. Recompute accuracies, micro/macro averages, `v1.0 -> v1.1` deltas, latency means, USD sums, error counts, and paired McNemar p-values **directly from the `2,346` raw per-item records** inside `eval_baseline.json`, `eval_tier2_tier3_v1.json`, `eval_tier3_v1_1.json`, and `eval_tier4_local.json`, and cross-check benchmark-level token aggregates (`avg_prompt_tokens`, `avg_image_tokens`, `avg_completion_tokens`) backed by the `18` committed full Trace JSON samples under `docs/assets/eval_trace_samples/`.
   3. Verify SHA256 hashes of `benchmarks/manifests/*.jsonl` match `*.sha256` and confirm the 6 configs share **exact identical item IDs**.
   4. Audit `tier3_v1_0 -> v1_1` and `tier4_local_only` narratives for statistical humility (e.g., flag if `±3 pp` on `N=100` / `N=191` warrants a McNemar test or confidence interval note!).
 
@@ -213,7 +215,7 @@ python -m pytest tests/test_cpp_ops.py tests/test_image_ops.py -v
 ### Ready-to-Paste Multi-Agent Review Prompt
 
 ```text
-You are an independent adversarial auditor reviewing VisionSleuth v1.0.0
+You are an independent adversarial auditor reviewing VisionSleuth v1.0.4
 (https://github.com/ekinplzop/vision-sleuth).
 
 Start by reading `docs/AUDIT_DOSSIER.md` and `docs/ROADMAP.md`.

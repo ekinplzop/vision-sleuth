@@ -224,6 +224,12 @@ def main() -> int:
         for mod_name in collect_imported_modules(code):
             builtins.__import__(mod_name)
 
+        if "numpy" in sys.modules:
+            import numpy as _np
+
+            _ = _np.random.default_rng(0)
+            _ = _np.random.default_rng()
+
         compiled = compile(code, "<sandbox>", "exec")
         _install_audit_hook(allowed_code=compiled)
         out_buf = io.StringIO()

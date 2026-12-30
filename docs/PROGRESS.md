@@ -387,6 +387,19 @@ Closed all 4 remaining second-round adversarial audit items:
    - Added `test_sandbox_runtime_exception_returns_structured_error_under_audit_hook` verifying `1 / 0` returns structured `ZeroDivisionError` with `"line 1"` (not `WorkerCrash`).
 2. **Audit dossier sync** (`docs/AUDIT_DOSSIER.md`): updated title, release tag metadata, tag chain (`v1.0.1`–`v1.0.3`), and `docs/assets/eval_trace_samples/` listing.
 
+---
+
+## Release `v1.0.4` — Fourth-Round Cross-Audit Final Closure
+
+1. **Clean no-`torch` CPU test collection** (`tests/test_integration_e2e.py`, `tests/test_vision_experts_gpu.py`, `.github/workflows/ci.yml`): moved `torch` imports into `@pytest.mark.gpu` tests via `pytest.importorskip("torch")` and removed the CPU `torch` install workaround from GitHub Actions `cpu-audit` so `pip install -e ".[dev]"` + `pytest -m "not gpu"` passes natively.
+2. **Server upload hardening** (`src/vision_sleuth/server/app.py`, `tests/test_server.py`): added `MAX_UPLOAD_PIXELS = 100_000_000` with `Image.DecompressionBombError` / `DecompressionBombWarning` handling returning HTTP `413`; enforced consistency among detected `img.format`, file extension, and `Content-Type` returning HTTP `400` on spoofing (e.g., PNG bytes uploaded as `.jpg`).
+3. **Non-blocking sync SSE `live_runner`** (`src/vision_sleuth/server/app.py`, `tests/test_server.py`): offloaded sync runner execution and iteration onto `asyncio.to_thread(...)` so blocking sync generators never stall concurrent `/api/health` requests.
+4. **Grayscale `letterbox_pad_image` tuple `pad_value`** (`src/vision_sleuth/tools/image_ops.py`, `tests/test_image_ops.py`): coerced tuple/list `pad_value` to scalar on 2D grayscale inputs and aligned channel count on 3D inputs.
+5. **Windows UTF-8 CLI smoke & test stability** (`scripts/prepare_benchmarks.py`, `tests/test_eval.py`): replaced non-ASCII em-dash with `-`, safely reconfigured stdout/stderr to UTF-8, and passed `PYTHONUTF8=1` with `errors="replace"` in `test_prepare_benchmarks_dry_run_smoke`.
+6. **Sandbox `numpy.random.default_rng` warmup** (`src/vision_sleuth/sandbox/_worker.py`, `tests/test_sandbox.py`): pre-warmed `np.random.default_rng` before arming the C-level audit hook so legitimate NumPy RNG calculations work under full runtime protection.
+7. **Package & runtime version alignment** (`pyproject.toml`, `src/vision_sleuth/__init__.py`, `tests/test_smoke.py`, `tests/test_server.py`): bumped `0.1.0 -> 1.0.4` to match Git release tag `v1.0.4` and `/api/health`.
+8. **Auditability wording alignment** (`README.md`, `docs/DESIGN.md`, `docs/ARCHITECTURE_AND_INTERVIEW.md`, `docs/AUDIT_DOSSIER.md`): explicitly clarified that all `2,346` per-item accuracy/latency/USD/error/`stop_reason`/`tools_used` records and McNemar p-values are recomputable from `benchmarks/eval_*.json`, while token averages are benchmark-level aggregates backed by `18` sanitized full Trace JSON samples in `docs/assets/eval_trace_samples/`.
+
 
 
 

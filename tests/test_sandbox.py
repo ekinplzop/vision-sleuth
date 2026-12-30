@@ -193,3 +193,13 @@ def test_sandbox_runtime_exception_returns_structured_error_under_audit_hook() -
     assert res.error_type == "ZeroDivisionError"
     assert res.error_type != "WorkerCrash"
     assert "line 1" in (res.error_message or "")
+
+
+def test_sandbox_allows_numpy_default_rng() -> None:
+    runner = SandboxRunner()
+    res = runner.run(
+        "import numpy as np\nRESULT = np.random.default_rng(1).integers(0, 10, size=3).tolist()",
+        timeout_s=5.0,
+    )
+    assert res.ok, f"numpy.random.default_rng failed under audit hook: {res}"
+    assert isinstance(res.result, list) and len(res.result) == 3
